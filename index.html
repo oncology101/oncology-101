@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical Oncology Toolkit</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #17233b;
+      max-width: 950px;
+      margin: auto;
+      padding: 24px;
+    }
+    header {
+      background: #12365a;
+      color: white;
+      padding: 32px;
+      border-radius: 16px;
+    }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 14px;
+      margin: 24px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px #0001;
+    }
+    a { color: #1262a0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Clinical Oncology Toolkit</h1>
+    <p>Clinical algorithms by Rupayan Kundu, MBBS</p>
+  </header>
+
+  <input id="search" placeholder="Search algorithms..."
+    oninput="filterCards()">
+
+  <div class="grid">
+    <div class="card">
+      <h2>GI Oncology</h2>
+      <p>Colorectal, gastric and pancreatic cancer</p>
+    </div>
+    <div class="card">
+      <h2>Breast Oncology</h2>
+      <p>HER2-positive, HR-positive and TNBC</p>
+    </div>
+    <div class="card">
+      <h2>Thoracic Oncology</h2>
+      <p>NSCLC and SCLC</p>
+    </div>
+    <div class="card">
+      <h2>Hematology</h2>
+      <p>AML, lymphoma and multiple myeloma</p>
+    </div>
+  </div>
+
+  <script>
+    function filterCards() {
+      const query = document.getElementById("search")
+        .value.toLowerCase();
+      document.querySelectorAll(".card").forEach(card => {
+        card.hidden = !card.textContent.toLowerCase().includes(query);
+      });
+    }
+  </script>
+</body>
+</html>
