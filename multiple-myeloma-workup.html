@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiple Myeloma Workup | Oncology 101</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#182c40;font:16px/1.55 system-ui,sans-serif}
+header{background:#123454;color:white;padding:28px 20px}
+header a{color:#dbeafe}
+.wrap,main{max-width:900px;margin:auto}
+main{padding:18px 16px 48px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:12px 0}
+h2{color:#123454;line-height:1.25;margin:0 0 12px}
+section,.notice{background:white;border:1px solid #cbd5e1;border-radius:14px;padding:18px;margin:16px 0}
+.notice{background:#fff7e5;border-color:#e8d39c}
+label{display:flex;align-items:flex-start;gap:12px;border:1px solid #dce5ed;border-radius:9px;padding:10px;margin:8px 0;cursor:pointer}
+input{width:19px;height:19px;flex:none;margin-top:4px;accent-color:#176d77}
+label:has(input:checked){background:#e6f5ef}
+a{color:#155e96}
+button{font:inherit;background:white;border:1px solid #a9bdcf;border-radius:20px;padding:7px 14px;cursor:pointer}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+footer{font-size:14px;color:#465e72}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="./">← Oncology 101</a>
+<h1>Multiple Myeloma</h1>
+<p>Initial diagnostic workup · Hematology</p>
+</div></header>
+<main>
+<div class="notice"><strong>Educational checklist.</strong> Tailor testing to the clinical presentation, suspected diagnosis and local guidelines. Checkboxes are temporary and are not saved.</div>
+<nav><span id="progress" aria-live="polite"></span><button id="reset" type="button">Reset checklist</button></nav>
+<section>
+<h2>1. Blood counts and chemistry</h2>
+<label><input type="checkbox"> <span>CBC with differential and peripheral blood smear review.</span></label>
+<label><input type="checkbox"> <span>Chemistry panel including calcium, creatinine, electrolytes, albumin and total protein.</span></label>
+<label><input type="checkbox"> <span>Beta-2 microglobulin and LDH for staging and risk assessment.</span></label>
+<label><input type="checkbox"> <span>Uric acid as clinically appropriate.</span></label>
+<p class="notice"><strong>Plasma cell leukemia:</strong> In a patient otherwise meeting criteria for symptomatic MM, ≥5% circulating plasma cells by peripheral smear morphology meets the IMWG definition of primary PCL. Flow cytometry can help assess clonality. Its percentages are not interchangeable with this morphologic threshold.</p>
+</section>
+<section>
+<h2>2. M-protein studies</h2>
+<label><input type="checkbox"> <span>Quantitative serum immunoglobulins.</span></label>
+<label><input type="checkbox"> <span>Serum protein electrophoresis (SPEP) and serum immunofixation (SIFE).</span></label>
+<label><input type="checkbox"> <span>Serum free light chains and ratio.</span></label>
+<label><input type="checkbox"> <span>24-hour urine total protein, UPEP and urine immunofixation (UIFE).</span></label>
+</section>
+<section>
+<h2>3. Imaging</h2>
+<label><input type="checkbox"> <span>Whole-body low-dose CT or FDG-PET/CT, according to clinical context and availability.</span></label>
+<label><input type="checkbox"> <span>Consider whole-body MRI or MRI of spine and pelvis when CT is negative or findings are equivocal and suspicion persists.</span></label>
+<p>Urgent MRI is indicated when spinal cord compression is suspected.</p>
+</section>
+<section>
+<h2>4. Bone marrow</h2>
+<label><input type="checkbox"> <span>Bone marrow aspirate and biopsy with plasma-cell quantification, IHC and/or flow cytometry.</span></label>
+<label><input type="checkbox"> <span>Plasma-cell FISH, preferably on enriched plasma cells. Include del(17p), 1q gain/amplification, 1p deletion and relevant translocations such as t(4;14), t(11;14), t(14;16) and t(14;20), per local panel. Some panels also include del(13q).</span></label>
+<p>1q gain usually denotes 3 copies and amplification ≥4 copies.</p>
+<label><input type="checkbox"> <span>Consider additional NGS testing if clinically indicated or required for a trial.</span></label>
+<label><input type="checkbox"> <span>Consider baseline clonotype identification or sample storage if future NGS-based MRD testing is planned. Confirm requirements with the testing laboratory.</span></label>
+</section>
+<section>
+<h2>5. Cardiac and other testing</h2>
+<label><input type="checkbox"> <span>NT-proBNP or BNP and echocardiography when cardiac involvement is suspected or indicated by planned therapy.</span></label>
+<label><input type="checkbox"> <span>Biopsy a suspected plasmacytoma when needed for diagnosis.</span></label>
+<label><input type="checkbox"> <span>Evaluate for AL <a href="https://www.openevidence.com/rare-disease/amyloidosis">amyloidosis</a> when suspected, for example with nephrotic proteinuria, unexplained cardiac findings, neuropathy or <a href="https://www.openevidence.com/rare-disease/macroglossia">macroglossia</a>.</span></label>
+<label><input type="checkbox"> <span>Serum viscosity if hyperviscosity is suspected.</span></label>
+<label><input type="checkbox"> <span>Hepatitis B, hepatitis C and HIV screening as appropriate before therapy.</span></label>
+<label><input type="checkbox"> <span>Consider renal biopsy for unexplained renal impairment or predominantly albuminuric proteinuria, with nephrology input.</span></label>
+</section>
+<section>
+<h2>6. Pretreatment assessment and supportive care</h2>
+<label><input type="checkbox"> <span><strong>Before anti-CD38 therapy.</strong> Obtain type and screen. Consider extended RBC phenotype or genotype before the first dose in coordination with the blood bank. Notify the blood bank that daratumumab or isatuximab can interfere with indirect antiglobulin testing and crossmatching for months.</span></label>
+<label><input type="checkbox"> <span><strong>Hepatitis B screening.</strong> Check HBsAg, total anti-HBc and anti-HBs before systemic therapy. Assess reactivation risk and arrange monitoring or antiviral prophylaxis as indicated. Screen for HCV and HIV as appropriate.</span></label>
+<label><input type="checkbox"> <span><strong>VZV prevention.</strong> Review zoster history and vaccination status. Plan antiviral prophylaxis with proteasome inhibitors or anti-CD38 therapy according to the regimen and local protocol.</span></label>
+<label><input type="checkbox"> <span><strong>Bone-directed therapy.</strong> Arrange dental evaluation before bisphosphonates or denosumab when feasible. Check calcium, renal function and 25-OH vitamin D. Address deficiencies and osteonecrosis-of-the-jaw risk.</span></label>
+<label><input type="checkbox"> <span><strong>Lenalidomide / IMiD safety.</strong> Complete applicable REMS requirements, including pregnancy testing and counseling when applicable.</span></label>
+<label><input type="checkbox"> <span><strong>VTE risk.</strong> Assess thrombosis and bleeding risk to select thromboprophylaxis for IMiD-containing regimens.</span></label>
+<label><input type="checkbox"> <span><strong>Neuropathy.</strong> Document baseline symptoms and examination before bortezomib.</span></label>
+<label><input type="checkbox"> <span><strong>Carfilzomib.</strong> Assess blood pressure, cardiovascular history and baseline ECG. Consider echocardiography or biomarkers according to risk.</span></label>
+<label><input type="checkbox"> <span><strong>Possible cord compression.</strong> New back pain with neurologic symptoms warrants urgent assessment and spine MRI through the emergency pathway.</span></label>
+<label><input type="checkbox"> <span><strong>Fertility and transplant.</strong> Discuss fertility preservation before treatment when relevant. Refer transplant-eligible patients early for evaluation.</span></label>
+</section>
+<section>
+<h2>References and related pages</h2>
+<ul>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a4d0efe9-5e54-467e-9eb4-56fa7d53b60b">Daratumumab prescribing information</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0473462-6f9d-4eca-a5bf-8620aea68e8a">Isatuximab prescribing information</a></li>
+<li><a href="https://www.fda.gov/drugs/risk-evaluation-and-mitigation-strategies-rems/information-immunomodulatory-drugs-imids">FDA IMiD REMS information</a></li>
+<li><a href="b-cell-development.html">B-cell development and myeloma origin</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34857730/">IMWG primary plasma cell leukemia definition</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/31162104/">IMWG imaging recommendations</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/37414019/">IMWG renal impairment recommendations</a></li>
+</ul>
+</section>
+<footer>Oncology 101 · Educational reference</footer>
+</main>
+<script>
+const checks=[...document.querySelectorAll('input[type="checkbox"]')];
+function update(){document.getElementById('progress').textContent=checks.filter(c=>c.checked).length+' / '+checks.length+' checked';}
+checks.forEach(c=>c.addEventListener('change',update));
+document.getElementById('reset').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);update();});
+update();
+</script>
+</body>
+</html>
