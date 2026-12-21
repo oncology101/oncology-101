@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDS / MPN / CHIP / CCUS | Oncology 101</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#183047;font:16px/1.55 system-ui,sans-serif}
+header{background:#123454;color:white;padding:28px 20px}
+header a{color:#dbeafe}
+main,.wrap{max-width:960px;margin:auto}
+main{padding:18px 16px 44px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:12px 0}
+h2,h3{line-height:1.25;color:#123454}
+section,.note{background:white;border:1px solid #cbd5e1;border-radius:14px;padding:18px;margin:16px 0}
+.note{background:#fff7e5;border-color:#e5d19b}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button{font:inherit;border:1px solid #a9bdcf;background:white;color:#17486d;padding:8px 14px;border-radius:20px;cursor:pointer}
+button[aria-selected="true"]{background:#123454;color:white}
+[hidden]{display:none!important}
+a{color:#155e96}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{border:1px solid #adc4d8;background:#e8f2fb;border-radius:12px;padding:14px}
+.card h3{margin:0 0 8px}
+.card p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d6e0e8;padding:10px}
+th{background:#e8f2fb}
+.scroll{overflow-x:auto}
+footer{font-size:14px;color:#526579}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="./">← Oncology 101</a>
+<h1>MDS / MPN / CHIP / CCUS</h1>
+<p>Clonal myeloid disorders · Hematology</p>
+</div></header>
+<main>
+<div class="tabs" role="tablist" aria-label="Myeloid sections">
+<button id="t-overview" role="tab" aria-controls="overview" aria-selected="true" data-key="overview">Overview</button>
+<button id="t-criteria" role="tab" aria-controls="criteria" aria-selected="false" tabindex="-1" data-key="criteria">Criteria</button>
+<button id="t-workup" role="tab" aria-controls="workup" aria-selected="false" tabindex="-1" data-key="workup">Workup</button>
+<button id="t-treatment" role="tab" aria-controls="treatment" aria-selected="false" tabindex="-1" data-key="treatment">Treatment</button>
+<button id="t-references" role="tab" aria-controls="references" aria-selected="false" tabindex="-1" data-key="references">References</button>
+</div>
+<div id="overview" role="tabpanel" aria-labelledby="t-overview">
+<section>
+<h2>Clonal myeloid disorders</h2>
+<p>These conditions are related through clonal hematopoiesis. Blood counts, marrow morphology, blast percentage and genetics help distinguish them.</p>
+<div class="grid">
+<div class="card"><h3>CHIP</h3><p>Clonal hematopoiesis without unexplained cytopenia or a diagnosed myeloid neoplasm.</p></div>
+<div class="card"><h3>CCUS</h3><p>Clonality plus persistent unexplained cytopenia without diagnostic criteria for a myeloid neoplasm.</p></div>
+<div class="card"><h3>MDS</h3><p>Myelodysplastic neoplasm with cytopenia and qualifying dysplasia or defining genetic findings.</p></div>
+<div class="card"><h3>MDS/MPN</h3><p>Overlap neoplasms with dysplastic and proliferative features, such as CMML.</p></div>
+<div class="card"><h3>MPN</h3><p>Myeloproliferative neoplasms include PV, ET, primary myelofibrosis and CML.</p></div>
+<div class="card"><h3>AML</h3><p>Usually ≥20% blasts in blood or marrow, with exceptions for defining genetic abnormalities.</p></div>
+</div>
+<p class="note">These categories do not represent an inevitable sequence. Many CHIP and CCUS cases never progress. MPN and MDS/MPN are distinct diagnostic groups.</p>
+</section>
+</div>
+<div id="criteria" role="tabpanel" aria-labelledby="t-criteria" hidden>
+<section><h2>Diagnostic distinctions</h2>
+<div class="scroll"><table>
+<thead><tr><th>Entity</th><th>Key features</th></tr></thead>
+<tbody>
+<tr><td>CHIP</td><td>Typically a myeloid driver mutation at VAF ≥2%, without unexplained cytopenia or myeloid neoplasm.</td></tr>
+<tr><td>CCUS</td><td>Persistent unexplained cytopenia (typically ≥4 months) with clonality, lacking diagnostic MDS or other myeloid neoplasm criteria.</td></tr>
+<tr><td>MDS</td><td>Unexplained cytopenia with ≥10% dysplasia in at least one lineage, or qualifying MDS-defining genetics. Apply entity-specific criteria.</td></tr>
+<tr><td>MDS/MPN</td><td>Combined dysplastic and proliferative features. Criteria vary by entity. For CMML, persistent monocytes ≥0.5 × 10⁹/L and ≥10% of leukocytes are required alongside additional criteria.</td></tr>
+<tr><td>MPN</td><td>Assess counts, marrow morphology and molecular findings such as JAK2, CALR, MPL or BCR::ABL1, depending on the suspected entity.</td></tr>
+<tr><td>AML</td><td>Usually ≥20% blasts. WHO and ICC permit lower counts for selected genetic entities, with different thresholds.</td></tr>
+</tbody></table></div>
+<p class="note">ICC recognizes MDS/AML in appropriate cases with 10–19% blasts. WHO uses MDS with increased blasts for many such cases. Check the specific genetic entity and classification criteria.</p>
+</section>
+</div>
+<div id="workup" role="tabpanel" aria-labelledby="t-workup" hidden>
+<section><h2>Diagnostic workup</h2>
+<ul>
+<li>CBC with differential, reticulocytes and peripheral smear.</li>
+<li>Review medications, nutritional deficiencies, infection and other causes of cytopenia.</li>
+<li>Consider marrow aspirate and biopsy with morphology and blast count.</li>
+<li>Cytogenetics and myeloid NGS when indicated.</li>
+<li>For proliferative counts, evaluate for reactive causes and order targeted molecular testing as appropriate.</li>
+</ul>
+</section>
+</div>
+<div id="treatment" role="tabpanel" aria-labelledby="t-treatment" hidden>
+<section><h2>Treatment principles</h2>
+<ul>
+<li><strong>CHIP:</strong> Usually observation and management of cardiovascular risk factors.</li>
+<li><strong>CCUS:</strong> Monitor counts and reassess if cytopenias worsen. Individualize follow-up by risk.</li>
+<li><strong>Lower-risk MDS:</strong> Consider supportive and cytopenia-directed therapies based on phenotype and risk.</li>
+<li><strong>Higher-risk MDS:</strong> Consider hypomethylating agents and early allogeneic HCT evaluation in eligible patients.</li>
+<li><strong>MPN / MDS-MPN:</strong> Treatment depends on the specific diagnosis, symptoms, thrombosis risk and disease risk.</li>
+<li><strong>AML:</strong> Urgent specialist assessment for genotype- and fitness-directed therapy.</li>
+</ul>
+</section>
+</div>
+<div id="references" role="tabpanel" aria-labelledby="t-references" hidden>
+<section><h2>References</h2>
+<ul>
+<li><a href="https://doi.org/10.1182/blood.2022015850">International Consensus Classification, 2022</a></li>
+<li><a href="https://doi.org/10.1038/s41375-022-01613-1">WHO fifth edition: myeloid neoplasms, 2022</a></li>
+</ul>
+<p>Educational summary. Confirm the full diagnostic criteria and current treatment guidelines before clinical use.</p>
+</section>
+</div>
+<footer>Oncology 101 · Educational reference</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function activate(key,focus=false){
+  const chosen=tabs.find(t=>t.dataset.key===key)||tabs[0];
+  tabs.forEach(t=>{
+    const active=t===chosen;
+    t.setAttribute('aria-selected',String(active));
+    t.tabIndex=active?0:-1;
+    document.getElementById(t.dataset.key).hidden=!active;
+  });
+  if(focus) chosen.focus();
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{location.hash=t.dataset.key;activate(t.dataset.key);});
+  t.addEventListener('keydown',e=>{
+    let n;
+    if(e.key==='ArrowRight') n=(i+1)%tabs.length;
+    else if(e.key==='ArrowLeft') n=(i+tabs.length-1)%tabs.length;
+    else if(e.key==='Home') n=0;
+    else if(e.key==='End') n=tabs.length-1;
+    else return;
+    e.preventDefault();
+    location.hash=tabs[n].dataset.key;
+    activate(tabs[n].dataset.key,true);
+  });
+});
+window.addEventListener('hashchange',()=>activate(location.hash.slice(1)));
+activate(location.hash.slice(1));
+</script>
+</body>
+</html>
