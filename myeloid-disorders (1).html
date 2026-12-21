@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDS / MPN / CHIP / CCUS | Oncology 101</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#183047;font:16px/1.55 system-ui,sans-serif}
+header{background:#123454;color:white;padding:28px 20px}
+header a{color:#dbeafe}
+main,.wrap{max-width:960px;margin:auto}
+main{padding:18px 16px 44px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:12px 0}
+h2,h3{line-height:1.25;color:#123454}
+section,.note{background:white;border:1px solid #cbd5e1;border-radius:14px;padding:18px;margin:16px 0}
+.note{background:#fff7e5;border-color:#e5d19b}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button{font:inherit;border:1px solid #a9bdcf;background:white;color:#17486d;padding:8px 14px;border-radius:20px;cursor:pointer}
+button[aria-selected="true"]{background:#123454;color:white}
+[hidden]{display:none!important}
+a{color:#155e96}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{border:1px solid #adc4d8;background:#e8f2fb;border-radius:12px;padding:14px}
+.card h3{margin:0 0 8px}
+.card p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d6e0e8;padding:10px}
+th{background:#e8f2fb}
+.scroll{overflow-x:auto}
+footer{font-size:14px;color:#526579}
+.mds-nav{display:flex;flex-wrap:wrap;gap:8px}
+.mds-nav button[aria-pressed="true"]{background:#176d77;color:white}
+button:focus-visible,a:focus-visible{outline:3px solid #168a9c;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="./">← Oncology 101</a>
+<h1>MDS / MPN / CHIP / CCUS</h1>
+<p>Clonal myeloid disorders · Hematology</p>
+</div></header>
+<main>
+<div class="tabs" role="tablist" aria-label="Myeloid sections">
+<button id="t-overview" role="tab" aria-controls="overview" aria-selected="true" data-key="overview">Overview</button>
+<button id="t-criteria" role="tab" aria-controls="criteria" aria-selected="false" tabindex="-1" data-key="criteria">Criteria</button>
+<button id="t-workup" role="tab" aria-controls="workup" aria-selected="false" tabindex="-1" data-key="workup">Workup</button>
+<button id="t-mds" role="tab" aria-controls="mds" aria-selected="false" tabindex="-1" data-key="mds">MDS</button>
+<button id="t-treatment" role="tab" aria-controls="treatment" aria-selected="false" tabindex="-1" data-key="treatment">Treatment</button>
+<button id="t-references" role="tab" aria-controls="references" aria-selected="false" tabindex="-1" data-key="references">References</button>
+</div>
+<div id="overview" role="tabpanel" aria-labelledby="t-overview">
+<section>
+<h2>Clonal myeloid disorders</h2>
+<p>These conditions are related through clonal hematopoiesis. Blood counts, marrow morphology, blast percentage and genetics help distinguish them.</p>
+<div class="grid">
+<div class="card"><h3>CHIP</h3><p>Clonal hematopoiesis without unexplained cytopenia or a diagnosed myeloid neoplasm.</p></div>
+<div class="card"><h3>CCUS</h3><p>Clonality plus persistent unexplained cytopenia without diagnostic criteria for a myeloid neoplasm.</p></div>
+<div class="card"><h3>MDS</h3><p>Myelodysplastic neoplasm with cytopenia and qualifying dysplasia or defining genetic findings.</p></div>
+<div class="card"><h3>MDS/MPN</h3><p>Overlap neoplasms with dysplastic and proliferative features, such as CMML.</p></div>
+<div class="card"><h3>MPN</h3><p>Myeloproliferative neoplasms include PV, ET, primary myelofibrosis and CML.</p></div>
+<div class="card"><h3>AML</h3><p>Usually ≥20% blasts in blood or marrow, with exceptions for defining genetic abnormalities.</p></div>
+</div>
+<p class="note">These categories do not represent an inevitable sequence. Many CHIP and CCUS cases never progress. MPN and MDS/MPN are distinct diagnostic groups.</p>
+</section>
+</div>
+<div id="criteria" role="tabpanel" aria-labelledby="t-criteria" hidden>
+<section><h2>Diagnostic distinctions</h2>
+<div class="scroll"><table>
+<thead><tr><th>Entity</th><th>Key features</th></tr></thead>
+<tbody>
+<tr><td>CHIP</td><td>Typically a myeloid driver mutation at VAF ≥2%, without unexplained cytopenia or myeloid neoplasm.</td></tr>
+<tr><td>CCUS</td><td>Persistent unexplained cytopenia (typically ≥4 months) with clonality, lacking diagnostic MDS or other myeloid neoplasm criteria.</td></tr>
+<tr><td>MDS</td><td>Unexplained cytopenia with ≥10% dysplasia in at least one lineage, or qualifying MDS-defining genetics. Apply entity-specific criteria.</td></tr>
+<tr><td>MDS/MPN</td><td>Combined dysplastic and proliferative features. Criteria vary by entity. For CMML, persistent monocytes ≥0.5 × 10⁹/L and ≥10% of leukocytes are required alongside additional criteria.</td></tr>
+<tr><td>MPN</td><td>Assess counts, marrow morphology and molecular findings such as JAK2, CALR, MPL or BCR::ABL1, depending on the suspected entity.</td></tr>
+<tr><td>AML</td><td>Usually ≥20% blasts. WHO and ICC permit lower counts for selected genetic entities, with different thresholds.</td></tr>
+</tbody></table></div>
+<p class="note">ICC recognizes MDS/AML in appropriate cases with 10–19% blasts. WHO uses MDS with increased blasts for many such cases. Check the specific genetic entity and classification criteria.</p>
+</section>
+</div>
+<div id="workup" role="tabpanel" aria-labelledby="t-workup" hidden>
+<section><h2>Diagnostic workup</h2>
+<ul>
+<li>CBC with differential, reticulocytes and peripheral smear.</li>
+<li>Review medications, nutritional deficiencies, infection and other causes of cytopenia.</li>
+<li>Consider marrow aspirate and biopsy with morphology and blast count.</li>
+<li>Cytogenetics and myeloid NGS when indicated.</li>
+<li>For proliferative counts, evaluate for reactive causes and order targeted molecular testing as appropriate.</li>
+</ul>
+</section>
+</div>
+<div id="treatment" role="tabpanel" aria-labelledby="t-treatment" hidden>
+<section><h2>Treatment principles</h2>
+<ul>
+<li><strong>CHIP:</strong> Usually observation and management of cardiovascular risk factors.</li>
+<li><strong>CCUS:</strong> Monitor counts and reassess if cytopenias worsen. Individualize follow-up by risk.</li>
+<li><strong>Lower-risk MDS:</strong> Consider supportive and cytopenia-directed therapies based on phenotype and risk.</li>
+<li><strong>Higher-risk MDS:</strong> Consider hypomethylating agents and early allogeneic HCT evaluation in eligible patients.</li>
+<li><strong>MPN / MDS-MPN:</strong> Treatment depends on the specific diagnosis, symptoms, thrombosis risk and disease risk.</li>
+<li><strong>AML:</strong> Urgent specialist assessment for genotype- and fitness-directed therapy.</li>
+</ul>
+</section>
+</div>
+<div id="references" role="tabpanel" aria-labelledby="t-references" hidden>
+<section><h2>References</h2>
+<ul>
+<li><a href="https://doi.org/10.1182/blood.2022015850">International Consensus Classification, 2022</a></li>
+<li><a href="https://doi.org/10.1038/s41375-022-01613-1">WHO fifth edition: myeloid neoplasms, 2022</a></li>
+</ul>
+<p>Educational summary. Confirm the full diagnostic criteria and current treatment guidelines before clinical use.</p>
+</section>
+</div>
+<div id="mds" role="tabpanel" aria-labelledby="t-mds" hidden>
+<section>
+<h2>Myelodysplastic neoplasms (MDS)</h2>
+<p>Explore diagnosis, risk and treatment in the sections below.</p>
+<div class="mds-nav" aria-label="MDS sections">
+<button type="button" data-mds="diagnosis" aria-pressed="true">Diagnosis</button>
+<button type="button" data-mds="workup" aria-pressed="false">Workup</button>
+<button type="button" data-mds="subtypes" aria-pressed="false">Subtypes</button>
+<button type="button" data-mds="risk" aria-pressed="false">Risk</button>
+<button type="button" data-mds="lower" aria-pressed="false">Lower risk</button>
+<button type="button" data-mds="higher" aria-pressed="false">Higher risk</button>
+<button type="button" data-mds="response" aria-pressed="false">Response</button>
+<button type="button" data-mds="sources" aria-pressed="false">Sources</button>
+</div>
+</section>
+<div data-mds-panel="diagnosis">
+<section>
+<h2>Diagnosis</h2>
+<p>Persistent unexplained cytopenia with qualifying marrow dysplasia (typically ≥10% of cells in at least one lineage) supports MDS after excluding mimics. Certain defining genetic findings can establish an MDS category under specified classification criteria. Blast counts and genetics may instead establish AML.</p>
+<p class="note">A mutation alone usually does not establish MDS. TET2, DNMT3A and TP53 variants may occur in clonal hematopoiesis. Interpret the specific variant, allelic state, cytopenias, morphology and cytogenetics together.</p>
+<h3>Marrow findings</h3>
+<ul>
+<li>Cellularity is often increased for age. Dysplasia may affect one or more lineages.</li>
+<li>Examples include pseudo-Pelger–Huët or hypogranular neutrophils, micromegakaryocytes and ring sideroblasts.</li>
+<li>Some patients have increased blasts. Hypocellular MDS exists and must be distinguished from aplastic anemia and other marrow failure disorders.</li>
+<li>Copper deficiency can mimic MDS. Evaluate reversible causes before assigning the diagnosis.</li>
+</ul>
+<h3>WHO-HAEM5 and ICC 2022</h3>
+<div class="scroll"><table>
+<thead><tr><th>Feature</th><th>WHO-HAEM5</th><th>ICC</th></tr></thead>
+<tbody>
+<tr><td>Cytopenia</td><td>Persistent, unexplained cytopenia in the clinical context.</td><td>Same principle. Common thresholds include Hb &lt;13 g/dL in men or &lt;12 in women, ANC &lt;1.8 × 10⁹/L, or platelets &lt;150 × 10⁹/L.</td></tr>
+<tr><td>Dysplasia</td><td>Typically ≥10% in at least one lineage for morphologically defined MDS. Genetically defined entities have specific criteria.</td><td>Typically ≥10% in at least one lineage. Certain genetic abnormalities can define MDS in cytopenic patients without qualifying dysplasia.</td></tr>
+<tr><td>Genetic exceptions</td><td>Genetically defined categories include MDS-5q, MDS-SF3B1 and MDS with biallelic TP53 inactivation. Apply full entity criteria.</td><td>Examples without dysplasia include qualifying del(5q), −7/del(7q), complex karyotype, SF3B1 or multi-hit TP53. Each has exclusions and thresholds.</td></tr>
+<tr><td>Blasts</td><td>MDS generally &lt;20% blasts. Many cases with 10–19% marrow blasts are MDS-IB2 unless AML-defining criteria apply.</td><td>Appropriate cases with 10–19% blasts are MDS/AML. AML genetic entities may take precedence.</td></tr>
+<tr><td>Proliferation</td><td>Assess for MDS/MPN or MPN when proliferative features are present.</td><td>WBC ≥13 × 10⁹/L, platelets ≥450 × 10⁹/L or persistent monocytosis prompt review for overlap/MPN. Exceptions exist, including some del(5q) cases.</td></tr>
+</tbody></table></div>
+<p class="note">AML-defining genetics can override the conventional 20% blast threshold. WHO and ICC use different rules for specific lesions, including NPM1 and CEBPA. Refer to the full classification tables.</p>
+</section>
+</div>
+<div data-mds-panel="workup" hidden>
+<section>
+<h2>Diagnostic workup</h2>
+<h3>Blood and reversible causes</h3>
+<ul>
+<li>CBC with differential, reticulocyte count and peripheral smear.</li>
+<li>Serum EPO for anemia treatment planning, ideally before transfusion when feasible. Do not delay necessary transfusion.</li>
+<li>Assess B12, folate, iron studies, ferritin, TSH and LDH. Consider MMA when B12 status is uncertain.</li>
+<li>HIV testing and other infectious studies as indicated.</li>
+<li>Check copper when risk factors include bariatric surgery, malabsorption or zinc exposure.</li>
+<li>Review medications, alcohol, toxins, prior chemotherapy/radiation, hemolysis, renal and liver disease.</li>
+</ul>
+<h3>Bone marrow</h3>
+<ul>
+<li>Aspirate and core biopsy with morphology, blast count, iron stain and assessment of cellularity and fibrosis. Flow cytometry is supportive and does not replace morphologic blast enumeration.</li>
+<li>Conventional karyotype. If unsuccessful, consider chromosomal microarray or targeted MDS FISH (e.g., 5q, 7q, +8, 20q, 17p/TP53; other probes as indicated). FISH does not replace a full karyotype.</li>
+<li>Myeloid NGS panel to support classification and IPSS-M. Assess TP53 allelic status using mutation and copy-number / loss-of-heterozygosity information when available.</li>
+</ul>
+<h3>Additional evaluation</h3>
+<ul>
+<li>Consider germline predisposition at any age, particularly with young onset, suggestive family history or variants such as DDX41, GATA2, RUNX1 or ETV6. Consider telomere biology disorders. Use genetics consultation and appropriate nonhematopoietic tissue for confirmation.</li>
+<li>Consider abdominal ultrasound for suspected splenomegaly or other clinical indications, including unexplained thrombocytopenia.</li>
+<li>In younger patients or those with ring sideroblasts, consider congenital sideroblastic anemia and other mimics when appropriate.</li>
+</ul>
+</section>
+</div>
+<div data-mds-panel="subtypes" hidden>
+<section>
+<h2>Subtypes</h2>
+<ul>
+<li><strong>MDS-5q:</strong> low blasts with qualifying del(5q) and specified cytogenetic exclusions.</li>
+<li><strong>MDS-SF3B1:</strong> low blasts with qualifying SF3B1 mutation and exclusions. WHO permits a ring-sideroblast-based designation in specified cases. ICC uses its own mutation and VAF criteria.</li>
+<li><strong>MDS with biallelic TP53 inactivation:</strong> genetic inactivation, which can involve mutations, deletion or copy-neutral LOH. ICC terminology and criteria differ by blast category.</li>
+<li><strong>MDS-LB:</strong> low blasts, generally &lt;5% marrow and &lt;2% peripheral blood.</li>
+<li><strong>MDS-h:</strong> hypoplastic marrow, generally ≤25% cellularity adjusted for age in WHO. Exclude aplastic anemia and inherited marrow failure.</li>
+<li><strong>MDS-IB1:</strong> WHO 5–9% marrow or 2–4% blood blasts.</li>
+<li><strong>MDS-IB2:</strong> WHO 10–19% marrow or 5–19% blood blasts, or Auer rods. ICC categorization may differ.</li>
+<li><strong>MDS with fibrosis:</strong> WHO category with increased blasts and significant marrow fibrosis. Apply the full criteria.</li>
+</ul>
+</section>
+</div>
+<div data-mds-panel="risk" hidden>
+<section>
+<h2>Risk stratification</h2>
+<p>Use IPSS-R or IPSS-M alongside clinical fitness, comorbidities, transfusion burden and patient goals.</p>
+<ul>
+<li><strong>IPSS-R:</strong> marrow blasts, cytogenetics, hemoglobin, platelets and neutrophils.</li>
+<li><strong>IPSS-M:</strong> clinical and cytogenetic features plus mutation data. Six categories range from very low to very high.</li>
+<li>IPSS-M categories are very low, low, moderate low, moderate high, high and very high.
+</li><li>A practical IPSS-R split of ≤3.5 versus &gt;3.5 is often used for lower versus higher risk. IPSS-M categories are not interchangeable with this split. Moderate-risk cases need individualized assessment.</li>
+<li>Multi-hit TP53 and adverse cytogenetics can confer poor prognosis. Monosomy 7 warrants careful risk assessment.</li>
+</ul>
+<a href="https://mds-risk-model.com/">IPSS-M calculator</a>
+</section>
+</div>
+<div data-mds-panel="lower" hidden>
+<section>
+<h2>Lower-risk MDS</h2>
+<p>Goals include symptom relief, improved counts and reduced transfusion burden. Choose therapy by anemia phenotype, del(5q), serum EPO, transfusion needs and prior treatment.</p>
+<div class="scroll"><table>
+<thead><tr><th>Scenario</th><th>Options and considerations</th></tr></thead>
+<tbody>
+<tr><td>Asymptomatic, stable counts</td><td>Observation, supportive care and serial counts.</td></tr>
+<tr><td>del(5q), symptomatic anemia</td><td>Lenalidomide is an option, particularly for transfusion-dependent anemia. US starting dose commonly 10 mg daily with renal and toxicity adjustments. ESA may be considered with low serum EPO.</td></tr>
+<tr><td>SF3B1 / ring sideroblasts</td><td>Luspatercept may be appropriate. US labeling includes ESA-naïve lower-risk MDS anemia and selected ESA-failing MDS with ring sideroblasts. Starting dose 1 mg/kg SC every 3 weeks, titrated per label up to 1.75 mg/kg.</td></tr>
+<tr><td>Other lower-risk anemia</td><td>ESA is more likely to work with serum EPO ≤500 mU/mL, especially ≤200. Higher levels predict less benefit, rather than an absolute contraindication. Luspatercept may be an option depending on eligibility and prior therapy.</td></tr>
+<tr><td>ESA failure or ineligibility</td><td>Consider imetelstat for eligible transfusion-dependent lower-risk MDS. US label requires ≥4 RBC units over 8 weeks and ESA failure, loss of response or ineligibility. Dose 7.1 mg/kg IV over 2 hours every 4 weeks. Monitor cytopenias. Trial entry thresholds included ANC ≥1.5 × 10⁹/L and platelets ≥75 × 10⁹/L. Follow the label for dose holds and monitoring.</td></tr>
+<tr><td>Hypocellular / selected immune-mediated disease</td><td>Consider ATG plus cyclosporine in carefully selected patients. Younger age, low blasts, hypocellularity or a PNH clone may support consideration. Eltrombopag may be considered in selected settings with specialist input.</td></tr>
+<tr><td>Clinically significant neutropenia or thrombocytopenia</td><td>Consider supportive care, clinical trials or HMA therapy. Selected patients may be evaluated for immunosuppression or thrombopoietin receptor agonists.</td></tr>
+</tbody></table></div>
+<p>For anemia, individualize transfusions and monitor hemoglobin with therapy. Avoid excessive hemoglobin increases. The luspatercept label uses a 10–12 g/dL target range in ESA-naïve MDS.</p>
+<h3>ESA dosing examples</h3>
+<p>Epoetin alfa 40,000–60,000 units SC weekly, sometimes more frequently, or darbepoetin 150–300 micrograms SC every 2 weeks are commonly used regimens. Confirm local protocols, blood pressure and hemoglobin targets. Consider G-CSF in selected nonresponders.</p>
+<h3>After treatment failure</h3>
+<p>Reassess diagnosis, risk, transfusion burden and treatment exposure. Consider an HMA, clinical trial, selected transplant evaluation or mutation-directed therapy. Shortened HMA schedules are used in selected lower-risk settings, with less robust evidence than standard schedules. Lenalidomide outside del(5q) and reduced-intensity HMA schedules may be considered in selected cases under specialist protocols. Ivosidenib is US-approved for relapsed/refractory IDH1-mutated MDS. Other IDH inhibitors may be off-label or investigational in MDS.</p>
+<p class="note">Drug selection and doses are educational examples. Check current prescribing information for eligibility, monitoring, dose modifications and stopping rules. Imetelstat can cause significant neutropenia and thrombocytopenia.</p>
+</section>
+</div>
+<div data-mds-panel="higher" hidden>
+<section>
+<h2>Higher-risk MDS</h2>
+<h3>Transplant evaluation</h3>
+<p>Refer eligible patients early for allogeneic HCT, the established curative option. Consider disease burden, donor availability, fitness and comorbidities. Pre-HCT cytoreduction is individualized. A blast count below 5% is not an absolute prerequisite.</p>
+<h3>Hypomethylating agents</h3>
+<ul>
+<li><strong>Azacitidine:</strong> 75 mg/m² SC or IV daily for 7 days in a 28-day cycle. A randomized phase III study demonstrated survival benefit versus conventional care in higher-risk MDS.</li>
+<li><strong>Decitabine:</strong> 20 mg/m² IV over 1 hour daily for 5 days every 28 days.</li>
+<li><strong>Oral decitabine/cedazuridine:</strong> 35 mg/100 mg daily on days 1–5 of a 28-day cycle for eligible patients. Follow the product label.</li>
+</ul>
+<p>Responses may take several cycles. In the absence of progression or unacceptable toxicity, allow adequate exposure before declaring failure, often about 4–6 cycles. Continue while benefit persists, with monitoring and dose adjustments.</p>
+<h3>Selected situations</h3>
+<ul>
+<li>Intensive chemotherapy may be considered for selected fit patients with increased blasts or AML. CPX-351 has specific AML indications.</li>
+<li>Venetoclax plus HMA is not established as routine frontline higher-risk MDS therapy. VERONA did not improve overall survival. Consider clinical trials and specialist-directed use.</li>
+<li>After HMA failure, prioritize trials, reassessment for transplant and actionable mutations. Adding venetoclax is not an established standard after HMA failure. Ivosidenib is approved for eligible relapsed/refractory IDH1-mutated MDS. Olutasidenib and enasidenib are not US-approved for MDS. Consider investigational options in a trial.</li>
+<li>TP53-mutated disease, especially multi-hit disease, carries adverse risk. Relapse remains a concern after HCT.</li>
+</ul>
+</section>
+</div>
+<div data-mds-panel="response" hidden>
+<section>
+<h2>Response assessment</h2>
+<ul>
+<li>Track CBC, symptoms, RBC and platelet transfusions, infections and treatment toxicity.</li>
+<li>Assess marrow and blasts when indicated. Use an appropriate IWG response framework and document baseline transfusion burden.</li>
+<li>For ESA therapy, reassess after an adequate trial, often 6–8 weeks at an effective dose. A hemoglobin rise (often ≥1.5 g/dL in response frameworks) or reduced transfusion need may indicate benefit. Thresholds depend on baseline transfusion status and the chosen criteria.</li>
+<li>For luspatercept, imetelstat and lenalidomide, use drug-specific dose escalation and stopping rules. Imetelstat labeling recommends stopping if transfusion burden has not decreased after 24 weeks.</li>
+<li>HMA failure requires assessment of progression, toxicity and adequate treatment duration. Avoid declaring failure solely from an early marrow result.</li>
+</ul>
+</section>
+</div>
+<div data-mds-panel="sources" hidden>
+<section>
+<h2>MDS sources</h2>
+<ul>
+<li><a href="https://doi.org/10.1038/s41375-022-01613-1">WHO-HAEM5 classification</a></li>
+<li><a href="https://doi.org/10.1182/blood.2022015850">ICC 2022 classification</a></li>
+<li><a href="https://ashpublications.org/blood/article-pdf/142/26/2268/2178041/blood_bld-2023-020079-c-main.pdf">Clinical decision-making in MDS</a></li>
+<li><a href="https://doi.org/10.1056/EVIDoa2200008">IPSS-M development and validation</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/19230772/">Azacitidine phase III survival study</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82f4d266-3f52-41eb-86ba-0abf3cf468e8">Luspatercept label</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0fab7ca-e578-43c5-9df6-bdaff4182257">Imetelstat label</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c467a460-1801-41b4-b6bb-f8df2cf26dfd">Lenalidomide label</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3495a71a-cc04-4776-851f-f185956f32af">Azacitidine label</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5975fa81-1e29-4d56-e063-6394a90a9cd5">Decitabine label</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91a0f80b-f865-4d06-a40d-4d148d99ee71">Decitabine/cedazuridine label</a></li>
+<li><a href="https://www.fda.gov/drugs/cancer-approvals/fda-approves-ivosidenib-myelodysplastic-syndromes">FDA ivosidenib MDS approval</a></li>
+<li><a href="https://ashpublications.org/blood/article-pdf/146/Supplement%201/235/2458740/blood-2810-main.pdf">VERONA phase III analysis</a></li>
+</ul>
+</section>
+</div>
+</div>
+
+<footer>Oncology 101 · Educational reference</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function activate(key,focus=false){
+  const chosen=tabs.find(t=>t.dataset.key===key)||tabs[0];
+  tabs.forEach(t=>{
+    const active=t===chosen;
+    t.setAttribute('aria-selected',String(active));
+    t.tabIndex=active?0:-1;
+    document.getElementById(t.dataset.key).hidden=!active;
+  });
+  if(focus) chosen.focus();
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{location.hash=t.dataset.key;activate(t.dataset.key);});
+  t.addEventListener('keydown',e=>{
+    let n;
+    if(e.key==='ArrowRight') n=(i+1)%tabs.length;
+    else if(e.key==='ArrowLeft') n=(i+tabs.length-1)%tabs.length;
+    else if(e.key==='Home') n=0;
+    else if(e.key==='End') n=tabs.length-1;
+    else return;
+    e.preventDefault();
+    location.hash=tabs[n].dataset.key;
+    activate(tabs[n].dataset.key,true);
+  });
+});
+window.addEventListener('hashchange',()=>activate(location.hash.slice(1)));
+activate(location.hash.slice(1));
+const mdsButtons=[...document.querySelectorAll('[data-mds]')];
+const mdsPanels=[...document.querySelectorAll('[data-mds-panel]')];
+function showMds(key){
+  mdsButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mds===key)));
+  mdsPanels.forEach(p=>p.hidden=p.dataset.mdsPanel!==key);
+}
+mdsButtons.forEach(b=>b.addEventListener('click',()=>showMds(b.dataset.mds)));
+</script>
+</body>
+</html>
