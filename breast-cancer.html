@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123454">
 <title>NCCN Evidence and Clinical Trials | Breast Cancer | Oncology 101</title>
-<meta name="description" content="An independent breast cancer clinic guide with 80 patient questions, trial results, source links and a printable PDF.">
+<meta name="description" content="Explore 80 patient questions and a 1976–2026 timeline of landmark breast cancer trials, with study links and two downloadable PDF guides.">
 <style>
 :root{--navy:#123454;--ink:#112f42;--muted:#4d6574;--border:#d3e0e8;--teal:#006b61;--blue:#125888}
 *{box-sizing:border-box}
@@ -40,6 +40,21 @@ h1{font-size:clamp(30px,3.85vw,39px);letter-spacing:-.03em;line-height:1.14}
 .preview img,.preview:before{display:block;position:absolute;inset:33px 0 auto;width:100%;height:auto;aspect-ratio:612/792;transform:rotate(4deg);border-radius:3px;background:white;box-shadow:-2px 3px 18px #031f3947}
 .preview:before{content:"";background:#c9dde3;transform:rotate(-3deg) translate(-7px,5px)}
 main{padding-top:26px;padding-bottom:20px}
+.landmarks{scroll-margin-top:16px;margin:0 0 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:20px 22px;border:1px solid var(--border);border-left:5px solid var(--teal);border-radius:14px;background:white;box-shadow:0 2px 6px #16395806}
+.landmarks .meta{font-variant-numeric:tabular-nums;font-size:13px;line-height:1.4;color:var(--teal);font-weight:650;margin-bottom:5px}
+.landmarks .description{max-width:60ch;margin-top:6px;font-size:15px;line-height:1.5;color:var(--muted)}
+.landmarks .description a{color:var(--teal);font-weight:600}
+.trial-actions{display:flex;align-items:stretch;gap:8px;flex-direction:column}
+.trial-actions a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;min-height:44px;font-size:15px;font-weight:650;border-radius:9px;color:var(--teal);background:white;border:1px solid #8cbab5;text-decoration:none}
+.trial-actions a:first-child{background:var(--teal);color:white;border-color:var(--teal)}
+.trial-actions a:hover{color:white;background:#004e47;border-color:#004e47}
+@media(max-width:700px){
+ .landmarks{padding:16px;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:21px}
+ .trial-actions{flex-direction:row;flex-wrap:wrap}
+ .trial-actions a{padding:9px 10px;gap:6px;font-size:14px;flex:1 0 auto}
+ .landmarks .description{font-size:14px}
+}
+@media print{.trial-actions{display:none}.landmarks{break-inside:avoid}}
 #browse{scroll-margin-top:14px}
 .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
 h2{font-size:23px;color:var(--navy)}
@@ -120,8 +135,8 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
       <h1>NCCN Evidence and Clinical Trials</h1>
       <p>80 questions patients ask about breast cancer, with plain-language answers, absolute benefits and links to the studies.</p>
       <div class="actions">
-        <a href="Breast_Cancer_Trials_in_Clinic.pdf" target="_blank" rel="noopener">Open PDF <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-        <a href="Breast_Cancer_Trials_in_Clinic.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PDF</a>
+        <a href="Breast_Cancer_Trials_in_Clinic.pdf" target="_blank" rel="noopener">Open Q&amp;A PDF <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="Breast_Cancer_Trials_in_Clinic.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download Q&amp;A</a>
         <span>21 pages · 26 Dec 2026</span>
       </div>
     </div>
@@ -129,6 +144,17 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
   </div>
 </header>
 <main>
+  <section class="landmarks" id="landmark-trials" aria-labelledby="landmark-title">
+    <div>
+      <p class="meta">1976–2026 · 88 trial entries · 30 pages</p>
+      <h2 id="landmark-title">Landmark Breast Cancer Trials</h2>
+      <p class="description">Follow the timeline or <a href="Landmark_Breast_Cancer_Trials.pdf#page=4" target="_blank" rel="noopener" aria-label="Browse landmark trials by clinical decision (PDF, page 4)">browse by clinical decision</a>. See what each trial asked, what changed in practice and where the evidence has limits.</p>
+    </div>
+    <div class="trial-actions">
+      <a href="Landmark_Breast_Cancer_Trials.pdf" target="_blank" rel="noopener" aria-label="Open Landmark Breast Cancer Trials PDF in a new tab">Open PDF <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a href="Landmark_Breast_Cancer_Trials.pdf" download aria-label="Download Landmark Breast Cancer Trials PDF"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PDF</a>
+    </div>
+  </section>
   <div class="row" id="browse">
     <h2>Browse by topic</h2><span id="count" role="status" aria-live="polite" aria-atomic="true">20 topics · 80 questions</span>
   </div>
