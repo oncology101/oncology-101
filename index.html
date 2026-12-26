@@ -41,10 +41,18 @@
     }
     body > .card { margin-top: 16px; }
     a { color: #1262a0; }
-    :is(.breast, .gu) { position: relative; }
-    :is(.breast, .gu) a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
-    :is(.breast, .gu) a:focus-visible::after { outline: 3px solid #1262a0; outline-offset: 2px; }
-    :is(.breast, .gu) a:hover { color: #12365a; }
+    .gu { position: relative; }
+    .gu a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+    .gu a:focus-visible::after { outline: 3px solid #1262a0; outline-offset: 2px; }
+    .gu a:hover, .breast a:hover { color: #12365a; }
+    .breast { scroll-margin-top: 22px; }
+    .breast a { text-underline-offset: 3px; line-height: 1.35; }
+    .breast a:focus-visible { outline: 3px solid #1262a0; outline-offset: 3px; border-radius: 3px; }
+    .breast-trials { border-top: 1px solid #d9e3ec; margin-top: 14px; padding-top: 13px; }
+    .breast-trials h3 { font-size: 1rem; margin: 0; line-height: 1.3; text-wrap: balance; }
+    .breast-formats { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin: 3px 0 -6px; }
+    .breast-formats a { display: inline-flex; align-items: center; min-height: 36px; font-size: 15px; }
+    .breast-formats a:last-child { font-weight: 600; }
   </style>
 </head>
 <body>
@@ -61,10 +69,17 @@
       <h2>GI Oncology</h2>
       <p>Colorectal, gastric and pancreatic cancer</p>
     </div>
-    <div class="card breast">
+    <div class="card breast" id="breast-cancer">
       <h2>Breast Cancer</h2>
       <p>HER2-positive, HR-positive and TNBC</p>
       <a href="breast-cancer.html">NCCN Evidence and Clinical Trials</a>
+      <div class="breast-trials">
+        <h3>Landmark Breast Cancer Trials</h3>
+        <div class="breast-formats">
+          <a href="breast-cancer-trials.html" aria-label="Interactive timeline of landmark breast cancer trials">Interactive timeline</a>
+          <a href="Landmark_Breast_Cancer_Trials.pdf" target="_blank" rel="noopener" aria-label="PDF of landmark breast cancer trials, 30 pages, opens in a new tab">PDF</a>
+        </div>
+      </div>
     </div>
     <div class="card">
       <h2>Thoracic Oncology</h2>
