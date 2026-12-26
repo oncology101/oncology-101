@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clinical Oncology Toolkit</title>
   <style>
@@ -39,6 +40,10 @@
       box-shadow: 0 2px 8px #0001;
     }
     a { color: #1262a0; }
+    .breast { position: relative; }
+    .breast a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+    .breast a:focus-visible::after { outline: 3px solid #1262a0; outline-offset: 2px; }
+    .breast a:hover { color: #12365a; }
   </style>
 </head>
 <body>
@@ -55,9 +60,10 @@
       <h2>GI Oncology</h2>
       <p>Colorectal, gastric and pancreatic cancer</p>
     </div>
-    <div class="card">
-      <h2>Breast Oncology</h2>
+    <div class="card breast">
+      <h2>Breast Cancer</h2>
       <p>HER2-positive, HR-positive and TNBC</p>
+      <a href="breast-cancer.html">NCCN Evidence and Clinical Trials</a>
     </div>
     <div class="card">
       <h2>Thoracic Oncology</h2>
