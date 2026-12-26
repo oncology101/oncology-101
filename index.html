@@ -39,11 +39,12 @@
       border-radius: 14px;
       box-shadow: 0 2px 8px #0001;
     }
+    body > .card { margin-top: 16px; }
     a { color: #1262a0; }
-    .breast { position: relative; }
-    .breast a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
-    .breast a:focus-visible::after { outline: 3px solid #1262a0; outline-offset: 2px; }
-    .breast a:hover { color: #12365a; }
+    :is(.breast, .gu) { position: relative; }
+    :is(.breast, .gu) a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+    :is(.breast, .gu) a:focus-visible::after { outline: 3px solid #1262a0; outline-offset: 2px; }
+    :is(.breast, .gu) a:hover { color: #12365a; }
   </style>
 </head>
 <body>
@@ -69,12 +70,16 @@
       <h2>Thoracic Oncology</h2>
       <p>NSCLC and SCLC</p>
     </div>
+    <div class="card gu">
+      <h2>GU cancers</h2>
+      <p>Renal cell carcinoma (RCC)</p>
+      <a href="gu-cancers.html">Kidney cancer – Common Qs</a>
+    </div>
   <div class="card">
   <h2>Multiple Myeloma</h2>
   <p>Workup, treatment, response and relapse</p>
   <a href="multiple-myeloma.html">Open MM →</a>
 </div>
-    </div>  
     <div class="card">
     <h2>Hereditary Cancer</h2>
     <a href="li-fraumeni.html">
