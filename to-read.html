@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12365a">
+  <title>To-Read List | Oncology 101</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #12365a;
+      --ink: #172d45;
+      --muted: #526981;
+      --teal: #006d65;
+      --mint: #e0f4ee;
+      --line: #dbe4ed;
+      --border: #bbcbd9;
+      --red: #a62b3e;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: #f1f5f9; font: 16px/1.5 system-ui, sans-serif; }
+    .wrap { width: min(1080px, 100% - 48px); margin: auto; }
+    h1, h2, p, ul { margin: 0; }
+    h1 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.035em; line-height: 1.2; }
+    h2 { font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
+    svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    a, button { color: inherit; text-underline-offset: 4px; }
+    button, input, select { font: inherit; color: inherit; }
+    button, .back { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 13px; border-radius: 9px; border: 1px solid transparent; background: transparent; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    button:hover { background: #edf3f8; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 3px solid #1d7dbe; outline-offset: 3px; }
+    header { background: var(--navy); color: white; padding: 20px 0 84px; }
+    nav, .tools, .title, .filters, .actions, .tabs, .meta, .editing { display: flex; align-items: center; gap: 10px; }
+    nav, .editing { justify-content: space-between; }
+    nav { margin-bottom: 26px; }
+    nav button { border-color: #ffffff55; }
+    nav button:hover { background: #ffffff19; }
+    nav :focus-visible { outline-color: white; }
+    .back { padding: 0; color: #dcecf9; }
+    .back:hover { color: white; text-decoration: underline; }
+    .title { gap: 13px; }
+    .title svg { color: #83e2d0; width: 33px; height: 37px; stroke-width: 1.6; }
+    #storage { margin-top: 8px; font-size: 14px; color: #d3e4f2; }
+    main.wrap { margin-top: -54px; padding-bottom: 44px; }
+    .panel, dialog { border: 1px solid var(--line); background: white; border-radius: 15px; box-shadow: 0 3px 10px #18365308; }
+    form { padding: 24px; margin-bottom: 24px; }
+    .fields { display: grid; grid-template-columns: 1.22fr 1.15fr 1fr auto; gap: 16px; align-items: end; }
+    label { display: block; min-width: 0; font-size: 14px; font-weight: 650; }
+    .fields label > input, .fields label > .select { margin-top: 7px; }
+    input, select { width: 100%; min-width: 0; height: 46px; background: white; font-size: 16px; font-weight: 400; border: 1px solid var(--border); border-radius: 9px; padding: 0 12px; }
+    input::placeholder, select:required:invalid { color: #68798d; opacity: 1; }
+    input:focus, select:focus { border-color: var(--teal); outline: 3px solid #00857724; outline-offset: 0; }
+    .select { display: block; position: relative; }
+    select { appearance: none; cursor: pointer; padding-right: 34px; text-overflow: ellipsis; }
+    .select::after { content: ""; position: absolute; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); right: 16px; top: calc(50% - 6px); pointer-events: none; }
+    option, optgroup { color: var(--ink); }
+    .primary { background: var(--teal); color: white; min-height: 46px; padding: 0 20px; font-size: 15px; }
+    .primary:hover { background: #005851; }
+    .editing { margin: -6px 0 15px; }
+    .editing button { color: var(--teal); }
+    .message { color: var(--red); font-size: 14px; overflow-wrap: anywhere; margin-top: 12px; }
+    .message:empty { display: none; }
+    #warning, noscript p { background: #fffbeb; color: #7d4612; border: 1px solid #edd099; padding: 14px 18px; margin-bottom: 18px; border-radius: 10px; }
+    .toolbar { padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--line); }
+    .tabs { gap: 24px; }
+    .tabs button { padding: 0 2px; height: 76px; position: relative; border: 0; border-radius: 0; color: var(--muted); font-size: 15px; }
+    .tabs button:hover, .tabs [aria-pressed=true] { background: transparent; color: var(--teal); }
+    .tabs [aria-pressed=true]::after { content: ""; position: absolute; inset: auto 0 -1px; border-radius: 2px; background: var(--teal); height: 3px; }
+    .count { background: #edf2f6; padding: 2px 7px; min-width: 24px; border-radius: 12px; font-size: 12px; font-variant-numeric: tabular-nums; }
+    [aria-pressed=true] .count { background: var(--mint); }
+    .filters { min-width: 0; }
+    .filters label { position: relative; }
+    .filters svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .filters input, .filters select { font-size: 14px; height: 40px; }
+    .filters input { width: 225px; padding-left: 37px; }
+    .filters select { width: 191px; }
+    #empty { text-align: center; padding: 45px 24px 56px; }
+    #empty .journals { width: 134px; height: auto; display: block; margin: 0 auto 16px; }
+    #empty p { margin: 7px auto 0; max-width: 440px; font-size: 15px; color: var(--muted); }
+    #clear { margin-top: 15px; }
+    ul { padding: 0; list-style: none; }
+    li { display: flex; align-items: center; gap: 22px; padding: 21px 24px; }
+    li + li { border-top: 1px solid var(--line); }
+    .paper { min-width: 0; flex: 1; }
+    .topic { font-size: 17px; line-height: 1.4; font-weight: 650; color: var(--navy); text-decoration: none; overflow-wrap: anywhere; }
+    .topic:hover { color: var(--teal); text-decoration: underline; }
+    .topic svg { color: var(--muted); width: 15px; height: 15px; vertical-align: -1px; margin-left: 7px; }
+    .meta { gap: 5px 10px; font-size: 13px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; overflow-wrap: anywhere; }
+    .tag { font-size: 12px; font-weight: 650; padding: 3px 9px; border-radius: 6px; background: #e8f0fb; color: #29507f; }
+    .tag[data-group="1"] { background: #f0ebfc; color: #5a4381; }
+    .tag[data-group="2"] { background: #f4f0e7; color: #68502d; }
+    .meta time::before { content: "·"; margin-right: 10px; }
+    .actions { gap: 4px; }
+    .outline, .toggle { border-color: var(--border); }
+    .toggle { margin-right: 6px; color: var(--teal); }
+    .toggle:hover { border-color: var(--teal); background: var(--mint); }
+    .icon { min-width: 40px; padding: 0; color: var(--muted); }
+    .remove:hover { background: #fff1f1; color: var(--red); }
+    dialog { width: min(400px, 100% - 36px); padding: 24px; color: var(--ink); }
+    dialog::backdrop { background: #10284170; }
+    dialog p { margin: 12px 0 24px; color: var(--muted); overflow-wrap: anywhere; }
+    dialog .actions { gap: 12px; justify-content: flex-end; }
+    .danger { background: var(--red); color: white; }
+    .danger:hover { background: #871e30; }
+    #notice:not(:empty) { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 12px 20px; font-size: 14px; font-weight: 550; background: var(--navy); color: white; border-radius: 10px; box-shadow: 0 3px 15px #152b4330; text-align: center; pointer-events: none; }
+    @media (max-width: 910px) {
+      .fields { grid-template-columns: 1fr 1fr; }
+      .toolbar { padding: 0 20px 16px; align-items: stretch; flex-direction: column; gap: 14px; }
+      .tabs { border-bottom: 1px solid var(--line); }
+      .tabs button { height: 58px; }
+      .filters label { flex: 1; }
+      .filters input, .filters select { width: 100%; height: 44px; font-size: 16px; }
+      li { padding: 18px 20px; gap: 12px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 28px); }
+      header { padding: 14px 0 65px; }
+      nav { margin-bottom: 20px; }
+      .tools { gap: 5px; }
+      nav button { padding: 0 9px; font-size: 13px; gap: 5px; }
+      .back { gap: 4px; font-size: 13px; }
+      nav svg { width: 16px; height: 16px; }
+      .title { gap: 8px; }
+      .title svg { width: 27px; height: 31px; }
+      #storage { font-size: 13px; margin-top: 6px; }
+      main.wrap { margin-top: -46px; }
+      form { padding: 17px; margin-bottom: 16px; }
+      .fields { grid-template-columns: minmax(0, 1fr) auto; gap: 13px 10px; }
+      .fields label:nth-child(-n+2) { grid-column: 1 / -1; }
+      .fields label > input, .fields label > .select { margin-top: 5px; }
+      .primary { padding: 0 13px; }
+      .toolbar { padding: 0 16px 16px; }
+      .tabs { justify-content: space-between; gap: 8px; }
+      .tabs button { font-size: 14px; gap: 5px; }
+      .filters { gap: 8px; }
+      .filters input { padding-left: 32px; }
+      .filters svg { left: 9px; }
+      .filters select { padding-left: 9px; padding-right: 26px; }
+      .filters .select::after { right: 12px; }
+      li { flex-direction: column; align-items: stretch; padding: 17px 16px; }
+      .actions { gap: 8px; }
+      .toggle { margin-right: auto; }
+      .actions button { min-height: 44px; }
+      .icon { min-width: 44px; }
+      #empty { padding: 27px 16px 34px; }
+      #empty .journals { width: 105px; margin-bottom: 12px; }
+    }
+    @media (max-width: 410px) {
+      .filters { flex-direction: column; align-items: stretch; }
+      .primary { font-size: 14px; padding: 0 12px; }
+      nav button { padding: 0 7px; }
+    }
+    @media (max-width: 360px) {
+      nav button svg { display: none; }
+      .fields { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21.5V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v17.5l-7-4.8z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12 5 5 10-11"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap">
+      <nav aria-label="Navigation and backups">
+        <a class="back" href="index.html"><svg aria-hidden="true"><use href="#arrow"/></svg>Oncology 101</a>
+        <div class="tools">
+          <button type="button" id="import" title="Add papers from a To-Read List backup"><svg aria-hidden="true"><use href="#upload"/></svg>Import</button>
+          <input type="file" id="backup" hidden accept=".json,application/json" aria-label="Import a backup">
+          <button type="button" id="export" title="Download a backup of all papers"><svg aria-hidden="true"><use href="#download"/></svg>Export</button>
+        </div>
+      </nav>
+      <h1 class="title"><svg aria-hidden="true"><use href="#bookmark"/></svg>To-Read List</h1>
+      <p id="storage">Your list is saved in this browser only. Export a backup before switching devices or clearing site data.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p>Enable JavaScript to save and open your reading list.</p></noscript>
+    <div id="warning" role="alert" hidden></div>
+    <form class="panel" id="entry" autocomplete="off" aria-label="Add or edit a paper">
+      <div class="editing" id="editBar" hidden>
+        <h2>Edit paper</h2>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+      <div class="fields">
+        <label>Topic
+          <input id="topic" type="text" required maxlength="500" placeholder="e.g. HER2-low breast cancer">
+        </label>
+        <label>Paper or article link
+          <input id="url" type="text" inputmode="url" required placeholder="Paste a link or DOI" autocapitalize="none" spellcheck="false">
+        </label>
+        <label>Cancer type
+          <span class="select">
+            <select id="category" required>
+              <option value="" disabled selected>Choose type</option>
+              <optgroup label="Solid tumors">
+                <option>Breast</option>
+                <option value="GI">GI (Gastrointestinal)</option>
+                <option value="GU">GU (Genitourinary)</option>
+                <option>Thoracic</option>
+                <option>Skin</option>
+                <option>Head &amp; Neck</option>
+                <option>Gynecologic</option>
+                <option>CNS</option>
+                <option>Endocrine</option>
+                <option>Neuroendocrine</option>
+                <option>Sarcoma</option>
+                <option>Germ Cell</option>
+                <option>Unknown Primary</option>
+              </optgroup>
+              <optgroup label="Hematology">
+                <option>Leukemia</option>
+                <option>Lymphoma</option>
+                <option>Multiple Myeloma</option>
+                <option>MDS / MPN</option>
+                <option>Benign Hematology</option>
+                <option>Transplant &amp; Cellular Therapy</option>
+              </optgroup>
+              <optgroup label="Other topics">
+                <option>General Oncology</option>
+                <option>Hereditary Cancer</option>
+                <option>Pediatric Oncology</option>
+                <option>Supportive Care</option>
+                <option>Other</option>
+              </optgroup>
+            </select>
+          </span>
+        </label>
+        <button type="submit" class="primary" id="save" disabled>
+          <svg aria-hidden="true"><use href="#plus"/></svg><span>Save paper</span>
+        </button>
+      </div>
+      <p class="message" id="error" role="alert"></p>
+    </form>
+
+    <section class="panel" aria-label="Saved papers">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Reading status">
+          <button type="button" data-view="unread" aria-pressed="true">To read <span class="count">0</span></button>
+          <button type="button" data-view="read" aria-pressed="false">Read <span class="count">0</span></button>
+          <button type="button" data-view="all" aria-pressed="false">All <span class="count">0</span></button>
+        </div>
+        <div class="filters">
+          <label>
+            <svg aria-hidden="true"><use href="#find"/></svg>
+            <input type="search" id="search" aria-label="Search papers by topic or link" placeholder="Search papers">
+          </label>
+          <label class="select">
+            <select id="filter" aria-label="Filter by cancer type">
+              <option value="">All cancer types</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <ul id="list"></ul>
+      <div id="empty">
+        <svg class="journals" aria-hidden="true" viewBox="0 0 154 110" stroke-width="2">
+          <ellipse cx="77" cy="57" rx="60" ry="48" fill="#eef7fa" stroke="none"/>
+          <ellipse cx="76" cy="94" rx="55" ry="5" fill="#d8e8f0" stroke="none"/>
+          <g stroke="#365775">
+            <path d="m28 54 11-11h83v32l-9 14H34q-6 0-6-6z" fill="#b8d2e7"/>
+            <path d="M39 40h85l-11 15H28z" fill="#eef6fd"/>
+            <path d="M34 75h83l-4 7 2 7H34a7 7 0 0 1 0-14z" fill="#fff"/>
+            <path d="M117 75H34a7 7 0 0 0 0 14h82" stroke-width="3.5"/>
+            <path d="M105 82H46" stroke="#c3d6e4"/>
+            <path d="M44 50h79a8 8 0 0 1 0 16H44l3-8z" fill="white"/>
+            <path d="M43 50h81a8 8 0 0 1 0 16H43" stroke-width="3"/>
+            <path d="M43 50 59 24h53l17 27q-3-1-7-1z" fill="#90d8c9"/>
+            <path d="M53 58h60" stroke="#c3d6e4"/>
+            <path d="m49 40-3-18 64-10 5 31-64 9z" fill="#fff"/>
+            <path d="m56 29 26-4m-25 11 40-6m-39 12 31-5" stroke="#89a4ba"/>
+            <path d="m91 52 14-2v26l-7-5-7 5z" fill="#36b79d" stroke="#086d66"/>
+          </g>
+          <path d="M22 26h10m-5-5v10m99-15h7m-3.5-3.5v7M139 67h8m-4-4v8" stroke="#44ae9c" stroke-width="2.6"/>
+        </svg>
+        <h2 id="emptyTitle">No papers saved yet</h2>
+        <p id="emptyHint">Add a topic, paste a link and choose a cancer type above.</p>
+        <button class="outline" id="clear" type="button" hidden>Clear filters</button>
+      </div>
+    </section>
+    <div id="notice" role="status" aria-atomic="true"></div>
+  </main>
+
+  <template id="row">
+    <li>
+      <div class="paper">
+        <a class="topic" target="_blank" rel="noopener noreferrer"><span></span><svg aria-hidden="true"><use href="#open"/></svg></a>
+        <div class="meta"><span class="tag"></span><span class="host"></span><time></time></div>
+      </div>
+      <div class="actions">
+        <button class="toggle" type="button"><svg aria-hidden="true"><use href="#check"/></svg><span>Mark read</span></button>
+        <button class="icon edit" type="button" title="Edit paper"><svg aria-hidden="true"><use href="#pencil"/></svg></button>
+        <button class="icon remove" type="button" title="Delete paper"><svg aria-hidden="true"><use href="#trash"/></svg></button>
+      </div>
+    </li>
+  </template>
+  <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <h2 id="confirmTitle">Delete this paper?</h2>
+    <p id="confirmText"></p>
+    <div class="actions">
+      <button type="button" class="outline" id="keep" autofocus>Cancel</button>
+      <button type="button" class="danger" id="delete">Delete</button>
+    </div>
+  </dialog>
+
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const key = 'onc101-to-read-v1';
+    const tabs = [...document.querySelectorAll('[data-view]')];
+    const categoryGroup = new Map();
+    const dates = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    let papers = [], view = 'unread', editing = null, pendingDelete = null, snapshot = null, noticeTimer;
+
+    // The entry and filter menus share one set of categories.
+    document.querySelectorAll('#category optgroup').forEach((group, index) => {
+      $('filter').append(group.cloneNode(true));
+      for (const option of group.children) categoryGroup.set(option.value, index);
+    });
+
+    function notice(message) {
+      clearTimeout(noticeTimer);
+      $('notice').textContent = message;
+      noticeTimer = setTimeout(() => { $('notice').textContent = ''; }, 3500);
+    }
+
+    function warning(message) {
+      $('warning').textContent = message;
+      $('warning').hidden = !message;
+      if (message) $('warning').scrollIntoView({block: 'nearest'});
+    }
+
+    function paperLink(value) {
+      if (typeof value !== 'string') return null;
+      let link = value.trim();
+      if (!link || /[\s\\]/.test(link.replace(/^doi:\s*/i, ''))) return null;
+      if (/^(?:doi:\s*)?10\.\d{4,9}\/.+/i.test(link)) {
+        link = 'https://doi.org/' + link.replace(/^doi:\s*/i, '');
+      } else if (!/^[a-z][a-z\d+.-]*:/i.test(link)) {
+        link = 'https://' + link;
+      }
+      if (!/^https?:\/\/[^/]/i.test(link)) return null;
+      try {
+        const url = new URL(link);
+        if (!url.hostname.includes('.') || url.username || url.password) return null;
+        return url.href;
+      } catch {
+        return null;
+      }
+    }
+
+    // Treat imported files and browser data as untrusted. Restore only known fields.
+    function parseList(text) {
+      const data = JSON.parse(text);
+      if (data?.format !== key || !Array.isArray(data.papers)) throw new Error('Invalid list');
+      return data.papers.map(item => {
+        const url = paperLink(item?.url);
+        if (!url || typeof item.topic !== 'string' || !item.topic.trim() || item.topic.length > 500 ||
+            !categoryGroup.has(item.type) || typeof item.read !== 'boolean' ||
+            !Number.isSafeInteger(item.added) || item.added < 0 || isNaN(new Date(item.added))) {
+          throw new Error('Invalid paper');
+        }
+        return {topic: item.topic.trim(), url, type: item.type, read: item.read, added: item.added};
+      });
+    }
+
+    function loadList() {
+      try {
+        const stored = localStorage.getItem(key);
+        papers = stored === null ? [] : parseList(stored);
+        snapshot = stored;
+      } catch {
+        warning('Could not load your list. Check that this browser allows site storage, then reload. Existing data has been left in place.');
+        $('save').disabled = $('import').disabled = true;
+        return;
+      }
+      warning('');
+      $('save').disabled = $('import').disabled = false;
+      if ($('confirm').open) $('confirm').close();
+      render();
+    }
+
+    function saveList(next) {
+      try {
+        if (localStorage.getItem(key) !== snapshot) {
+          loadList();
+          notice('The list changed in another tab. Review the updated list and try again.');
+          return false;
+        }
+        const json = JSON.stringify({format: key, papers: next});
+        localStorage.setItem(key, json);
+        snapshot = json;
+        papers = next;
+        warning('');
+        return true;
+      } catch {
+        warning('Changes could not be saved. Export your current list and check available storage or browser permissions.');
+        return false;
+      }
+    }
+
+    function matches(paper) {
+      const query = $('search').value.toLowerCase().trim();
+      return (!$('filter').value || $('filter').value === paper.type) &&
+        [paper.topic, paper.type, paper.url].some(value => value.toLowerCase().includes(query));
+    }
+
+    function resetFilters() {
+      $('filter').value = '';
+      $('search').value = '';
+    }
+
+    function rowFor(paper) {
+      const row = $('row').content.firstElementChild.cloneNode(true);
+      const link = row.querySelector('.topic');
+      link.href = paper.url;
+      link.title = paper.url;
+      link.querySelector('span').textContent = paper.topic;
+      row.querySelector('.host').textContent = new URL(paper.url).hostname.replace(/^www\./, '');
+      const tag = row.querySelector('.tag');
+      tag.textContent = paper.type;
+      tag.dataset.group = categoryGroup.get(paper.type);
+      const time = row.querySelector('time');
+      time.dateTime = new Date(paper.added).toISOString();
+      time.textContent = dates.format(paper.added);
+      time.title = 'Date saved';
+      const toggle = row.querySelector('.toggle');
+      if (paper.read) {
+        toggle.querySelector('use').setAttribute('href', '#undo');
+        toggle.querySelector('span').textContent = 'Mark unread';
+      }
+      toggle.setAttribute('aria-label', (paper.read ? 'Mark unread' : 'Mark read') + ' — ' + paper.topic);
+      toggle.onclick = () => {
+        const changed = {...paper, read: !paper.read};
+        const position = [...$('list').children].indexOf(row);
+        if (!saveList(papers.map(item => item === paper ? changed : item))) return;
+        render();
+        const rows = $('list').children;
+        const adjacent = rows[Math.min(rows.length - 1, position)];
+        (adjacent?.querySelector('.toggle') || document.querySelector('[aria-pressed=true]')).focus({preventScroll: true});
+        notice(changed.read ? 'Marked as read.' : 'Marked as unread.');
+      };
+      const edit = row.querySelector('.edit');
+      edit.setAttribute('aria-label', 'Edit ' + paper.topic);
+      edit.onclick = () => {
+        editing = paper;
+        $('topic').value = paper.topic;
+        $('url').value = paper.url;
+        $('category').value = paper.type;
+        $('error').textContent = '';
+        $('editBar').hidden = false;
+        $('save').querySelector('use').setAttribute('href', '#check');
+        $('save').querySelector('span').textContent = 'Save changes';
+        $('entry').scrollIntoView({block: 'nearest'});
+        $('topic').focus();
+      };
+      const remove = row.querySelector('.remove');
+      remove.setAttribute('aria-label', 'Delete ' + paper.topic);
+      remove.onclick = () => {
+        pendingDelete = paper;
+        $('confirmText').textContent = '“' + paper.topic + '” will be removed from your list.';
+        $('confirm').showModal();
+      };
+      return row;
+    }
+
+    function render() {
+      const filtered = papers.filter(matches);
+      const readCount = filtered.filter(item => item.read).length;
+      const counts = {all: filtered.length, read: readCount, unread: filtered.length - readCount};
+      for (const tab of tabs) {
+        tab.setAttribute('aria-pressed', String(view === tab.dataset.view));
+        tab.querySelector('.count').textContent = counts[tab.dataset.view];
+      }
+      const visible = filtered.filter(item => view === 'all' || item.read === (view === 'read'));
+      $('list').replaceChildren(...visible.map(rowFor));
+      $('empty').hidden = visible.length > 0;
+      $('export').disabled = !papers.length;
+      if (visible.length) return;
+      const searching = Boolean($('filter').value || $('search').value.trim());
+      $('clear').hidden = !searching;
+      let title = 'No papers saved yet';
+      let hint = 'Add a topic, paste a link and choose a cancer type above.';
+      if (searching) {
+        title = 'No matching papers in this view';
+        hint = 'Try another search, cancer type or reading status.';
+      } else if (view === 'read') {
+        title = 'No finished papers yet';
+        hint = 'Choose “Mark read” on a saved paper to move it here.';
+      } else if (papers.length) {
+        title = 'You’re all caught up';
+        hint = 'Open the Read tab to revisit a paper or add a new one above.';
+      }
+      $('emptyTitle').textContent = title;
+      $('emptyHint').textContent = hint;
+    }
+
+    function clearForm() {
+      editing = null;
+      $('entry').reset();
+      $('error').textContent = '';
+      $('editBar').hidden = true;
+      $('save').querySelector('use').setAttribute('href', '#plus');
+      $('save').querySelector('span').textContent = 'Save paper';
+    }
+
+    function formError(message, field) {
+      $('error').textContent = message;
+      $(field).focus();
+    }
+
+    $('entry').oninput = () => { $('error').textContent = ''; };
+    $('entry').onsubmit = event => {
+      event.preventDefault();
+      const topic = $('topic').value.trim();
+      const url = paperLink($('url').value);
+      const type = $('category').value;
+      if (!topic) return formError('Enter a topic for the paper.', 'topic');
+      if (!url) return formError('Enter a valid web link or a DOI such as 10.1234/example.', 'url');
+      if (!categoryGroup.has(type)) return formError('Choose a cancer type.', 'category');
+
+      const original = editing && papers.find(item => item.url === editing.url && item.added === editing.added);
+      if (editing && (!original || original.topic !== editing.topic || original.type !== editing.type)) {
+        return formError('This paper changed elsewhere. Cancel and reopen it to review its latest details.', 'cancel');
+      }
+      const duplicate = papers.find(item => item !== original && item.url === url);
+      if (duplicate) {
+        return formError('This link is already saved as “' + duplicate.topic + '” in ' + (duplicate.read ? 'Read.' : 'To read.'), 'url');
+      }
+      const paper = {topic, url, type, read: original?.read ?? false, added: original?.added ?? Date.now()};
+      const next = original ? papers.map(item => item === original ? paper : item) : [paper, ...papers];
+      if (!saveList(next)) return;
+      if (!matches(paper)) resetFilters();
+      if (view !== 'all') view = paper.read ? 'read' : 'unread';
+      clearForm();
+      render();
+      notice(original ? 'Changes saved.' : 'Paper saved.');
+    };
+    $('cancel').onclick = () => { clearForm(); $('topic').focus(); };
+    $('keep').onclick = () => $('confirm').close();
+    $('delete').onclick = () => {
+      $('confirm').close();
+      if (!pendingDelete || !papers.includes(pendingDelete)) return;
+      if (!saveList(papers.filter(item => item !== pendingDelete))) return;
+      if (editing?.url === pendingDelete.url) clearForm();
+      pendingDelete = null;
+      render();
+      notice('Paper deleted.');
+    };
+    for (const tab of tabs) tab.onclick = () => { view = tab.dataset.view; render(); };
+    $('search').oninput = $('filter').onchange = render;
+    $('clear').onclick = () => { resetFilters(); render(); $('search').focus(); };
+
+    $('export').onclick = () => {
+      const json = JSON.stringify({format: key, papers}, null, 2);
+      const file = new Blob([json], {type: 'application/json'});
+      const link = document.createElement('a');
+      link.download = 'Oncology-101-To-Read-' + new Date().toISOString().slice(0, 10) + '.json';
+      link.href = URL.createObjectURL(file);
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 15000);
+    };
+    $('import').onclick = () => $('backup').click();
+    $('backup').onchange = async () => {
+      const file = $('backup').files[0];
+      $('backup').value = '';
+      if (!file) return;
+      let incoming;
+      try {
+        incoming = parseList(await file.text());
+      } catch {
+        warning('Choose a valid JSON backup exported from the Oncology 101 To-Read List. Your list has not changed.');
+        return;
+      }
+      // Merge by link, leaving existing topics and reading status unchanged.
+      const known = new Set(papers.map(item => item.url));
+      const additions = [];
+      for (const item of incoming) {
+        if (!known.has(item.url)) {
+          additions.push(item);
+          known.add(item.url);
+        }
+      }
+      warning('');
+      if (!additions.length) return notice('No new papers in this backup.');
+      if (!saveList([...additions, ...papers].sort((a, b) => b.added - a.added))) return;
+      view = 'all';
+      resetFilters();
+      render();
+      notice('Imported ' + additions.length + (additions.length === 1 ? ' paper.' : ' papers.') + ' Existing entries kept.');
+    };
+
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) loadList();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) loadList(); });
+    loadList();
+  </script>
+</body>
+</html>
