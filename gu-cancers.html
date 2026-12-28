@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123454">
 <title>GU cancers | Oncology 101</title>
-<meta name="description" content="Kidney cancer resources. Explore the 66-study timeline, search 152 common questions, practice 38 cases and review scan schedules and treatment decisions.">
+<meta name="description" content="Kidney cancer resources. Explore 66 landmark studies, review 42 trials cited by NCCN, search 152 common questions and practice 38 cases.">
 <style>
 :root{--navy:#123454;--blue:#15577e;--green:#00685f;--ink:#18394f;--muted:#4b6476;--line:#d0dde6}
 *{box-sizing:border-box}
@@ -66,6 +66,10 @@ footer p{padding-top:17px;border-top:1px solid var(--line)}
  .list a{padding:12px 14px}h2{font-size:21px;margin-bottom:12px}.source{margin-top:12px}
 }
 .trial-panel{padding:19px 22px;margin:0 0 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 28px;border-radius:13px;border:1px solid var(--line);border-left:5px solid var(--green);background:white;box-shadow:0 2px 5px #16395806;scroll-margin-top:16px}
+#nccn-trials{--green:var(--blue)}
+#nccn-trials .trial-links a:not(:first-child){border-color:#9eb7c9}
+#nccn-trials .trial-links a:hover{background:var(--navy);border-color:var(--navy)}
+@media(min-width:721px){.trial-links{min-width:207px}}
 .trial-panel h2{margin:4px 0 6px;color:var(--navy);font-size:23px}
 .trial-panel .meta{font-weight:660;font-size:13px;color:var(--green);letter-spacing:.015em}
 .trial-panel p{color:var(--muted);font-size:15px;max-width:65ch}
@@ -81,6 +85,12 @@ footer p{padding-top:17px;border-top:1px solid var(--line)}
  .trial-links{flex-direction:row;flex-wrap:wrap;gap:8px}
  .trial-links a{font-size:14px;padding:9px 12px;flex:1 0 auto;min-height:43px;gap:6px}
 }
+@media(max-width:720px){
+ .trial-panel .meta{font-size:12px;letter-spacing:0;text-wrap:balance}
+ .trial-links{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .trial-links a{padding-inline:6px}
+}
+@media(max-width:404px){.trial-links{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -99,13 +109,24 @@ footer p{padding-top:17px;border-top:1px solid var(--line)}
 <main>
   <section id="landmark-trials" class="trial-panel" aria-labelledby="trial-title">
     <div>
-      <div class="meta">NCCN v2.2027 &nbsp; · &nbsp; 42 cited trials &nbsp; · &nbsp; 16 clinical decisions</div>
-      <h2 id="trial-title">Kidney Cancer Trials in Clinical Practice</h2>
-      <p>See the current recommendation and the trial behind it. Search by drug, study or NCCN page, or <a href="Landmark_Kidney_Cancer_Trials.pdf#page=5" target="_blank" rel="noopener">browse the PDF by clinical decision</a>.</p>
+      <div class="meta">1995–2026 · 66 studies · 22 clinical decisions</div>
+      <h2 id="trial-title">Landmark Kidney Cancer Trials</h2>
+      <p>Explore the question, results, change in practice and caveats for each trial. Search by drug or study, or <a href="Landmark_Kidney_Cancer_Trials.pdf#page=5" target="_blank" rel="noopener">browse the PDF by clinical decision</a>.</p>
     </div>
     <div class="trial-links">
-      <a href="kidney-cancer-trials.html">Guideline &amp; timeline <span aria-hidden="true">→</span></a>
-      <a href="Landmark_Kidney_Cancer_Trials.pdf" target="_blank" rel="noopener" aria-label="Open the 22-page kidney cancer trials PDF in a new tab">PDF · 22 pages</a>
+      <a href="kidney-cancer-trials.html">Interactive timeline <span aria-hidden="true">→</span></a>
+      <a href="Landmark_Kidney_Cancer_Trials.pdf" target="_blank" rel="noopener" aria-label="Open the 29-page landmark kidney cancer trials PDF in a new tab">PDF · 29 pages</a>
+    </div>
+  </section>
+  <section id="nccn-trials" class="trial-panel" aria-labelledby="nccn-trial-title">
+    <div>
+      <div class="meta">NCCN v2.2027 · 42 trials · 16 clinical decisions</div>
+      <h2 id="nccn-trial-title">Kidney Cancer Trials Cited by NCCN</h2>
+      <p>Find the trials behind specific recommendations. Search by drug, study or NCCN page, or <a href="NCCN_Kidney_Cancer_Trials.pdf#page=5" target="_blank" rel="noopener">browse the PDF by clinical decision</a>.</p>
+    </div>
+    <div class="trial-links">
+      <a href="kidney-cancer-nccn-trials.html">Interactive guide <span aria-hidden="true">→</span></a>
+      <a href="NCCN_Kidney_Cancer_Trials.pdf" target="_blank" rel="noopener" aria-label="Open the 22-page PDF of trials cited by NCCN in a new tab">PDF · 22 pages</a>
     </div>
   </section>
   <h2 style="margin:22px 0 5px">Kidney cancer questions</h2>
