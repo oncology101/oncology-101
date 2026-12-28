@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FINAL algorithm · Kidney cancer | Oncology 101</title>
+<meta name="description" content="Interactive renal cell carcinoma tables for workup, Stages I–IV, surveillance, recurrence and systemic therapy. Compare two stages side by side.">
+<meta name="theme-color" content="#102f4b">
+<style>:root{--bg:#f3f6f9;--ink:#1d374b;--navy:#102f4b;--muted:#4e6879;--blue:#165b84;--teal:#00675d;--line:#cfdee6;--mint:#e4f4ef;--paper:#fff;--soft:#f6fafc;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+p+p{margin-top:7px}a{color:var(--blue);text-underline-offset:3px}a:hover{color:var(--teal)}
+button,select,input{color:inherit;font:inherit;min-width:0}button,select,summary{cursor:pointer}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #279f99;outline-offset:3px}
+[hidden],body:not(.ready) .live{display:none!important}
+.sr,.skip:not(:focus){position:absolute;inset-inline-start:-10000px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:8px;background:white;padding:8px;z-index:5}
+svg{display:inline-block;flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.wrap{width:min(1104px,calc(100% - 64px));margin:auto}
+header{background:var(--navy);color:white}
+.top,.crumbs,.related,.tools,.intro,.finder,.outline,.names,.refline,.next,.picker{display:flex;align-items:center}
+.top{justify-content:space-between;min-height:54px;font-size:14px;font-weight:600}
+.top a{color:inherit;text-decoration:none}.top a:hover{text-decoration:underline}
+.crumbs{gap:13px}.crumbs span{color:#87afc7}.crumbs span:last-child{color:#a6e5d6}.crumbs a:first-child{font-size:16px;letter-spacing:-.025em}
+.related{gap:22px;color:#d7e8f4;font-size:14px}
+.intro{justify-content:space-between;gap:18px;margin:22px 0}
+.eyebrow{font-size:12px;font-weight:750;color:var(--teal);text-transform:uppercase;letter-spacing:.105em}
+h1,h2,th,.names{color:var(--navy)}
+h1{font-size:clamp(30px,3.4vw,39px);line-height:1.14;letter-spacing:-.04em;margin-top:2px}
+h2{font-size:25px;letter-spacing:-.03em;line-height:1.22}
+.tools{gap:10px;align-self:center}
+.finder,.outline,select{border:1px solid #bdcfda;min-height:42px;background:#fff;border-radius:9px;box-shadow:0 1px 2px #102f4b06;font-size:14px}
+.finder{width:clamp(240px,26vw,298px);gap:7px;padding:0 10px 0 13px;color:var(--muted)}
+.finder:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px #c8eee6}
+.finder input{flex:1;width:100%;font-size:15px;border:none;background:transparent;outline:none;color:var(--ink);padding:8px 0}
+input[type=search]::-webkit-search-cancel-button{display:none}
+.finder input::placeholder{color:#577183}
+.finder button{padding:0;display:grid;place-items:center;width:28px;height:34px;background:none;border:none}
+.finder kbd{display:grid;place-items:center;width:21px;height:22px;border:1px solid var(--line);border-radius:4px;background:var(--soft);font-size:12px}
+#clear:not([hidden])+kbd{display:none}
+.outline{color:var(--navy);font-weight:650;padding:8px 14px;gap:8px;justify-content:center}
+.outline:hover,select:hover{background-color:var(--soft);border-color:#739aac}
+#views{display:flex;gap:4px;flex-wrap:wrap;padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px #142f4a05}
+#views a{display:flex;flex:auto;align-items:center;justify-content:center;gap:7px;min-height:40px;border-radius:8px;text-decoration:none;color:#244562;font-weight:620;font-size:15px;padding:7px 10px;white-space:nowrap}
+#views a:last-child{color:var(--teal);background:#edf7f4}
+#views a:hover{background:#e7f0f6}
+#views a[aria-current=page]{background:var(--teal);color:#fff;box-shadow:0 1px 2px #0e464e16}
+#tables:focus{outline:0}.panel{scroll-margin-top:18px}
+.context{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:24px 0 16px}
+.names{gap:10px 13px;flex-wrap:wrap}
+.names span{font-weight:650;line-height:1.35;font-size:15px;color:var(--teal)}
+.context p{max-width:85ch;font-size:15px;color:var(--muted);margin-top:5px}
+.filter,.picker label{display:flex;align-items:center;font-size:14px;font-weight:620;gap:10px;color:var(--muted)}
+.filter{flex:none}
+select{cursor:pointer;max-width:100%;padding:8px 31px 8px 12px;color:var(--navy);font-weight:610;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%231b506c' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") right 10px center no-repeat}
+select:hover{background-color:var(--soft)}
+select.chosen{border-color:#3e9285;background-color:#e9f7f2;color:#00564c}
+.frame{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden;box-shadow:0 2px 7px #14344e05}
+table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:15.5px;line-height:1.47}
+thead{background:#163b5b}thead th{color:#fff;vertical-align:middle;font-weight:650;font-size:14px;letter-spacing:.015em;padding:10px 20px}
+thead th:first-child{width:19%}
+thead th+th{border-left:1px solid #ffffff30}
+tbody th,td{padding:13px 20px;vertical-align:top;overflow-wrap:anywhere}
+tbody th{background:var(--soft);font-size:16px;font-weight:700;line-height:1.32;letter-spacing:-.012em}
+tbody th small{display:block;font-size:13px;line-height:1.4;font-weight:500;color:var(--muted);margin-top:3px;letter-spacing:0}
+tr+tr>:is(th,td){border-top:1px solid #d9e4eb}
+td{border-left:1px solid #d9e4eb}
+td b{font-weight:670;color:#164563}td strong{color:#13344d;font-weight:685}
+td a{font-weight:620;text-decoration-color:#82b2c5}
+tr{scroll-margin-block:80px}
+tbody tr:focus{outline:0}
+tbody tr.spot>*,tbody tr.spot:hover>*{background:#fff5d8}
+tbody tr.spot th{box-shadow:inset 4px 0 #bb7215}
+tbody tr:hover td{background:#f9fbfc}
+tbody tr:hover th{background:#eef5f8}
+.pair thead th:first-child{width:16%}.pair tbody th,.pair td,.pair thead th{padding-inline:16px}
+.pair td{font-size:15px}
+.pair thead th small{display:block;color:#d0e7f4;font-size:13px;font-weight:500}
+#stage-1 tr:last-child td p+p{border-top:1px dotted #cedee3;margin-top:9px;padding-top:9px}
+#stage-1 tr:last-child td p:first-child[hidden]~p{border-top:none;margin-top:0;padding-top:0}
+.note,.benefits{border-top:1px solid var(--line);background:#f4faf8;padding:13px 20px;color:#335963;font-size:14px}
+.note strong{color:var(--teal);margin-right:7px}
+.benefits{background:#fff;color:var(--ink);font-size:15px}
+summary{color:var(--teal);font-weight:650}details[open]>summary{margin-bottom:10px}
+.end{display:flex;flex-direction:column;gap:16px;margin:17px 0 22px}
+.next,.refsub,.refline{flex-wrap:wrap;gap:6px 18px}
+.next a{font-size:15px;font-weight:660;line-height:1.5;text-decoration:none;color:var(--teal)}
+.next a:hover{text-decoration:underline}.next span{display:inline-block;margin-left:2px}
+.refs{border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--muted)}
+.refline{gap:5px 10px}.refline a{font-weight:660}.refsub{display:flex;margin-top:6px;gap:6px 17px}.refs a{text-decoration-color:#aac2d2}
+#glossary{padding:13px 0;border-block:1px solid var(--line);font-size:14px}
+#glossary>p{color:var(--muted);margin:10px 0;max-width:103ch}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;line-height:1.72}
+.legend p{margin:0}.legend b{margin-right:4px}
+footer{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:17px 0 28px}
+.picker{gap:16px;margin:0 0 14px;justify-content:space-between}.picker label{flex:1}.picker select{flex:1}.picker button{padding:8px 13px}
+#matches{display:grid;gap:9px}
+.hit{padding:14px 18px;display:block;color:var(--ink);text-decoration:none;background:white;border:1px solid var(--line);border-radius:10px}
+.hit:hover{border-color:var(--teal)}.hit strong{display:block;color:var(--teal);font-size:15px;margin-bottom:4px}
+.hit p{font-size:15px}
+mark{color:inherit;background:#ffebac;border-radius:3px}
+@media(max-width:1020px){
+#views{display:grid;grid-template-columns:repeat(4,1fr)}#views a{padding:6px 5px;font-size:14px}
+.wrap{width:calc(100% - 40px)}
+.filter{flex-direction:column;align-items:flex-start;gap:4px}
+.picker label{flex-direction:column;align-items:flex-start;min-width:0;gap:5px}.picker select{width:100%}.picker{align-items:flex-end}
+thead th:first-child,.pair thead th:first-child{width:22%}
+}
+@media(max-width:760px){
+.wrap{width:calc(100% - 30px)}
+.related{display:none}.crumbs{gap:9px;font-size:13px}.crumbs a:first-child{font-size:15px}.top{min-height:47px}
+.intro{align-items:stretch;flex-direction:column;gap:14px;margin:17px 0 14px}
+.tools{width:100%;gap:8px}.finder{flex:1;width:0;min-width:0}.finder kbd{display:none}
+.finder input,select{font-size:16px}
+#views{display:flex;gap:3px;padding:4px}#views a{min-height:38px;padding:6px 9px;font-size:14px}
+.context{align-items:stretch;flex-direction:column;gap:11px;margin:19px 0 13px}
+.names{gap:5px 12px}h2{font-size:22px}
+.context p,.names span{font-size:14px}
+.filter{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.filter select{flex:auto;min-width:0;max-width:100%}
+tbody th,td,thead th{padding:12px 13px}
+thead th:first-child{width:26%}tbody th{font-size:15px}tbody th small{font-size:12px}
+td{font-size:15px}.note,.benefits{padding:12px 14px}
+.pair,.pair tbody,.pair tr,.pair td,.pair th{display:block;width:100%}
+.pair thead{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+.pair tbody th{background:#163b5b;color:white;font-size:15px;padding:9px 13px;border-top:none}
+.pair tbody th small{display:inline;color:#d6e8f3;margin-left:8px;font-size:13px}
+.pair td{padding:12px 13px;border-left:0;background:#fff}
+.pair td:before{content:attr(data-label);display:block;color:var(--teal);font-size:14px;font-weight:725;margin-bottom:5px}
+.pair td+td{border-top:1px solid var(--line);background:#f6fafc}
+.picker{gap:9px}.picker button{padding-inline:9px}.picker select{font-size:14px}.legend{display:block}.legend p+p{margin-top:8px}
+}
+@media(max-width:560px){
+#views{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+#views a{grid-column:span 2;padding-inline:4px;font-size:13.5px}
+#views a:nth-child(n+7){grid-column:span 3}#views a svg{width:15px}
+table:not(.pair),table:not(.pair) tbody,table:not(.pair) tr,table:not(.pair) th,table:not(.pair) td{display:block;width:100%}
+table:not(.pair) thead{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+table:not(.pair) tbody th{background:#e8f1f6;padding:8px 13px;color:#133c58}
+table:not(.pair) tbody th small{display:inline;margin-left:8px;color:#455f70;font-size:13px}
+table:not(.pair) td{border:0;padding:10px 13px 13px}
+.picker{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px 8px}
+.picker label{display:block;width:100%}.picker select{display:block;margin-top:3px}
+.picker button{grid-column:2;grid-row:1/3;align-self:center}
+.next{gap:12px 16px}.next a{font-size:14px}
+}
+@media(max-width:365px){
+.wrap{width:calc(100% - 22px)}.crumbs{gap:6px;font-size:12px}
+.crumbs a:first-child{font-size:13px}#views a{font-size:12.5px}#print{padding-inline:9px}
+.filter{gap:5px}.filter select{width:100%}h1{font-size:28px}
+}
+@media print{
+@page{margin:12mm}
+:root{background:white;color:#102f4b}
+body{background:white}
+.wrap{width:100%}
+header,#views,.tools,.next,.picker,#glossary,footer,.skip,.filter span,.outline,.benefits:not([open]),.sr{display:none!important}
+.intro{margin:0 0 10px}.eyebrow{font-size:9pt}h1{font-size:18pt}h2{font-size:14pt}
+.context{margin:6px 0 10px}.context p,.names span{font-size:10pt}
+.filter select{border:none;font-size:9.5pt;background:none;box-shadow:none;appearance:none}
+.frame{overflow:visible;box-shadow:none;border-radius:0}
+thead{background:white;display:table-header-group!important}
+table thead th{color:#123454;border-bottom:1pt solid #123454}
+table:not(#never),.pair{display:table!important}
+table:not(#never) thead{display:table-header-group!important;position:static!important;clip-path:none!important;width:auto!important;height:auto!important}
+table:not(#never) tbody{display:table-row-group!important}
+table:not(#never) tr:not([hidden]){display:table-row!important}
+table:not(#never) :is(td,th):not([hidden]){display:table-cell!important;color:#15324d!important;background:white!important;width:auto;padding:6pt 8pt;font-size:10pt}
+table:not(#never) thead th:first-child{width:19%}
+table:not(#never) td:before{display:none!important}
+table:not(#never) th small{display:block!important;margin:0!important;color:#385467!important;font-size:8pt}
+tbody tr,.note,.benefits,.hit{break-inside:avoid}
+td p+p{margin-top:4px}.note,.benefits,.refs{font-size:9pt;padding:5pt 8pt}
+.end{margin:8pt 0 0}.refs a,td a{color:inherit;text-decoration:none}
+main:after{display:block;content:"Oncology 101   /   Kidney cancer   /   Independent educational reference   •   December 27, 2026";font-size:8pt;color:#4e6879;margin-top:8pt}
+}
+</style>
+</head><body>
+<a href="#tables" class="skip">Skip to tables</a>
+<header><div class="wrap top">
+<nav class="crumbs" aria-label="Oncology 101"><a href="index.html#gu-cancers">Oncology 101</a><span> / </span><a href="gu-cancers.html">GU cancers</a><span> / </span><span>Kidney cancer</span></nav>
+<div class="related"><a href="kidney-cancer-common-qs.html">Common Qs</a><a href="kidney-cancer-nccn-trials.html">NCCN trials</a></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><span class="eyebrow">Renal cell carcinoma</span><h1>FINAL algorithm</h1></div>
+<div class="tools live">
+<div class="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="search" aria-label="Search every table" placeholder="Search all tables" autocomplete="off" spellcheck="false" maxlength="80"><button id="clear" title="Clear search" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><kbd>/</kbd></div>
+<button id="print" class="outline" title="Print the visible table or save it as a PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17.5 11.5h.5"/></svg>Print</button>
+</div></div>
+<nav id="views" aria-label="Choose a table"><a href="#workup">Workup</a><a href="#stage-1">Stage I</a><a href="#stage-2">Stage II</a><a href="#stage-3">Stage III</a><a href="#stage-4">Stage IV</a><a href="#recurrence">Recurrence</a><a href="#systemic">Systemic therapy</a><a class="live" href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-4-4M20 17H5l4 4"/></svg>Compare</a></nav>
+<noscript><p>All tables are displayed below. Enable JavaScript for filtering, search and side-by-side comparison.</p></noscript>
+<div id="tables" tabindex="-1"><div id="live-status" class="sr" role="status"></div><section id="workup" data-name="Workup" class="panel" aria-labelledby="workup-h"><div class="context"><div><div class="names"><h2 id="workup-h">Workup</h2><span>Suspected renal mass</span></div><p>Establish the extent of disease, renal function and whether tissue will change management.</p></div></div>
+    <div class="frame"><table><caption class="sr">Workup · Suspected renal mass</caption><thead><tr><th scope="col">Assessment</th><th scope="col">What to check</th></tr></thead>
+    <tbody><tr id="workup-r0" data-hint="CMP H&P blood test kidney function"><th scope="row">History &amp; labs<small>At presentation</small></th><td data-label="What to check"><p><strong>History and examination.</strong> Review symptoms, functional status, comorbidities, renal reserve and family history of kidney cancer.</p><p><strong>Baseline tests.</strong> CBC with differential, comprehensive metabolic panel (CMP) including creatinine, estimated GFR (eGFR) and urinalysis.</p></td></tr>
+<tr id="workup-r1" data-hint=""><th scope="row">Staging<small>Imaging</small></th><td data-label="What to check"><p><strong>Primary tumor.</strong> Renal-protocol CT or MRI of the abdomen, adding the pelvis as appropriate. Use pre- and post-contrast imaging when safe. Review contrast safety in kidney dysfunction.</p><p><strong>Chest.</strong> CT is preferred. Chest radiography is an alternative in selected cases.</p><p><strong>Other sites.</strong> Use symptoms and findings to guide bone scans and brain MRI. With active advanced disease, also consider baseline brain imaging.</p></td></tr>
+<tr id="workup-r2" data-hint="core needle FNA bx pathology"><th scope="row">Biopsy<small>Tissue diagnosis</small></th><td data-label="What to check"><p><strong>When it changes care.</strong> Use a core biopsy for a solid renal mass if pathology will affect management. Fine-needle aspiration alone is inadequate. Surgery can proceed without a biopsy when the result would not change the plan.</p><p><strong>Before treatment.</strong> Obtain histology before systemic therapy if there is no previous diagnostic tissue. Sample before or at ablation and before definitive radiation when feasible.</p></td></tr>
+<tr id="workup-r3" data-hint=""><th scope="row">Central mass<small>Possible urothelial cancer</small></th><td data-label="What to check"><p><strong>Check the collecting system.</strong> If the appearance suggests an upper tract urothelial primary, involve urology. Consider urine cytology, ureteroscopy or an appropriate biopsy before using the RCC pathway.</p></td></tr>
+<tr id="workup-r4" data-hint="hereditary family history genetic counseling"><th scope="row">Genetics<small>Germline testing</small></th><td data-label="What to check"><p><strong>Consider genetic evaluation</strong> for RCC at age <b>≤46 years</b>, bilateral or multifocal disease, an affected close relative, a known familial variant or a suggestive histologic subtype.</p></td></tr>
+<tr id="workup-r5" data-hint="molecular somatic genomic profiling next generation biomarkers"><th scope="row">NGS<small>Tumor sequencing</small></th><td data-label="What to check"><p><strong>What would the result change?</strong> Routine sequencing is unnecessary to select a standard first-line clear-cell combination. Consider tumor testing for an unusual subtype, a clinical trial or a potential tumor-agnostic therapy in advanced disease. Assess inherited risk separately.</p></td></tr>
+</tbody></table></div>
+    <div class="end"><div class="next"><a href="#stage-1">Stage I<span aria-hidden="true"> →</span></a><a href="#stage-2">Stage II<span aria-hidden="true"> →</span></a><a href="#stage-3">Stage III<span aria-hidden="true"> →</span></a><a href="#stage-4">Stage IV<span aria-hidden="true"> →</span></a></div><div class="refs"><div class="refline"><a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1440" target="_blank" rel="noopener noreferrer">NCCN Kidney Cancer v2.2027</a><span class="refnum">KID-1, KID-A, KID-D 3/3, HERED-RCC-1</span></div><div class="refsub"><a href="https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/diagnostic-evaluation" target="_blank" rel="noopener noreferrer">EAU diagnostic evaluation</a><a href="https://www.cancer.gov/types/kidney/hp/renal-cell-carcinoma-genetics" target="_blank" rel="noopener noreferrer">NCI hereditary RCC</a><a href="https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/prognostic-factors" target="_blank" rel="noopener noreferrer">EAU molecular markers</a><a href="https://ascopubs.org/doi/full/10.1200/JCO.21.02767" target="_blank" rel="noopener noreferrer">ASCO genomic testing</a></div></div></div></section>
+<section id="stage-1" data-name="Stage I" class="panel" aria-labelledby="stage-1-h"><div class="context"><div><div class="names"><h2 id="stage-1-h">Stage I</h2><span>T1 N0 M0</span></div><p>The tumor is confined to the kidney and measures 7 cm or less.</p></div><label class="filter live"><span>View</span><select aria-label="Stage I · View"><option value="all">All decisions</option><option value="surgery">Scans after surgery</option><option value="ablation">Scans after ablation</option><option value="sbrt">Scans after SBRT</option><option value="observe">Active surveillance scans</option></select></label></div>
+    <div class="frame"><table><caption class="sr">Stage I · T1 N0 M0</caption><thead><tr><th scope="col">Decision</th><th scope="col">Management</th></tr></thead>
+    <tbody><tr id="stage-1-r0" data-hint="before surgery presurgical"><th scope="row">NEOadj<small>Neoadjuvant</small></th><td data-label="Management"><p>No routine preoperative drug therapy.</p></td></tr>
+<tr id="stage-1-r1" data-hint="surgical nephrectomy"><th scope="row">Sx<small>Surgery</small></th><td data-label="Management"><p data-hint="small mass"><strong>T1a · ≤4 cm.</strong> Prefer partial nephrectomy when feasible. Reserve radical nephrectomy for selected patients.</p><p><strong>T1b · >4 to 7 cm.</strong> Choose partial or radical nephrectomy according to anatomy, oncologic safety and renal reserve.</p></td></tr>
+<tr id="stage-1-r2" data-hint="postoperative after surgery adjuvant"><th scope="row">Adj<small>Adjuvant</small></th><td data-label="Management"><p><strong>Surveillance after local treatment.</strong> No routine adjuvant systemic therapy.</p></td></tr>
+<tr id="stage-1-r3" data-hint="radiotherapy"><th scope="row">RT<small>Radiation</small></th><td data-label="Management"><p><strong>Definitive SBRT.</strong> Consider for T1a when surgery or ablation is a poor fit, or for selected T1b tumors when surgical risk is high. There is no routine role for postoperative RT.</p></td></tr>
+<tr id="stage-1-r4" data-hint=""><th scope="row">Others<small>Other options</small></th><td data-label="Management"><p><strong>Percutaneous ablation.</strong> Best suited to lesions <b>≤3 cm</b>. Consider selected T1b cases when surgery is unsuitable. Obtain tissue before or at ablation.</p><p><strong>Active surveillance.</strong> Consider for masses <b>&lt;2 cm</b>, predominantly cystic T1a lesions or major competing health risks.</p></td></tr>
+<tr id="stage-1-r5" data-hint="follow up scans imaging monitoring restaging CT chest abdomen pelvis"><th scope="row">Surveillance<small>Follow-up</small></th><td data-label="Management"><p data-show="surgery"><strong>After surgery.</strong> Abdominal CT or MRI once at <b>3–12 months</b>, then annually through year 5. Chest CT annually for at least 5 years. Intensify for positive margins or adverse pathology.</p><p data-show="ablation"><strong>After ablation.</strong> Abdominal CT, MRI or contrast-enhanced ultrasound at <b>1–3, 6 and 12 months</b>, then annually. Chest CT annually for 5 years. Assess possible residual disease for biopsy or retreatment.</p><p data-show="sbrt" data-hint="radiation RT"><strong>After SBRT.</strong> Chest and abdominal CT plus renal function every <b>3 months in year 1</b>, every <b>6 months in year 2</b>, every <b>9 months in years 3–4</b> and once in year 5.</p><p data-show="observe" data-hint="observation monitoring"><strong>On active surveillance.</strong> Abdominal CT or MRI <b>within 6 months</b>, then CT, MRI or ultrasound at least annually. Revisit intervention for growth or concerning morphology. Consider chest imaging with interval growth or planned intervention.</p></td></tr>
+</tbody></table><aside class="note"><strong>Follow-up</strong> Review symptoms, examination and relevant labs at least annually. Use contrast when safe. Tailor timing to symptoms, margins, renal function and recurrence risk. Reassess imaging needs beyond year 5.</aside></div>
+    <div class="end"><div class="next"><a href="#recurrence">Recurrence or progression<span aria-hidden="true"> →</span></a><a href="#compare">Compare stages<span aria-hidden="true"> →</span></a></div><div class="refs"><div class="refline"><a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1440" target="_blank" rel="noopener noreferrer">NCCN Kidney Cancer v2.2027</a><span class="refnum">KID-1, KID-A, KID-B, KID-C 1–2/5</span></div><div class="refsub"><a href="https://www.cancer.gov/types/kidney/hp/kidney-treatment-pdq" target="_blank" rel="noopener noreferrer">NCI staging</a><a href="https://www.auanet.org/documents/Guidelines/PDF/Renal-Mass-Guideline.pdf" target="_blank" rel="noopener noreferrer">AUA renal masses</a><a href="kidney-cancer-nccn-trials.html#fastrack-ii" target="_blank" rel="noopener noreferrer">SBRT evidence</a><a href="kidney-cancer-common-qs.html?view=scans" target="_blank" rel="noopener noreferrer">Imaging schedules</a></div></div></div></section>
+<section id="stage-2" data-name="Stage II" class="panel" aria-labelledby="stage-2-h"><div class="context"><div><div class="names"><h2 id="stage-2-h">Stage II</h2><span>T2 N0 M0</span></div><p>Confined to the kidney and larger than 7 cm. T2a is ≤10 cm and T2b is >10 cm.</p></div><label class="filter live"><span>Pathology</span><select aria-label="Stage II · Pathology"><option value="all">All histologies</option><option value="high">Clear cell · grade 4</option><option value="low">Clear cell · grades 1–3</option><option value="noncc">Non–clear cell</option></select></label></div>
+    <div class="frame"><table><caption class="sr">Stage II · T2 N0 M0</caption><thead><tr><th scope="col">Decision</th><th scope="col">Management</th></tr></thead>
+    <tbody><tr id="stage-2-r0" data-hint="before surgery presurgical"><th scope="row">NEOadj<small>Neoadjuvant</small></th><td data-label="Management"><p data-show="cc high low" data-hint="neoadjuvant downsizing"><strong>No routine use. Confirm clear-cell histology first.</strong> For cT2–T4 M0 disease, discuss presurgical treatment if complete resection is initially infeasible, or if kidney preservation is essential and a partial nephrectomy would require downsizing. Favor a trial when available.</p><p data-show="noncc"><strong>No standard presurgical therapy</strong> for tumors without a clear-cell component.</p></td></tr>
+<tr id="stage-2-r1" data-hint="surgical nephrectomy"><th scope="row">Sx<small>Surgery</small></th><td data-label="Management"><p><strong>Partial or radical nephrectomy.</strong> Aim for clear margins while preserving renal function when feasible.</p></td></tr>
+<tr id="stage-2-r2" data-hint="postoperative after surgery adjuvant"><th scope="row">Adj<small>Adjuvant</small></th><td data-label="Management"><p data-show="high" data-hint="G4 pT2 pembro ccRCC"><strong>Clear-cell component, grade 4 with or without sarcomatoid features.</strong> After complete resection and restaging, discuss pembrolizumab, pembrolizumab + belzutifan or surveillance. Sarcomatoid differentiation qualifies as grade 4 under WHO/ISUP grading.</p><p data-show="low"><strong>Clear cell, grades 1–3 without sarcomatoid differentiation.</strong> Surveillance.</p><p data-show="noncc" data-hint="nccRCC"><strong>Pure non–clear cell.</strong> Surveillance by stage.</p></td></tr>
+<tr id="stage-2-r3" data-hint="radiotherapy"><th scope="row">RT<small>Radiation</small></th><td data-label="Management"><p><strong>Selected poor surgical candidates.</strong> Consider definitive SBRT with an experienced team, particularly for T2a disease. Evidence is limited for larger tumors.</p></td></tr>
+<tr id="stage-2-r4" data-hint=""><th scope="row">Others<small>Other options</small></th><td data-label="Management"><p><strong>Percutaneous ablation</strong> is generally unsuitable for a tumor of this size.</p></td></tr>
+<tr id="stage-2-r5" data-hint="follow up scans imaging monitoring restaging CT chest abdomen pelvis"><th scope="row">Surveillance<small>Follow-up</small></th><td data-label="Management"><p><strong>After surgery.</strong> Abdominal/pelvic CT or MRI every <b>6 months for 2 years</b>, then annually through year 5. Chest CT annually for at least 5 years. Adapt for pathology, margins and renal function.</p><p data-show="high"><strong>If receiving adjuvant treatment.</strong> Restage first and follow the <a href="#stage-3">Stage III schedule</a>, with additional toxicity monitoring.</p></td></tr>
+</tbody></table><aside class="note"><strong>Follow-up</strong> Use contrast when safe. Tailor timing to symptoms, margins, renal function and recurrence risk. Reassess imaging needs beyond year 5. After definitive SBRT, individualize follow-up with radiation oncology.</aside><details class="benefits" data-show="high"><summary>How do the adjuvant options differ?</summary>
+        <p>Pembrolizumab improved overall survival versus placebo in eligible resected clear-cell RCC. Adding belzutifan improved disease-free survival versus pembrolizumab alone. Overall survival data for the addition were immature at the FDA review. Discuss immune-mediated toxicity with either strategy and anemia and hypoxia with belzutifan. <a href="kidney-cancer-common-qs.html?view=adjuvant">Compare benefits and harms</a></p></details></div>
+    <div class="end"><div class="next"><a href="#recurrence">Recurrence or progression<span aria-hidden="true"> →</span></a><a href="#compare">Compare stages<span aria-hidden="true"> →</span></a></div><div class="refs"><div class="refline"><a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1440" target="_blank" rel="noopener noreferrer">NCCN Kidney Cancer v2.2027</a><span class="refnum">KID-2, KID-A, KID-B, KID-C 2–4/5</span></div><div class="refsub"><a href="https://www.cancer.gov/types/kidney/hp/kidney-treatment-pdq" target="_blank" rel="noopener noreferrer">NCI staging</a><a href="https://documents.cap.org/protocols/Kidney.Bx_4.3.0.0.REL_CAPCP.pdf#page=4" target="_blank" rel="noopener noreferrer">CAP grading</a><a href="kidney-cancer-nccn-trials.html#padres" target="_blank" rel="noopener noreferrer">Presurgical evidence</a><a href="kidney-cancer-nccn-trials.html#keynote-564" target="_blank" rel="noopener noreferrer">Adjuvant pembrolizumab</a><a href="https://www.fda.gov/drugs/cancer-approvals/fda-approves-belzutifan-pembrolizumab-adjuvant-treatment-renal-cell-carcinoma" target="_blank" rel="noopener noreferrer">FDA adjuvant combination</a><a href="kidney-cancer-common-qs.html?view=scans" target="_blank" rel="noopener noreferrer">Imaging schedules</a></div></div></div></section>
+<section id="stage-3" data-name="Stage III" class="panel" aria-labelledby="stage-3-h"><div class="context"><div><div class="names"><h2 id="stage-3-h">Stage III</h2><span>T3 N0–1 M0 or T1–2 N1 M0</span></div><p>T3 includes extension into the renal vein or vena cava, pelvicalyceal system, perirenal fat or renal sinus fat, without crossing Gerota’s fascia. N1 includes one or more regional nodes.</p></div><label class="filter live"><span>Pathology</span><select aria-label="Stage III · Pathology"><option value="all">All histologies</option><option value="cc">Clear-cell component</option><option value="noncc">Non–clear cell</option></select></label></div>
+    <div class="frame"><table><caption class="sr">Stage III · T3 N0–1 M0 or T1–2 N1 M0</caption><thead><tr><th scope="col">Decision</th><th scope="col">Management</th></tr></thead>
+    <tbody><tr id="stage-3-r0" data-hint="before surgery presurgical"><th scope="row">NEOadj<small>Neoadjuvant</small></th><td data-label="Management"><p data-show="cc high low" data-hint="neoadjuvant downsizing"><strong>No routine use. Confirm clear-cell histology first.</strong> For cT2–T4 M0 disease, discuss presurgical treatment if complete resection is initially infeasible, or if kidney preservation is essential and a partial nephrectomy would require downsizing. Favor a trial when available.</p><p data-show="noncc"><strong>No standard presurgical therapy</strong> for tumors without a clear-cell component.</p></td></tr>
+<tr id="stage-3-r1" data-hint="surgical nephrectomy"><th scope="row">Sx<small>Surgery</small></th><td data-label="Management"><p><strong>Radical nephrectomy is usual.</strong> Consider partial nephrectomy for selected indications. Plan for tumor thrombus and suspicious nodes with an experienced surgical team.</p></td></tr>
+<tr id="stage-3-r2" data-hint="postoperative after surgery adjuvant"><th scope="row">Adj<small>Adjuvant</small></th><td data-label="Management"><p data-show="cc" data-hint="ccRCC pembro"><strong>Clear-cell component, completely resected.</strong> Discuss adjuvant pembrolizumab, pembrolizumab + belzutifan or surveillance after restaging. Weigh recurrence risk, benefit, toxicity and patient preference.</p><p data-show="noncc" data-hint="nonccRCC nccRCC"><strong>Pure non–clear cell.</strong> Surveillance or a clinical trial.</p></td></tr>
+<tr id="stage-3-r3" data-hint="radiotherapy"><th scope="row">RT<small>Radiation</small></th><td data-label="Management"><p><strong>Exceptional use.</strong> For a poor surgical candidate, discuss definitive SBRT at an experienced center. Substantial expert disagreement remains for Stage III (NCCN category 3).</p></td></tr>
+<tr id="stage-3-r4" data-hint=""><th scope="row">Others<small>Other options</small></th><td data-label="Management"><p><strong>Check the adrenal finding.</strong> Direct extension into the ipsilateral adrenal gland is T4. A separate adrenal metastasis is M1. Both move the case to <a href="#stage-4">Stage IV</a>.</p></td></tr>
+<tr id="stage-3-r5" data-hint="follow up scans imaging monitoring restaging CT chest abdomen pelvis"><th scope="row">Surveillance<small>Follow-up</small></th><td data-label="Management"><p><strong>Restage before starting adjuvant therapy.</strong> Obtain baseline chest CT and abdominal/pelvic CT or MRI within <b>3–6 months</b> of resection. Repeat imaging every <b>3–6 months for at least 3 years</b>, then annually through year 5. Individualize further imaging.</p><p><strong>Examination and metabolic panel.</strong> Every 3–6 months for 3 years, then annually through year 5. Add symptom-directed tests and treatment-specific monitoring.</p></td></tr>
+</tbody></table><aside class="note"><strong>Follow-up</strong> Use contrast when safe. Tailor timing to symptoms, margins, renal function and recurrence risk. Reassess imaging needs beyond year 5. After definitive SBRT, individualize follow-up with radiation oncology.</aside><details class="benefits" data-show="cc"><summary>How do the adjuvant options differ?</summary>
+        <p>Pembrolizumab improved overall survival versus placebo in eligible resected clear-cell RCC. Adding belzutifan improved disease-free survival versus pembrolizumab alone. Overall survival data for the addition were immature at the FDA review. Discuss immune-mediated toxicity with either strategy and anemia and hypoxia with belzutifan. <a href="kidney-cancer-common-qs.html?view=adjuvant">Compare benefits and harms</a></p></details></div>
+    <div class="end"><div class="next"><a href="#recurrence">Recurrence or progression<span aria-hidden="true"> →</span></a><a href="#compare">Compare stages<span aria-hidden="true"> →</span></a></div><div class="refs"><div class="refline"><a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1440" target="_blank" rel="noopener noreferrer">NCCN Kidney Cancer v2.2027</a><span class="refnum">KID-2, KID-A, KID-B, KID-C 3–4/5</span></div><div class="refsub"><a href="https://www.cancer.gov/types/kidney/hp/kidney-treatment-pdq" target="_blank" rel="noopener noreferrer">NCI staging</a><a href="kidney-cancer-nccn-trials.html#padres" target="_blank" rel="noopener noreferrer">Presurgical evidence</a><a href="kidney-cancer-nccn-trials.html#keynote-564" target="_blank" rel="noopener noreferrer">Adjuvant pembrolizumab</a><a href="https://www.fda.gov/drugs/cancer-approvals/fda-approves-belzutifan-pembrolizumab-adjuvant-treatment-renal-cell-carcinoma" target="_blank" rel="noopener noreferrer">FDA adjuvant combination</a><a href="kidney-cancer-common-qs.html?view=scans" target="_blank" rel="noopener noreferrer">Imaging schedules</a></div></div></div></section>
+<section id="stage-4" data-name="Stage IV" class="panel" aria-labelledby="stage-4-h"><div class="context"><div><div class="names"><h2 id="stage-4-h">Stage IV</h2><span>T4 any N M0 or any T, any N, M1</span></div><p>T4 extends beyond Gerota’s fascia, including direct ipsilateral adrenal invasion. M1 indicates distant spread.</p></div><label class="filter live"><span>View</span><select aria-label="Stage IV · View"><option value="all">Both pathways</option><option value="surgical">Resectable T4 M0</option><option value="active">Unresectable T4 M0 or M1</option></select></label></div>
+    <div class="frame"><table class="pair"><caption class="sr">Stage IV · T4 any N M0 or any T, any N, M1</caption><thead><tr><th scope="col">Decision</th><th scope="col">Resectable T4 M0</th><th scope="col">Unresectable T4 M0 or M1</th></tr></thead>
+    <tbody><tr id="stage-4-r0" data-hint="before surgery presurgical"><th scope="row">NEOadj<small>Neoadjuvant</small></th><td data-label="Resectable T4 M0"><p><strong>Proceed to surgery when feasible.</strong> Presurgical therapy is exceptional in confirmed clear-cell disease if downstaging is needed to permit resection or essential nephron preservation.</p></td><td data-label="Unresectable T4 M0 or M1"><p><strong>Establish histology.</strong> Use systemic therapy for active disease when local control alone is inadequate. Revisit resectability after systemic response, especially for T4 M0.</p></td></tr>
+<tr id="stage-4-r1" data-hint="surgical nephrectomy"><th scope="row">Sx<small>Surgery</small></th><td data-label="Resectable T4 M0"><p><strong>Nephrectomy</strong> with complete removal of involved tissue, generally a radical operation.</p></td><td data-label="Unresectable T4 M0 or M1"><p><strong>Selective cytoreduction in M1.</strong> Consider nephrectomy for fit patients with limited burden and no brain metastases. Favor systemic therapy first for high burden or aggressive disease. Avoid upfront surgery for poor-risk disease. Reassess responders for deferred surgery.</p><p><strong>Oligometastases.</strong> Resect suitable sites if complete local control is feasible.</p></td></tr>
+<tr id="stage-4-r2" data-hint="postoperative after surgery adjuvant"><th scope="row">Adj<small>Adjuvant</small></th><td data-label="Resectable T4 M0"><p data-show="cc" data-hint="ccRCC pembro"><strong>Clear-cell component, completely resected.</strong> Discuss adjuvant pembrolizumab, pembrolizumab + belzutifan or surveillance after restaging. Weigh recurrence risk, benefit, toxicity and patient preference.</p><p data-show="noncc" data-hint="nonccRCC nccRCC"><strong>Pure non–clear cell.</strong> Surveillance or a clinical trial.</p></td><td data-label="Unresectable T4 M0 or M1"><p><strong>M1 NED.</strong> After complete metastasectomy and nephrectomy, confirm no residual disease on restaging. For a clear-cell component, review <a href="#recurrence/ned">adjuvant eligibility and timing</a>.</p><p><strong>Residual disease.</strong> Select <a href="#systemic">systemic treatment</a> by histology and prior therapy.</p></td></tr>
+<tr id="stage-4-r3" data-hint="radiotherapy"><th scope="row">RT<small>Radiation</small></th><td data-label="Resectable T4 M0"><p><strong>No routine postoperative RT.</strong> Review unusual local control concerns with radiation oncology.</p></td><td data-label="Unresectable T4 M0 or M1"><p><strong>Site-directed treatment.</strong> Discuss SBRT for limited spread, radiation for symptoms and dedicated local management for brain metastases.</p></td></tr>
+<tr id="stage-4-r4" data-hint=""><th scope="row">Others<small>Other options</small></th><td data-label="Resectable T4 M0"><p><strong>Review surgical pathology</strong> and confirm disease status before deciding on adjuvant therapy.</p></td><td data-label="Unresectable T4 M0 or M1"><p><strong>Other options.</strong> Ablation for suitable metastases, a clinical trial, or observation in carefully selected indolent cases. Integrate supportive care throughout.</p></td></tr>
+<tr id="stage-4-r5" data-hint="follow up scans imaging monitoring restaging CT chest abdomen pelvis"><th scope="row">Surveillance<small>Follow-up</small></th><td data-label="Resectable T4 M0"><p><strong>Restage before starting adjuvant therapy.</strong> Obtain baseline chest CT and abdominal/pelvic CT or MRI within <b>3–6 months</b> of resection. Repeat imaging every <b>3–6 months for at least 3 years</b>, then annually through year 5. Individualize further imaging.</p><p><strong>Examination and metabolic panel.</strong> Every 3–6 months for 3 years, then annually through year 5. Add symptom-directed tests and treatment-specific monitoring.</p></td><td data-label="Unresectable T4 M0 or M1"><p><strong>Active disease.</strong> Baseline CT or MRI of chest, abdomen and pelvis, then typically every <b>6–16 weeks</b> according to pace, sites and treatment. Match visits and labs to the regimen.</p><p><strong>Brain imaging.</strong> Consider baseline brain MRI, or head CT if needed. Repeat for clinical indications. Use bone or spine imaging when indicated.</p></td></tr>
+</tbody></table><aside class="note"><strong>Follow-up</strong> For M1 NED after metastasectomy, individualize surveillance. Use Stage III clinical follow-up after adjuvant therapy. Use contrast when safe. Tailor timing to symptoms, margins, renal function and recurrence risk. Reassess imaging needs beyond year 5.</aside><details class="benefits"><summary>How do the adjuvant options differ?</summary>
+        <p>Pembrolizumab improved overall survival versus placebo in eligible resected clear-cell RCC. Adding belzutifan improved disease-free survival versus pembrolizumab alone. Overall survival data for the addition were immature at the FDA review. Discuss immune-mediated toxicity with either strategy and anemia and hypoxia with belzutifan. <a href="kidney-cancer-common-qs.html?view=adjuvant">Compare benefits and harms</a></p></details></div>
+    <div class="end"><div class="next"><a href="#recurrence">Recurrence or progression<span aria-hidden="true"> →</span></a><a href="#systemic">Systemic treatment options<span aria-hidden="true"> →</span></a></div><div class="refs"><div class="refline"><a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1440" target="_blank" rel="noopener noreferrer">NCCN Kidney Cancer v2.2027</a><span class="refnum">KID-3, KID-4, KID-A, KID-B, KID-C 3–4/5</span></div><div class="refsub"><a href="https://www.cancer.gov/types/kidney/hp/kidney-treatment-pdq" target="_blank" rel="noopener noreferrer">NCI staging</a><a href="kidney-cancer-nccn-trials.html#carmena" target="_blank" rel="noopener noreferrer">Nephrectomy evidence</a><a href="https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/disease-management" target="_blank" rel="noopener noreferrer">EAU treatment guidance</a><a href="https://www.fda.gov/drugs/cancer-approvals/fda-approves-belzutifan-pembrolizumab-adjuvant-treatment-renal-cell-carcinoma" target="_blank" rel="noopener noreferrer">FDA adjuvant combination</a><a href="kidney-cancer-common-qs.html?view=scans" target="_blank" rel="noopener noreferrer">Imaging schedules</a></div></div></div></section>
+<section id="recurrence" data-name="Recurrence" class="panel" aria-labelledby="recurrence-h"><div class="context"><div><div class="names"><h2 id="recurrence-h">Recurrence</h2><span>Relapse or progression after any stage</span></div><p>Restage first. Review where disease has returned, whether all sites can be treated locally, histology, previous drugs and the treatment-free interval.</p></div><label class="filter live"><span>Pattern</span><select aria-label="Recurrence · Pattern"><option value="all">All patterns</option><option value="local">Local recurrence</option><option value="oligo">Oligometastases</option><option value="ned">M1 NED</option><option value="unresectable">Unresectable</option><option value="progression">Progression on treatment</option></select></label></div>
+    <div class="frame"><table><caption class="sr">Recurrence · Relapse or progression after any stage</caption><thead><tr><th scope="col">Finding</th><th scope="col">What changes the plan</th></tr></thead>
+    <tbody><tr id="recurrence-r0" data-hint="restage rebiopsy relapse recurrence bx progression diagnosis"><th scope="row">Reassessment<small>At progression</small></th><td data-label="What changes the plan"><p><strong>Map the disease.</strong> Compare current and prior imaging, check symptoms and organ function, and review the original pathology and all prior treatments, including adjuvant therapy.</p><p><strong>Repeat biopsy?</strong> Review existing tissue first. Obtain a core if histology is missing, the pattern is atypical, a second primary is plausible or a new sample would alter treatment. Routine repeat biopsy at every progression is unnecessary.</p></td></tr>
+<tr id="recurrence-r1" data-hint="surgery RT" data-show="local"><th scope="row">Local recurrence<small>Isolated and treatable</small></th><td data-label="What changes the plan"><p><strong>Aim for local control.</strong> Review salvage surgery with urology if complete excision is feasible. Consider radiation or ablation in selected cases according to location and prior local treatment.</p></td></tr>
+<tr id="recurrence-r2" data-hint="oligomets oligometastatic metastasectomy radiotherapy" data-show="oligo"><th scope="row">Oligometastases<small>Limited spread</small></th><td data-label="What changes the plan"><p><strong>Can every visible site be treated locally?</strong> For limited disease amenable to definitive local treatment, discuss metastasectomy, SBRT or image-guided ablation. Consider site, pace, symptoms and the disease-free interval. This pathway uses no fixed cutoff for the number of metastases.</p><p><strong>Synchronous</strong> means present at diagnosis. <strong>Metachronous</strong> disease appears later, sometimes after a long disease-free interval. Reassess extent before definitive local treatment.</p></td></tr>
+<tr id="recurrence-r3" data-hint="metastasectomy adjuvant pembro surgery no evidence" data-show="ned"><th scope="row">M1 NED<small>All visible disease removed</small></th><td data-label="What changes the plan"><p><strong>Restage after complete resection.</strong> In eligible patients with a clear-cell component, discuss surveillance or adjuvant therapy. Prior therapy, recovery, histology and surgical timing all matter.</p><p><strong>Pembrolizumab alone.</strong> The study included isolated soft-tissue metastases removed at nephrectomy or <b>within 1 year</b> of it.</p><p><strong>Pembrolizumab + belzutifan.</strong> The combination study included resection at nephrectomy or <b>within 2 years</b>. These are study windows, not an automatic switch to combination therapy after year 1.</p><p><strong>Duration.</strong> Both studies used about one year of adjuvant therapy. The one- and two-year windows describe timing of metastasis resection. Both studies required randomization within 12 weeks of the qualifying surgery.</p></td></tr>
+<tr id="recurrence-r4" data-hint="metastatic advanced systemic" data-show="unresectable"><th scope="row">Unresectable<small>Local or widespread</small></th><td data-label="What changes the plan"><p><strong>Active disease.</strong> If local treatment cannot control the disease, review <a href="#systemic">systemic options</a> or a clinical trial. Include supportive care and focal palliation as needed.</p></td></tr>
+<tr id="recurrence-r5" data-hint="oligoprogression second subsequent line metastatic immunotherapy" data-show="progression"><th scope="row">On treatment<small>Progression</small></th><td data-label="What changes the plan"><p><strong>Limited progression.</strong> If other sites remain controlled, discuss local therapy to growing lesions before abandoning an otherwise effective regimen.</p><p><strong>Multisite progression.</strong> Review prior exposure, resistance, toxicity and tempo. Choose the <a href="#systemic/after-io">prior IO</a>, <a href="#systemic/no-io">IO-naïve</a> or <a href="#systemic/noncc">non–clear cell</a> pathway.</p></td></tr>
+</tbody></table><details class="benefits" data-show="ned"><summary>How do the adjuvant options differ?</summary>
+        <p>Pembrolizumab improved overall survival versus placebo in eligible resected clear-cell RCC. Adding belzutifan improved disease-free survival versus pembrolizumab alone. Overall survival data for the addition were immature at the FDA review. Discuss immune-mediated toxicity with either strategy and anemia and hypoxia with belzutifan. <a href="kidney-cancer-common-qs.html?view=adjuvant">Compare benefits and harms</a></p></details></div>
+    <div class="end"><div class="next"><a href="#systemic">Systemic treatment options<span aria-hidden="true"> →</span></a><a href="#stage-4">Stage IV<span aria-hidden="true"> →</span></a></div><div class="refs"><div class="refline"><a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1440" target="_blank" rel="noopener noreferrer">NCCN Kidney Cancer v2.2027</a><span class="refnum">KID-3, KID-4, KID-C 4/5, KID-D</span></div><div class="refsub"><a href="https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/diagnostic-evaluation" target="_blank" rel="noopener noreferrer">EAU diagnostic evaluation</a><a href="https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/disease-management" target="_blank" rel="noopener noreferrer">EAU treatment guidance</a><a href="kidney-cancer-nccn-trials.html#hannan-sabr" target="_blank" rel="noopener noreferrer">Oligoprogression evidence</a><a href="https://clinicaltrials.gov/study/NCT03142334" target="_blank" rel="noopener noreferrer">Pembrolizumab eligibility</a><a href="https://clinicaltrials.gov/study/NCT05239728" target="_blank" rel="noopener noreferrer">Combination eligibility</a><a href="https://www.fda.gov/drugs/cancer-approvals/fda-approves-belzutifan-pembrolizumab-adjuvant-treatment-renal-cell-carcinoma" target="_blank" rel="noopener noreferrer">FDA adjuvant combination</a></div></div></div></section>
+<section id="systemic" data-name="Systemic therapy" class="panel" aria-labelledby="systemic-h"><div class="context"><div><div class="names"><h2 id="systemic-h">Systemic therapy</h2><span>Unresectable, metastatic or recurrent RCC</span></div><p>Separate clear-cell from other histologies. Review prior immunotherapy, VEGF-targeted therapy and any adjuvant treatment before choosing a line.</p></div><label class="filter live"><span>Setting</span><select aria-label="Systemic therapy · Setting"><option value="all">All settings</option><option value="first">Clear cell · first line</option><option value="after-io">Clear cell · prior IO</option><option value="no-io">Clear cell · prior therapy, no IO</option><option value="noncc">Non–clear cell</option></select></label></div>
+    <div class="frame"><table><caption class="sr">Systemic therapy · Unresectable, metastatic or recurrent RCC</caption><thead><tr><th scope="col">Clinical setting</th><th scope="col">Options and decision points</th></tr></thead>
+    <tbody><tr id="systemic-r0" data-hint="first line 1L IO TKI"><th scope="row">Before treatment<small>All subtypes</small></th><td data-label="Options and decision points"><p><strong>Confirm active disease and histology.</strong> Review prior exposure, fitness, organ function, symptoms and patient goals. Consider clinical trials and supportive care at every line. For completely resected metastases, see <a href="#recurrence/ned">M1 NED</a>.</p></td></tr>
+<tr id="systemic-r1" data-hint="1L first-line clear-cell ccRCC pembro axi nivo cabo ipi lenva" data-show="first"><th scope="row">Clear cell<small>First line</small></th><td data-label="Options and decision points"><p><strong>IO + TKI.</strong> Pembrolizumab + axitinib, nivolumab + cabozantinib or pembrolizumab + lenvatinib.</p><p><strong>Dual IO.</strong> Consider nivolumab + ipilimumab. The strongest survival evidence and the US first-line indication apply to IMDC intermediate or poor risk.</p><p><strong>If IO is unsuitable.</strong> Consider cabozantinib alone, particularly for intermediate or poor risk, or another appropriate VEGF TKI. Selected asymptomatic, slow-growing disease can be observed.</p></td></tr>
+<tr id="systemic-r2" data-hint="clear cell ccRCC performance status KPS risk" data-show="first"><th scope="row">IMDC<small>Prognostic risk</small></th><td data-label="Options and decision points"><p><strong>Count adverse factors.</strong> Less than 1 year from diagnosis to systemic therapy, Karnofsky score below 80%, low hemoglobin, high corrected calcium, high neutrophils and high platelets. Use local laboratory limits.</p><p><strong>Risk group.</strong> 0 favorable · 1–2 intermediate · 3 or more poor. Use alongside disease pace, comorbidities and treatment goals.</p></td></tr>
+<tr id="systemic-r3" data-hint="adjuvant pembrolizumab after IO immunotherapy ccRCC recurrence" data-show="after-io"><th scope="row">Clear cell<small>Prior adjuvant IO</small></th><td data-label="Options and decision points"><p><strong>Record the date of the last dose.</strong> For relapse during adjuvant pembrolizumab or within 6 months after stopping it, consider a VEGF TKI or trial. Evidence for immediate IO rechallenge is weak. For a later relapse, reassess the interval, prior toxicity and available options. See the linked EAU guidance for the 6-month distinction.</p></td></tr>
+<tr id="systemic-r4" data-hint="post IO checkpoint PD1 second line ccRCC 2L 3L" data-show="after-io"><th scope="row">Clear cell<small>Prior IO</small></th><td data-label="Options and decision points"><p><strong>Review prior TKIs.</strong> Consider an appropriate unused VEGF TKI, such as cabozantinib or axitinib, or lenvatinib + everolimus according to prior exposure. Avoid routine continuation or rechallenge with a checkpoint inhibitor after progression.</p><p><strong>Belzutifan + lenvatinib</strong> is an option after PD-1 or PD-L1 treatment in advanced RCC with a clear-cell component.</p><p><strong>Belzutifan alone</strong> requires prior PD-1 or PD-L1 therapy <b>and</b> a VEGF TKI. Tivozanib is indicated after at least two prior systemic therapies.</p></td></tr>
+<tr id="systemic-r5" data-hint="second line prior TKI immunotherapy naive ccRCC 2L" data-show="no-io"><th scope="row">Clear cell<small>Prior therapy, IO-naïve</small></th><td data-label="Options and decision points"><p><strong>After prior targeted therapy without IO.</strong> Consider nivolumab, cabozantinib or lenvatinib + everolimus as appropriate. IO combinations may be options in selected settings. Check the indication and prior agents before sequencing.</p></td></tr>
+<tr id="systemic-r6" data-hint="nonccRCC nccRCC non clear cell progression papillary chromophobe" data-show="noncc"><th scope="row">Non–clear cell<small>Common subtypes</small></th><td data-label="Options and decision points"><p><strong>Prioritize a clinical trial.</strong> Confirm the exact subtype first. Options include cabozantinib, pembrolizumab + lenvatinib or nivolumab + cabozantinib. Cabozantinib has randomized evidence in papillary RCC. Evidence for nivolumab + cabozantinib is limited in chromophobe RCC.</p><p><strong>Additional options vary by subtype and line.</strong> Consider lenvatinib + everolimus, nivolumab + ipilimumab, nivolumab, pembrolizumab or sunitinib in appropriate cases. Axitinib, everolimus or everolimus + bevacizumab have more selective roles.</p></td></tr>
+<tr id="systemic-r7" data-hint="HLRCC RMC non clear cell fumarate hydratase renal medullary" data-show="noncc"><th scope="row">Special subtypes<small>Review before choosing</small></th><td data-label="Options and decision points"><p><strong>FH-deficient or selected papillary RCC.</strong> Consider bevacizumab + erlotinib in appropriate patients. Assess hereditary risk.</p><p><strong>Renal medullary carcinoma.</strong> Seek expert care. Prefer a clinical trial or platinum-based chemotherapy. Avoid checkpoint therapy outside a trial.</p><p><strong>Collecting duct carcinoma.</strong> Refer for specialist review of platinum-based therapy and trial options.</p></td></tr>
+<tr id="systemic-r8" data-hint="surveillance follow up imaging interval brain MRI scans CT CAP"><th scope="row">Monitoring<small>Active disease</small></th><td data-label="Options and decision points"><p><strong>Active disease.</strong> Baseline CT or MRI of chest, abdomen and pelvis, then typically every <b>6–16 weeks</b> according to pace, sites and treatment. Match visits and labs to the regimen.</p><p><strong>Brain imaging.</strong> Consider baseline brain MRI, or head CT if needed. Repeat for clinical indications. Use bone or spine imaging when indicated.</p></td></tr>
+</tbody></table></div>
+    <div class="end"><div class="next"><a href="#recurrence">Recurrence or progression<span aria-hidden="true"> →</span></a><a href="#stage-4">Stage IV<span aria-hidden="true"> →</span></a></div><div class="refs"><div class="refline"><a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1440" target="_blank" rel="noopener noreferrer">NCCN Kidney Cancer v2.2027</a><span class="refnum">KID-4, KID-C 4/5, KID-D 1–3/3, KID-E</span></div><div class="refsub"><a href="https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/disease-management" target="_blank" rel="noopener noreferrer">EAU treatment guidance</a><a href="https://www.fda.gov/drugs/cancer-approvals/fda-approves-belzutifan-combination-lenvatinib-advanced-renal-cell-carcinoma-clear-cell-component" target="_blank" rel="noopener noreferrer">FDA belzutifan + lenvatinib</a><a href="https://www.fda.gov/drugs/cancer-approvals/fda-approves-belzutifan-advanced-renal-cell-carcinoma" target="_blank" rel="noopener noreferrer">FDA belzutifan</a><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212904s003lbl.pdf" target="_blank" rel="noopener noreferrer">FDA tivozanib</a><a href="kidney-cancer-nccn-trials.html#rmc-dual-io" target="_blank" rel="noopener noreferrer">Medullary RCC evidence</a><a href="kidney-cancer-common-qs.html?view=first-line" target="_blank" rel="noopener noreferrer">Compare first-line regimens</a><a href="kidney-cancer-common-qs.html?view=progression" target="_blank" rel="noopener noreferrer">Later-line evidence</a></div></div></div></section><section id="compare" data-name="Compare" class="panel live" aria-labelledby="compare-h">
+<div class="context"><div><div class="names"><h2 id="compare-h">Compare stages</h2></div><p>Choose two settings to compare all six decisions.</p></div></div>
+<div class="picker"><label>First setting<select id="left"><option value="stage-1">Stage I</option><option value="stage-2">Stage II</option><option value="stage-3">Stage III</option><option value="surgical">IV · Resectable T4 M0</option><option value="active">IV · Unresectable T4 M0 or M1</option></select></label>
+<button class="outline" id="swap" title="Swap columns" aria-label="Swap columns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-4-4M20 17H5l4 4"/></svg></button>
+<label>Second setting<select id="right"><option value="stage-1">Stage I</option><option value="stage-2">Stage II</option><option value="stage-3">Stage III</option><option value="surgical">IV · Resectable T4 M0</option><option value="active">IV · Unresectable T4 M0 or M1</option></select></label></div>
+<div class="frame"><table class="pair"><caption class="sr">Comparison of selected stages</caption><thead></thead><tbody></tbody></table>
+<aside class="note">Compare the full range of options. Review the stage table for individual follow-up considerations and evidence.</aside></div>
+<div class="end"><div class="next" id="jump"></div>
+<div class="refs"><div class="refline"><a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1440" target="_blank" rel="noopener noreferrer">NCCN Kidney Cancer v2.2027</a><span class="refnum">KID-1 through KID-4, KID-A through KID-C</span></div><div class="refsub"><a href="https://www.cancer.gov/types/kidney/hp/kidney-treatment-pdq" target="_blank" rel="noopener noreferrer">NCI staging</a><a href="https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/disease-management" target="_blank" rel="noopener noreferrer">EAU treatment guidance</a><a href="https://www.fda.gov/drugs/cancer-approvals/fda-approves-belzutifan-pembrolizumab-adjuvant-treatment-renal-cell-carcinoma" target="_blank" rel="noopener noreferrer">FDA adjuvant combination</a><a href="kidney-cancer-common-qs.html?view=scans" target="_blank" rel="noopener noreferrer">Imaging schedules</a></div></div></div>
+</section>
+<section id="results" class="panel" hidden aria-labelledby="results-title"><div class="context"><div><div class="names"><h2 id="results-title">Search results</h2><span id="count"></span></div><p>Choose a result to open the complete table.</p></div><button id="back" class="outline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8.2 8.2 0 1 1-1 7M5 3v5h5"/></svg>Return to table</button></div><div id="matches"></div></section></div>
+<details id="glossary"><summary>Abbreviations and sources</summary>
+<div class="legend">
+<p><b>RCC</b> Renal cell carcinoma<br><b>T / N / M</b> Primary tumor, regional nodes and distant metastases<br><b>NED</b> No evidence of disease<br><b>SBRT</b> Stereotactic body radiation therapy<br><b>GFR</b> Glomerular filtration rate<br><b>CBC</b> Complete blood count</p>
+<p><b>IO</b> Immunotherapy, here referring to checkpoint inhibitors<br><b>TKI</b> Tyrosine kinase inhibitor<br><b>VEGF</b> Vascular endothelial growth factor<br><b>IMDC</b> International Metastatic RCC Database Consortium<br><b>NGS</b> Next-generation sequencing<br><b>FH</b> Fumarate hydratase</p>
+</div>
+<p>This independent US clinician reference uses <a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1440" target="_blank" rel="noopener noreferrer">NCCN Kidney Cancer v2.2027</a> (October 7, 2026) for treatment and follow-up, with additional staging, regulatory and clinical evidence linked below each table. Follow-up schedules reflect lower-level evidence and require individualization. Study eligibility can differ from regulatory labeling. Some guideline links require sign-in.</p>
+</details>
+<footer><span>Oncology 101 · Reviewed December 27, 2026</span><span>For clinician education. Confirm eligibility, current guidance and prescribing information before use.</span></footer>
+</main><script>(() => {
+'use strict';
+const $=s=>document.querySelector(s), all=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const panels=all('#tables > .panel'), pages=panels.filter(p=>!['compare','results'].includes(p.id));
+const nav=all('#views a'), q=$('#search'), msg=$('#live-status'), left=$('#left'),right=$('#right');
+const pageFor=id=>pages.find(x=>x.id===id);
+const settings=['stage-1','stage-2','stage-3','surgical','active'];
+const names=['Stage I','Stage II','Stage III','Stage IV · Resectable T4 M0','Stage IV · Unresectable T4 M0 or M1'];
+const entries=settings.map((key,i)=>{
+ const section=pageFor(i<3?key:'stage-4');
+ return {key,name:names[i],sub: i<3?section.querySelector('.names span').textContent:'',href:i<3?'#'+key:'#stage-4/'+key,
+ cells:all('tbody tr',section).map(row=>row.cells[i===4?2:1].innerHTML)};
+});
+const labels=all('tbody th',pageFor('stage-1')).map(th=>th.innerHTML);
+const clean=t=>t.replace(/\s+/g,' ').trim();
+const index=pages.flatMap(p=>{
+ const name=p.dataset.name,rows=all('tbody tr',p);
+ return rows.map((r,i)=>{
+ const title=r.cells[0].firstChild.textContent,sub=r.cells[0].querySelector('small').textContent;
+ const parts=all('td p',r).map(a=>(p.id==='stage-4'?a.parentElement.dataset.label+' · ':'')+a.textContent);
+ const aliases=[r.dataset.hint,...all('[data-hint]',r).map(a=>a.dataset.hint)].join(' ');
+ return {label:name+' › '+title+' · '+sub,href:'#'+p.id+'/r'+i,parts,aliases,context:i===0?p.querySelector('.context p').textContent+' '+p.querySelector('.names span').textContent:''}
+ });
+});
+const heading=(tag,txt)=>{let el=document.createElement(tag);el.textContent=txt;return el};
+function pair(a,b){
+ let x=entries.find(t=>t.key===a)||entries[1],y=entries.find(t=>t.key===b)||entries[2];
+ if(x===y)y=x===entries[2]?entries[1]:entries[2];
+ left.value=x.key;right.value=y.key;
+ const th=col=>'<th scope="col">'+col.name+(col.sub?'<small>'+col.sub+'</small>':'')+'</th>';
+ $('#compare thead').innerHTML='<tr><th scope="col">Decision</th>'+th(x)+th(y)+'</tr>';
+ $('#compare tbody').innerHTML=labels.map((l,i)=>'<tr><th scope="row">'+l+'</th><td data-label="'+x.name+'">'+x.cells[i]+'</td><td data-label="'+y.name+'">'+y.cells[i]+'</td></tr>').join('');
+ $('#jump').replaceChildren(...[x,y].map(o=>{const link=heading('a',o.name+' →');link.href=o.href;return link}));
+ msg.textContent='Comparing '+x.name+' with '+y.name;
+}
+function filter(p,choice){
+ const select=p.querySelector('.filter select');
+ if(!select)return;
+ const key=Array.from(select.options).some(opt=>opt.value===choice)?choice:'all';
+ select.value=key;select.classList.toggle('chosen',key!=='all');
+ all('[data-show]',p).forEach(el=>{el.hidden=p.id!=='stage-4'&&key!=='all'&&!el.dataset.show.split(' ').includes(key)});
+ if(p.id==='stage-1')all('tbody tr:not(:last-child)',p).forEach(row=>row.hidden=key!=='all');
+ if(p.id==='stage-4'){
+   const tbl=p.querySelector('table');
+   all('tr',tbl).forEach(r=>{r.cells[1].hidden=key==='active';r.cells[2].hidden=key==='surgical'});
+   tbl.classList.toggle('single',key!=='all');
+ }
+ msg.textContent=p.dataset.name+' · '+select.selectedOptions[0].text+' · '+all('tbody tr:not([hidden])',p).length+' rows';
+}
+function show(p){
+ for(const el of panels)el.hidden=p!==el;
+ for(const link of nav){if(link.hash==='#'+p.id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
+}
+function showRoute(scroll=false){
+ let [id,arg,extra]=location.hash.slice(1).split('/');
+ let p=id==='compare'?$('#compare'):(pageFor(id)||pageFor('stage-1'));
+ q.value='';$('#clear').hidden=true;$('.spot')?.classList.remove('spot');
+ show(p);
+ if(p.id==='compare')pair(arg,extra);
+ else{
+   msg.textContent=p.dataset.name;
+   filter(p,arg);
+ }
+ document.title='FINAL algorithm · '+p.dataset.name+' | Kidney cancer · Oncology 101';
+ if(arg&&/^r\d{1,2}$/.test(arg)){
+  const row=document.getElementById(p.id+'-'+arg);
+  if(row){row.classList.add('spot');row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center'});return}
+ }
+ if(scroll&&$('#views').getBoundingClientRect().top<0)$('#views').scrollIntoView({block:'start'});
+}
+function navigate(hash,scroll=true){
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ showRoute(scroll);
+}
+function changeSide(node){
+ const other=node===left?right:left;
+ if(node.value===other.value)other.value=node.dataset.prev;
+ if(node.value===other.value)other.value=node.value==='stage-2'?'stage-3':'stage-2';
+ navigate('#compare/'+left.value+'/'+right.value,false);
+}
+for(const select of [left,right]){
+ select.addEventListener('focus',()=>select.dataset.prev=select.value);
+ select.addEventListener('change',()=>{changeSide(select);select.dataset.prev=select.value});
+}
+$('#swap').onclick=()=>navigate('#compare/'+right.value+'/'+left.value,false);
+for(const f of all('.filter select')){
+ f.addEventListener('change',()=>navigate('#'+f.closest('section').id+(f.value==='all'?'':'/'+f.value),false));
+}
+document.addEventListener('click',evt=>{
+ const a=evt.target.closest('a[href^="#"]');
+ if(!a||a.classList.contains('skip')||evt.metaKey||evt.ctrlKey||evt.altKey||evt.shiftKey||evt.button!==0)return;
+ evt.preventDefault();
+ navigate(a.hash);
+ if(!a.closest('#views')&&!a.closest('#results'))$('#tables').focus({preventScroll:true});
+});
+const norm=s=>clean(s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[–—‐‑−_-]/g,' ').replace(/[.(),·]/g,' '));
+const stageNum={'1':'i','2':'ii','3':'iii','4':'iv'};
+function search(){
+ let term=norm(q.value).replace(/\bstage\s*([1-4])\b/g,(_,d)=>'stage '+stageNum[d]);
+ if(!term){if(!q.value.length)showRoute();q.focus();return}
+ $('#clear').hidden=false;
+ show($('#results'));
+ const container=$('#matches');container.replaceChildren();
+ const tokens=term.split(' ').filter(t=>t&&t!=='+');
+ if(!tokens.length){showRoute();return}
+ const hits=[];
+ for(const e of index){
+  let allText=norm([e.label,e.context,...e.parts,e.aliases].join(' '));
+  if(!tokens.every(t=>allText.includes(t)))continue;
+  if(/^stage (i{1,3}|iv)\b/.test(term)&&!norm(e.label).startsWith(term.match(/^stage (i{1,3}|iv)\b/)[0]+' '))continue;
+  let best='',rank=-1;
+  for(const part of [...e.parts,e.context]){
+   const v=norm(part),weight=(v.includes(term)?3:0)+tokens.filter(t=>v.includes(t)).length;
+   if(weight>rank){rank=weight;best=part}
+  }
+  hits.push({...e,best,rank:rank+(norm(e.label).includes(term)?6:0)});
+ }
+ hits.sort((a,b)=>b.rank-a.rank);
+ for(const h of hits){
+  const a=document.createElement('a');a.className='hit';a.href=h.href;
+  a.append(heading('strong',h.label+' →'));
+  const line=document.createElement('p'),k=h.best.toLowerCase().indexOf(term);
+  if(k<0)line.textContent=h.best;
+  else line.append(h.best.slice(0,k),heading('mark',h.best.slice(k,k+term.length)),h.best.slice(k+term.length));
+  a.append(line);container.append(a)
+ }
+ const n=hits.length;$('#count').textContent=n+(n===1?' matching row':' matching rows');msg.textContent=$('#count').textContent;
+ if(!n)container.append(heading('p','No matching rows. Try a shorter term such as “SBRT”, “biopsy” or “pembro”.'));
+}
+q.addEventListener('input',search);
+$('#back').onclick=()=>{showRoute(true);$('#views [aria-current]').focus({preventScroll:true})};
+$('#clear').onclick=()=>{showRoute();q.focus()};
+$('#print').onclick=()=>window.print();
+window.addEventListener('keydown',evt=>{
+ if(evt.ctrlKey||evt.metaKey||evt.altKey)return;
+ if(evt.key==='Escape'&&!$('#results').hidden){evt.preventDefault();showRoute(true);q.focus();return}
+ if(evt.key==='/'&&!evt.target.closest('input,select,textarea,[contenteditable]')){evt.preventDefault();q.focus();q.select()}
+});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#tables')showRoute(true)});
+document.body.classList.add('ready');
+showRoute();
+})();
+</script></body></html>

@@ -91,6 +91,14 @@ footer p{padding-top:17px;border-top:1px solid var(--line)}
  .trial-links a{padding-inline:6px}
 }
 @media(max-width:404px){.trial-links{grid-template-columns:1fr}}
+.algorithm-link{display:flex;align-items:center;gap:16px;background:#123454;color:#fff;text-decoration:none;border-radius:13px;margin:0 0 16px;padding:18px 22px;scroll-margin-top:16px}
+.algorithm-link:hover{background:#164566}
+.algorithm-link:hover strong{text-decoration:underline}
+.algorithm-link strong{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.25}
+.algorithm-link small{display:block;color:#deedf6;font-size:15px;line-height:1.4;margin-top:4px}
+.algorithm-link svg{width:32px;height:32px;stroke-width:1.6;color:#86e0cd}
+.algorithm-link .action{margin-left:auto;flex-shrink:0;font-size:15px;font-weight:650;background:white;color:#123454;border-radius:9px;text-align:center;min-width:207px;padding:11px 12px}
+@media(max-width:720px){.algorithm-link{padding:16px;margin-bottom:11px;display:block}.algorithm-link svg{display:none}.algorithm-link small{font-size:14px}.algorithm-link .action{display:block;font-size:14px;margin-top:13px;min-width:0}}
 </style>
 </head>
 <body>
@@ -107,6 +115,10 @@ footer p{padding-top:17px;border-top:1px solid var(--line)}
   <a class="preview" href="Kidney-Cancer-Clinic-Guide.pdf" aria-label="Open the kidney cancer guide in PDF format"><img src="kidney-guide-preview.jpg" width="510" height="680" alt=""></a>
 </div></header>
 <main>
+  <a class="algorithm-link" id="final-algorithm" href="kidney-cancer-final-algorithm.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg><span><strong>FINAL algorithm</strong><small>Kidney cancer workup, Stages I–IV, surveillance and progression.</small></span>
+    <span class="action">Interactive tables <span aria-hidden="true">→</span></span>
+  </a>
   <section id="landmark-trials" class="trial-panel" aria-labelledby="trial-title">
     <div>
       <div class="meta">1995–2026 · 66 studies · 22 clinical decisions</div>
