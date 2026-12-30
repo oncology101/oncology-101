@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TNBC | Oncology 101</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17324a;font:16px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:24px}a{color:#125888;text-underline-offset:3px}header{background:#123454;color:white;border-radius:16px;padding:26px;margin:18px 0}h1,h2,h3{line-height:1.25}section{background:white;border:1px solid #d3e0e8;border-radius:14px;padding:22px;margin:16px 0}blockquote{margin:12px 0;padding:14px 18px;border-left:4px solid #006b61;background:#edf8f5;border-radius:6px;white-space:pre-wrap}button{font:inherit;background:#006b61;color:white;border:0;border-radius:8px;padding:9px 15px;cursor:pointer}small{color:#4d6574}nav{font-size:.95rem}
+</style></head><body><main>
+<nav><a href="index.html">Oncology 101</a> / <a href="breast-cancer.html">Breast Cancer</a> / TNBC</nav>
+<header><h1>Triple-Negative Breast Cancer (TNBC)</h1><p>Clinical resources and patient communication</p></header>
+<section><h2>TNBC resources</h2><p><a href="#patient-messages">Patient Messages →</a></p><p><a href="breast-cancer-trials.html">Breast Cancer Interactive Trial Timeline →</a></p></section>
+<section id="patient-messages"><h2>Patient Messages</h2>
+<h3 id="tnbc-with-pcr">TNBC with pCR</h3>
+<blockquote id="message">I saw that your pathology results are back and are great, showing complete resolution of the cancer. We call this a pathological complete response (pCR). We will discuss this more at your follow-up with me.
+
+I also wanted to let you know that I’ve ordered the immunotherapy (Keytruda) to continue after you see me and we make sure you’ve recovered from surgery. We would continue this for a total of 9 treatments.</blockquote>
+<button id="copy" type="button">Copy message</button> <span id="status" role="status"></span>
+<p><small>Before sending, confirm the pathology, recovery, treatment plan and number of remaining doses for this patient.</small></p>
+</section>
+</main><script>
+document.getElementById("copy").onclick=async()=>{const message=document.getElementById("message").textContent,status=document.getElementById("status");try{await navigator.clipboard.writeText(message);status.textContent="Copied."}catch(e){const range=document.createRange();range.selectNodeContents(document.getElementById("message"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent="Message selected. Press Ctrl+C or Command+C to copy."}};
+</script></body></html>
