@@ -5,7 +5,7 @@
 </style></head><body><main>
 <nav><a href="index.html">Oncology 101</a> / <a href="breast-cancer.html">Breast Cancer</a> / TNBC</nav>
 <header><h1>Triple-Negative Breast Cancer (TNBC)</h1><p>Clinical resources and patient communication</p></header>
-<section><h2>TNBC resources</h2><p><a href="#patient-messages">Patient Messages →</a></p><p><a href="breast-cancer-trials.html">Breast Cancer Interactive Trial Timeline →</a></p></section>
+<section><h2>TNBC resources</h2><p><a href="#patient-messages">Patient Messages →</a></p><p><a href="#dot-phrases">Dot Phrases →</a></p><p><a href="breast-cancer-trials.html">Breast Cancer Interactive Trial Timeline →</a></p></section>
 <section id="patient-messages"><h2>Patient Messages</h2>
 <h3 id="tnbc-with-pcr">TNBC with pCR</h3>
 <blockquote id="message">I saw that your pathology results are back and are great, showing complete resolution of the cancer. We call this a pathological complete response (pCR). We will discuss this more at your follow-up with me.
@@ -14,6 +14,14 @@ I also wanted to let you know that I’ve ordered the immunotherapy (Keytruda) t
 <button id="copy" type="button">Copy message</button> <span id="status" role="status"></span>
 <p><small>Before sending, confirm the pathology, recovery, treatment plan and number of remaining doses for this patient.</small></p>
 </section>
+<section id="dot-phrases"><h2>Dot Phrases</h2>
+<h3 id="tnbc-adjuvant">TNBC after neoadjuvant treatment</h3>
+<blockquote id="dot-message">After neoadjuvant treatment, she will need surgery and adjuvant radiation therapy.
+- After surgical intervention, we will plan on further adjuvant therapy based on response. If pCR, pembrolizumab x 1 year. If RD, will add capecitabine for 6 cycles per CREATE-X trial +/- olaparib per OlympiA trial</blockquote>
+<button id="copy-dot" type="button">Copy dot phrase</button> <span id="dot-status" role="status"></span>
+<p><small>Verify the radiation indication, total pembrolizumab duration, residual disease and eligibility for additional therapy before using this template.</small></p>
+</section>
 </main><script>
 document.getElementById("copy").onclick=async()=>{const message=document.getElementById("message").textContent,status=document.getElementById("status");try{await navigator.clipboard.writeText(message);status.textContent="Copied."}catch(e){const range=document.createRange();range.selectNodeContents(document.getElementById("message"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent="Message selected. Press Ctrl+C or Command+C to copy."}};
+document.getElementById("copy-dot").onclick=async()=>{const el=document.getElementById("dot-message"),status=document.getElementById("dot-status");try{await navigator.clipboard.writeText(el.textContent);status.textContent="Copied."}catch(e){const range=document.createRange();range.selectNodeContents(el);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent="Text selected. Press Ctrl+C or Command+C to copy."}};
 </script></body></html>
