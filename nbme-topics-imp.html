@@ -8,16 +8,17 @@
 <h1>NBME topics IMP</h1><p>NBME Step 2 CK review · Clinical clues, what to know, source references and active recall.</p></div></header>
 <main>
 <section class="controls" aria-label="Study controls">
-<div class="tabs" role="group" aria-label="View"><button data-view="all" aria-pressed="true">All topic notes</button><button data-view="imp" aria-pressed="false">IMP topics</button><button data-view="forms" aria-pressed="false">NBME forms</button></div>
+<div class="tabs" role="group" aria-label="View"><button data-view="labels" aria-pressed="true">Original tracker topics</button><button data-view="all" aria-pressed="false">All topic notes</button><button data-view="imp" aria-pressed="false">IMP topics</button><button data-view="forms" aria-pressed="false">NBME forms</button></div>
 <div class="bar"><input id="search" type="search" placeholder="Search topics, clues or notes…" aria-label="Search"><select id="system" aria-label="Clinical system"><option value="">All systems</option></select><select id="filter" aria-label="Study filter"><option value="all">All items</option><option value="saved">Bookmarks</option><option value="unseen">Not reviewed</option><option value="done">Reviewed</option><option value="repeat">Repeated source topics</option></select></div>
-<div class="stats"><strong id="count" role="status"></strong><span id="progress"></span><button id="quiz" aria-pressed="false">Recall mode</button><button id="reset">Reset filters</button></div>
+<div id="labelTools" class="stats"><label for="bank">Source</label><select id="bank"><option value="">All tracker forms</option><option value="10">NBME 10</option><option value="11">NBME 11</option><option value="12">NBME 12</option><option value="15">NBME 15</option><option value="Y">Free 120 · 2021</option></select> <a href="step-2-resources/tracker-9p.pdf#page=1" target="_blank" rel="noopener">Open original tracker PDF ↗</a></div><div class="stats"><strong id="count" role="status"></strong><span id="progress"></span><button id="quiz" aria-pressed="false">Recall mode</button><button id="reset">Reset filters</button></div>
 </section>
-<p class="notice">Recall the diagnosis, next test and first management step before opening the notes. The IMP view highlights the named topics from your review. Open the full Step 2 note for source links and available clinical figures.</p>
+<p class="notice">Original tracker labels appear below with their form, section and question number. Open the source PDF to inspect the original tables. Uploaded screenshots are not included on this public page.</p>
+<details class="forms"><summary>View original tracker pages</summary><p>These pages show the source tables and their original formatting.</p><a href="step-2-resources/tracker-9p.pdf" target="_blank" rel="noopener">Open 9-page PDF ↗</a><object data="step-2-resources/tracker-9p.pdf" type="application/pdf" style="width:100%;height:65vh"><p>Open the PDF using the link above.</p></object></details>
 <div id="forms" hidden class="forms"><h2>NBME form index</h2><p>Browse the existing question-by-question index and source references.</p><div class="links" id="formLinks"></div></div>
 <div id="results"></div><div class="pager" id="pager" hidden><button id="prevPage">Previous</button><span id="pageLabel"></span><button id="nextPage">Next</button></div>
 <footer>Educational review. Source counts describe references in the existing study guide and do not predict a live examination. Clinical guidance can change.</footer>
 </main>
-<script src="nbme-data-public.js"></script>
+<script src="nbme-data-public.js"></script><script src="nbme-tracker-labels.js"></script>
 <script>
 const T=window.NBMETopics,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -32,7 +33,7 @@ const extra=[
  {id:'genital',c:'GY',system:'Reproductive health',title:'IMP - genital ulcers',clue:'Painful versus painless ulcers and associated lymph nodes',n:0,codes:'',facts:['HSV typically causes painful grouped vesicles or ulcers. Primary syphilis typically causes a painless indurated chancre.','Chancroid causes painful ragged ulcers with tender nodes. Test for syphilis and HSV and offer HIV testing. Appearance alone is insufficient.']},
  {id:'mole',c:'OB',system:'Obstetrics',title:'Hydatid mole',clue:'Abnormal pregnancy with elevated hCG',n:0,codes:'',facts:['Complete moles often show diffuse hydropic villi and markedly elevated hCG. Partial moles may contain fetal tissue.','Treat with uterine evacuation, usually suction curettage, and follow serial quantitative hCG. Plateauing or rising values suggest gestational trophoblastic neoplasia. Surveillance depends on mole type and follow-up guidance.']}
 ];
-const all=[...T,...extra];let state={view:'all',page:0,quiz:false};let saved={},done={};
+const all=[...T,...extra];let state={view:'labels',page:0,quiz:false};let saved={},done={};
 try{saved=JSON.parse(localStorage.getItem('nbme-imp-saved')||'{}');done=JSON.parse(localStorage.getItem('nbme-imp-done')||'{}')}catch(e){}
 function persist(){try{localStorage.setItem('nbme-imp-saved',JSON.stringify(saved));localStorage.setItem('nbme-imp-done',JSON.stringify(done))}catch(e){}}
 for(const [c,n] of [...systems].sort((a,b)=>a[1].localeCompare(b[1]))){let o=document.createElement('option');o.value=c;o.textContent=n;$('system').append(o)}
@@ -40,15 +41,31 @@ $('formLinks').innerHTML=['10','11','12','15','F','Y'].map(k=>'<a href="step-2.h
 const key=x=>'t'+x.id;
 function matches(x){let q=$('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean),hay=[x.title,x.system,x.clue,x.codes,...(x.facts||[])].join(' ').toLowerCase(),c=$('system').value,f=$('filter').value,k=key(x);return (!c||x.c===c)&&q.every(v=>hay.includes(v))&&(f==='all'||f==='saved'&&saved[k]||f==='unseen'&&!done[k]||f==='done'&&done[k]||f==='repeat'&&x.n>1)}
 function card(x){let k=key(x);return '<article class="card"><span class="tag">'+esc(x.system)+(x.n>1?' · '+x.n+' source references':'')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.clue)+'</p><details '+(state.quiz?'':'open')+'><summary>What to know</summary><ul>'+(x.facts||[]).map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+(x.codes?'<p>Sources · '+esc(x.codes)+'</p>':'')+'</details><div class="actions"><button data-save="'+k+'" aria-pressed="'+!!saved[k]+'">'+(saved[k]?'★ Saved':'☆ Save')+'</button><button data-done="'+k+'" aria-pressed="'+!!done[k]+'">'+(done[k]?'✓ Reviewed':'Mark reviewed')+'</button>'+(typeof x.id==='number'?'<a href="step-2.html?topic='+x.id+'">Full note ↗</a>':'')+'</div></article>'}
-function render(){let imp=state.view==='imp';let source=imp?all.filter(t=>impIds.has(t.id)||typeof t.id==='string'):T;let list=source.filter(matches),size=48,pages=Math.max(1,Math.ceil(list.length/size));state.page=Math.min(state.page,pages-1);let part=list.slice(state.page*size,(state.page+1)*size);let groups=new Map();for(let x of part){if(!groups.has(x.system))groups.set(x.system,[]);groups.get(x.system).push(x)}
+function renderNotes(){let imp=state.view==='imp';let source=imp?all.filter(t=>impIds.has(t.id)||typeof t.id==='string'):T;let list=source.filter(matches),size=48,pages=Math.max(1,Math.ceil(list.length/size));state.page=Math.min(state.page,pages-1);let part=list.slice(state.page*size,(state.page+1)*size);let groups=new Map();for(let x of part){if(!groups.has(x.system))groups.set(x.system,[]);groups.get(x.system).push(x)}
 $('results').innerHTML=part.length?[...groups].map(([g,items])=>'<section class="group"><h2>'+esc(g)+'</h2><div class="grid">'+items.map(card).join('')+'</div></section>').join(''):'<p class="empty">No matching topics. Try another search or reset filters.</p>';
 $('count').textContent=list.length+' topic notes';$('progress').textContent=source.filter(x=>done[key(x)]).length+' / '+source.length+' reviewed';$('pager').hidden=pages<=1;$('pageLabel').textContent='Page '+(state.page+1)+' of '+pages;$('prevPage').disabled=state.page===0;$('nextPage').disabled=state.page===pages-1;
 }
+function render(){
+ $('labelTools').hidden=state.view!=='labels';
+ if(state.view!=='labels'){renderNotes();return}
+ const q=$('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean),bank=$('bank').value,sys=$('system').value,f=$('filter').value;
+ let rows=window.NBMETracker.filter(r=>{let t=T.find(x=>x.id===r[4]),k='r'+r[0]+'-'+r[1]+'-'+r[2];return (!bank||r[0]===bank)&&(!sys||t?.c===sys)&&q.every(v=>[r[3],r[0],t?.title,t?.system].join(' ').toLowerCase().includes(v))&&(f==='all'||f==='saved'&&saved[k]||f==='done'&&done[k]||f==='unseen'&&!done[k]||f==='repeat'&&(t?.n||0)>1)});
+ let size=50,pages=Math.max(1,Math.ceil(rows.length/size));state.page=Math.min(state.page,pages-1);
+ let part=rows.slice(state.page*size,(state.page+1)*size);
+ $('results').innerHTML=part.length?'<section class="group"><h2>Tracker topic wording</h2><div class="grid">'+part.map(r=>{
+ let t=T.find(x=>x.id===r[4]),k='r'+r[0]+'-'+r[1]+'-'+r[2],label=(r[0]==='Y'?'Free 120 · 2021':'NBME '+r[0])+' · Section '+r[1]+' · Q'+r[2];
+ return '<article class="card"><span class="tag">'+esc(label)+'</span><h3>'+esc(r[3])+'</h3><p>'+esc(t?.system||'')+'</p>'+(t?'<details '+(state.quiz?'':'open')+'><summary>What to know</summary><ul>'+t.facts.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></details>':'')+
+ '<div class="actions"><a href="step-2.html?topic='+r[4]+'">Full note ↗</a><a href="step-2-resources/tracker-9p.pdf#page='+r[5]+'" target="_blank" rel="noopener">Source page ↗</a><button data-save="'+k+'">'+(saved[k]?'★ Saved':'☆ Save')+'</button><button data-done="'+k+'">'+(done[k]?'✓ Reviewed':'Mark reviewed')+'</button></div></article>'
+ }).join('')+'</div></section>':'<p class="empty">No matching topics. Reset the filters to see all entries.</p>';
+ $('count').textContent=rows.length+' tracker entries';$('progress').textContent=rows.filter(r=>done['r'+r[0]+'-'+r[1]+'-'+r[2]]).length+' reviewed';
+ $('pager').hidden=pages<=1;$('pageLabel').textContent='Page '+(state.page+1)+' of '+pages;$('prevPage').disabled=state.page===0;$('nextPage').disabled=state.page===pages-1;
+}
+$('bank').addEventListener('change',()=>refresh());
 function refresh(){state.page=0;render()}
 ['search','system','filter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',refresh));
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let v=b.dataset.view;$('forms').hidden=v!=='forms';if(v==='forms'){$('forms').scrollIntoView({block:'nearest'});return}state.view=v;document.querySelectorAll('[data-view]').forEach(z=>z.setAttribute('aria-pressed',z===b));refresh()});
 $('quiz').onclick=()=>{state.quiz=!state.quiz;$('quiz').setAttribute('aria-pressed',state.quiz);document.querySelectorAll('.card details').forEach(d=>d.open=!state.quiz)};
-$('reset').onclick=()=>{$('search').value=$('system').value='';$('filter').value='all';refresh()};
+$('reset').onclick=()=>{$('search').value=$('system').value='';$('filter').value='all';$('bank').value='';refresh()};
 $('prevPage').onclick=()=>{state.page--;render();$('results').scrollIntoView()};$('nextPage').onclick=()=>{state.page++;render();$('results').scrollIntoView()};
 $('results').onclick=e=>{let b=e.target.closest('button');if(!b)return;let k=b.dataset.save||b.dataset.done;if(!k)return;let obj=b.dataset.save?saved:done;obj[k]=!obj[k];persist();let y=window.scrollY;render();window.scrollTo(0,y)};
 render();
