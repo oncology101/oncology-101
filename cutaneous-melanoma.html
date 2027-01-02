@@ -197,4 +197,205 @@ el('skinMelanomaTab').onclick=()=>{
  el('skinMelanomaContent').hidden=false;
 };
 el('search').oninput=library;render();library();
+</script><script>
+/* Oncology-101 educational material. General educational pathways. */
+(() => {
+const main=document.querySelector('main');
+const legacy=document.createElement('div');
+legacy.id='legacy-pathways';
+while(main.firstChild) legacy.append(main.firstChild);
+main.append(legacy);
+const root=document.createElement('section');
+root.id='melanoma-guide';
+main.prepend(root);
+const sources={nccn:'NCCN FRAMEWORK',evidence:'TRIAL / OTHER EVIDENCE'};
+const badge=k=>'<span class="mg-badge '+k+'">'+sources[k]+'</span>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sections=[
+['navigator','Decision navigator'],['trials','Interactive trials'],['safety','Toxicity & monitoring'],['follow','Follow-up'],['reference','Quick reference'],['legacy','Original pathways']
+];
+const style=document.createElement('style');
+style.textContent=`
+#melanoma-guide{--ink:#153b4c;--teal:#087b78;--line:#c9d8df;color:var(--ink);margin-bottom:24px}
+#melanoma-guide .mg-head{background:linear-gradient(120deg,#103647,#146a70);color:white;border-radius:18px;padding:24px}
+#melanoma-guide .mg-head h2{margin:4px 0;font-size:clamp(26px,4vw,42px)}
+#melanoma-guide .mg-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#melanoma-guide button,#melanoma-guide select,#melanoma-guide input{font:inherit}
+#melanoma-guide button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:white;color:var(--ink)}
+#melanoma-guide button[aria-selected=true],#melanoma-guide button.chosen{background:var(--teal);color:white;border-color:var(--teal)}
+#melanoma-guide :focus-visible{outline:3px solid #df9632;outline-offset:2px}
+#melanoma-guide .mg-box{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+#melanoma-guide .mg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px}
+#melanoma-guide .mg-grid .mg-box{margin:0}
+#melanoma-guide .mg-badge{display:inline-block;font-size:11px;letter-spacing:.045em;font-weight:750;border-radius:20px;padding:4px 9px;margin:2px 4px 5px 0}
+#melanoma-guide .clinic{background:#fce8c7;color:#684000}
+#melanoma-guide .nccn{background:#dceafb;color:#204b78}
+#melanoma-guide .evidence{background:#d5eee6;color:#165744}
+#melanoma-guide label.mg-field{display:flex;flex-direction:column;gap:5px;font-weight:650}
+#melanoma-guide select,#melanoma-guide input[type=search],#melanoma-guide input[type=number]{border:1px solid var(--line);border-radius:8px;padding:10px;background:white;color:var(--ink);width:100%}
+#melanoma-guide details{border-top:1px solid var(--line);padding:12px 0}
+#melanoma-guide summary{cursor:pointer;font-weight:700}
+#melanoma-guide h3,#melanoma-guide h4{margin:6px 0 10px}
+#melanoma-guide p{margin:7px 0 12px}
+#melanoma-guide .mg-muted{font-size:14px;color:#476475}
+#melanoma-guide .mg-link{font-size:13px;padding:5px 9px;margin:3px}
+#melanoma-guide .mg-alert{border-left:4px solid #b56a16;padding-left:12px}
+#melanoma-guide a{color:#086871}
+#melanoma-guide [hidden],#legacy-pathways[hidden]{display:none!important}
+`;
+document.head.append(style);
+root.innerHTML='<div class="mg-head"><div>ONCOLOGY-101 · MELANOMA</div><h2>Melanoma clinical learning hub</h2><div>Explore stage-based decisions, trials and follow-up.</div></div>'+
+'<div class="mg-box"><strong>Source key</strong><p>'+badge('nccn')+' Guideline-aligned educational framework &nbsp; '+badge('evidence')+' Published studies or other sources</p><p class="mg-muted">Consult the current NCCN Cutaneous Melanoma guideline for full recommendations. This independent summary is not an official NCCN pathway. Verify current guidance and labels before clinical use.</p></div>'+
+'<nav class="mg-nav" aria-label="Melanoma learning sections" role="tablist">'+sections.map(([id,title])=>'<button role="tab" data-section="'+id+'">'+title+'</button>').join('')+'</nav><div id="mg-content"></div>';
+const content=root.querySelector('#mg-content');
+let current='navigator';
+function show(id,hash=true){
+ if(!sections.some(s=>s[0]===id)) id='navigator';
+ current=id;legacy.hidden=id!=='legacy';content.hidden=id==='legacy';
+ root.querySelectorAll('[data-section]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.section===id));b.classList.toggle('chosen',b.dataset.section===id)});
+ if(id==='navigator') navigatorView();
+
+ if(id==='trials') trialView();
+ if(id==='safety') safetyView();
+ if(id==='follow') followView();
+ if(id==='reference') referenceView();
+ if(hash) history.replaceState(null,'','#melanoma-'+id);
+}
+root.querySelector('.mg-nav').onclick=e=>{const b=e.target.closest('[data-section]');if(b)show(b.dataset.section)};
+const field=(id,label,opts)=>'<label class="mg-field">'+label+'<select id="'+id+'">'+opts.map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('')+'</select></label>';
+function navigatorView(){
+ content.innerHTML='<div class="mg-box">'+badge('nccn')+'<h3>Build a clinical pathway</h3><p>Select the patient’s current disease state. The recommendations change as you refine the scenario.</p><div class="mg-grid">'+
+ field('mg-state','Disease setting',['New primary / localized','Resected stage II','Regional stage III','Unresectable / metastatic cutaneous','Brain metastases','Recurrence after systemic treatment'])+
+ field('mg-detail','Clinical detail',['Default'])+
+ field('mg-braf','BRAF V600',['Unknown','Positive','Negative'])+
+ field('mg-prior','Prior systemic therapy',['None','Anti-PD-1','Ipilimumab + nivolumab','BRAF + MEK inhibitor','Multiple lines'])+
+ field('mg-histology','Histology',['Unspecified / standard cutaneous','Acral / nail','Desmoplastic / neurotropic','Lentigo maligna','Nodular','Mucosal (separate)'])+
+ field('mg-urgency','Clinical urgency',['Stable / asymptomatic','Rapid symptomatic progression','Neurologic symptoms / organ threat'])+
+ '</div></div><div id="mg-result" aria-live="polite"></div>';
+ const state=content.querySelector('#mg-state'), detail=content.querySelector('#mg-detail');
+ const choices=[['Melanoma in situ','T1a','T1b','>1–2 mm','>2–4 mm','>4 mm'],['IIA','IIB','IIC'],['Positive sentinel node only','Clinically apparent nodes','In-transit / satellite disease','Unresectable regional disease'],['Resectable oligometastatic','Unresectable systemic disease'],['Asymptomatic / no steroids','Symptomatic / edema','Previously treated / stable'],['Progression on anti-PD-1','Progression after ipi/nivo','Progression after BRAF/MEK','Limited-site progression']];
+ function updateChoices(){detail.innerHTML=choices[+state.value].map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('');draw()}
+ function draw(){
+ const s=+state.value,d=+detail.value,b=+content.querySelector('#mg-braf').value,p=+content.querySelector('#mg-prior').value,u=+content.querySelector('#mg-urgency').value;
+ let steps=[],ids=[];
+ if(s===0){
+ steps=[['Confirm pathology','Review Breslow thickness, ulceration, margins, mitotic rate and site. Examine the entire skin and regional nodes.']];
+ if(d===0)steps.push(['Local treatment','Excision with an appropriate clinical margin, commonly 0.5–1 cm. Consider margin-controlled surgery for lentigo maligna in selected sites. No SLNB for in situ disease.']);
+ else {steps.push(['Wide excision',d<=2?'Usually 1 cm clinical margin.':d===3?'1–2 cm clinical margin.':'Usually 2 cm clinical margin where feasible.']);steps.push(['Sentinel node decision',d===1?'Routine SLNB generally omitted for T1a. Review unusual high-risk features.':d===2?'Discuss SLNB for T1b, including benefits and harms.':'Offer SLNB for clinically node-negative invasive melanoma >1 mm when appropriate.'])}
+ steps.push(['After surgery','Confirm margins and final stage. Positive nodes or high-risk stage II disease change the adjuvant discussion.']);ids=['mslt1','margin','mslt2'];
+ }else if(s===1){
+ steps=[['Confirm complete resection','Review pathologic stage, sentinel node findings and margins.'],['Adjuvant decision',d===0?'Surveillance is generally appropriate after complete resection of stage IIA.': 'Discuss one year of pembrolizumab or nivolumab versus surveillance. Balance absolute recurrence risk, comorbidities and potentially permanent immune toxicity.'],['Surveillance','Skin and nodal examinations, symptom review and risk-adapted imaging.']];ids=d===0?[]:['k716','cm76'];
+ }else if(s===2){
+ steps=[['Define regional disease',d===0?'Microscopic sentinel node involvement is distinct from clinically apparent nodal disease.':'Biopsy suspicious sites and stage for distant disease. Map nodal and in-transit lesions.']];
+ if(d===0)steps.push(['After positive sentinel node','Generally observe the nodal basin with ultrasound rather than routine completion dissection. Discuss adjuvant anti-PD-1; for actionable BRAF V600 consider dabrafenib/trametinib.']);
+ else if(d===3)steps.push(['Unresectable regional disease','Discuss systemic therapy. For selected injectable lesions consider T-VEC; limb-confined disease may be evaluated for regional therapy.']);
+ else steps.push(['Resectability and perioperative treatment','Discuss neoadjuvant immunotherapy for eligible clinically detectable resectable disease. Plan surgery with the multidisciplinary team. Review residual viable tumor and postoperative treatment.']);
+ steps.push(['Postoperative decision','After neoadjuvant therapy, assess pathologic response using the regimen-specific approach. After upfront surgery, discuss adjuvant therapy by risk and BRAF status.']);ids=d===0?['mslt2','k054','combiad']:['nadina','s1801','optim'];
+ }else if(s===3){
+ steps=[['Confirm extent','Confirm metastatic pathology when feasible, assess LDH, performance status, CNS disease and BRAF V600.']];
+ if(d===0)steps.push(['Oligometastatic review','Discuss local surgery or radiation and systemic therapy in a multidisciplinary setting. Resectability and tumor biology matter.']);
+ else if(b===1&&u>0)steps.push(['Rapid control','For threatening symptomatic BRAF V600 disease, consider BRAF/MEK therapy for rapid response. Stabilize emergencies and reassess systemic sequencing.']);
+ else steps.push(['First-line systemic therapy',p>0?'Review prior exposure and resistance in the recurrence pathway before choosing the next regimen.':b===0?'Discuss anti-PD-1, nivolumab/relatlimab or ipilimumab/nivolumab based on risk and fitness. Obtain BRAF testing promptly.':'Discuss ipilimumab/nivolumab, nivolumab/relatlimab or anti-PD-1. For BRAF V600 disease, BRAF/MEK combinations are another option. Immunotherapy first is favored for many eligible stable patients.']);
+ steps.push(['Reassess','Evaluate toxicity each visit and restage commonly around 8–12 weeks, earlier if clinically necessary.']);ids=['cm67','relativity','dream','combi'];
+ }else if(s===4){
+ steps=[['Urgent CNS assessment',d===1?'Assess mass effect and neurologic deficits urgently. Discuss steroids, neurosurgery and stereotactic radiation with the CNS team.':'Review MRI, lesion burden, symptoms, steroid exposure and local treatment options.'],['Systemic options',d===0?'Ipi/nivo has substantial intracranial activity in appropriate asymptomatic patients. BRAF/MEK is an option for BRAF V600 disease.':'Discuss local control and systemic therapy according to prior treatment, BRAF status and clinical stability.'],['Follow-up','Coordinate interval brain MRI and extracranial restaging with the treating team.']];ids=['brain','cns'];
+ }else if(s===5){
+ steps=[['Confirm the pattern','Review imaging, time on or off prior treatment, biopsy when useful, toxicity and current fitness.'],['Next options',['After PD-1 alone, consider ipilimumab/nivolumab if eligible; BRAF/MEK if actionable and appropriate.','After ipi/nivo, consider TIL therapy, BRAF/MEK if eligible, trials or local control.','After targeted therapy, consider immunotherapy if unused, trials or selected rechallenge.','For oligoprogression, discuss local treatment and whether the current systemic treatment remains useful.'][d]],['Supportive care','Address pain, neurologic symptoms, nutrition, access and goals alongside treatment.']];ids=['s1616','til','dream'];
+ }
+ const h=+content.querySelector('#mg-histology').value;
+ if(h>0){
+ const notes=['','Acral and nail sites need specialized surgical planning. Consider broader molecular profiling in advanced disease.','Review neurotropism and margins. Consider selected postoperative radiation for local control and PD-1 blockade for advanced disease.','Lentigo maligna in situ may need staged or margin-controlled excision. Invasive disease follows Breslow-based staging.','Confirm full Breslow depth and ulceration; rapid vertical growth is common. Stage using standard criteria.','Mucosal melanoma requires a separate site-specific multidisciplinary pathway. Cutaneous staging does not apply.'];
+ if(h===5){steps=[['Separate mucosal pathway',notes[h]+' Refer to a site-specific multidisciplinary team.']];ids=[];}else steps.push(['Histology considerations',notes[h]]);
+ }
+ if(u===2&&s!==4)steps.unshift(['Urgent assessment','New neurologic deficits, severe dyspnea or organ-threatening symptoms warrant urgent evaluation.']);
+ content.querySelector('#mg-result').innerHTML=steps.map(([t,v],i)=>'<div class="mg-box">'+badge('nccn')+'<h3>'+ (i+1)+'. '+t+'</h3><p>'+v+'</p></div>').join('')+
+ '<div class="mg-box">'+badge('evidence')+'<h3>Evidence for these decisions</h3>'+ids.map(id=>'<button class="mg-link" data-trial="'+id+'">'+esc(trials[id]?.[0]||id)+'</button>').join('')+'</div>';
+ }
+ state.onchange=updateChoices;detail.onchange=draw;content.querySelectorAll('#mg-braf,#mg-prior,#mg-urgency,#mg-histology').forEach(x=>x.onchange=draw);updateChoices();
+}
+const extra=[];
+const groups={Adjuvant:['k716','cm76','k054','cm238','combiad'],Neoadjuvant:['nadina','s1801','neoc'],Surgery:['mslt1','mslt2','margin','rt'],Advanced:['cm67','relativity','key006','dream','combi','cob','s1616','til','optim'],CNS:['brain','cns'],Subtype:['des','kit']};
+function trialView(){
+ content.innerHTML='<div class="mg-box">'+badge('evidence')+'<h3>Interactive trial library</h3><div class="mg-grid"><label class="mg-field">Setting<select id="mg-trial-group"><option>All</option>'+Object.keys(groups).map(v=>'<option>'+v+'</option>').join('')+'</select></label><label class="mg-field">Search<input type="search" id="mg-trial-search" placeholder="Trial, drug or outcome"></label></div><p class="mg-muted" id="mg-trial-count"></p><div id="mg-trial-list"></div></div>';
+ const compare=document.createElement('div');
+ compare.className='mg-box';
+ compare.innerHTML='<h3>Compare two trials</h3><div class="mg-grid">'+['a','b'].map((v,i)=>'<label class="mg-field">Trial '+(i+1)+'<select id="mg-compare-'+v+'">'+Object.keys(trials).map(id=>'<option value="'+id+'" '+(id===(i?'s1801':'nadina')?'selected':'')+'>'+esc(trials[id][0])+'</option>').join('')+'</select></label>').join('')+'</div><div id="mg-compare-result" class="mg-grid"></div>';
+ content.prepend(compare);
+ const ca=compare.querySelector('#mg-compare-a'),cb=compare.querySelector('#mg-compare-b');
+ function compareDraw(){compare.querySelector('#mg-compare-result').innerHTML=[ca.value,cb.value].map(id=>'<div class="mg-box"><h4>'+esc(trials[id][0])+'</h4><p><strong>Question</strong> '+esc(trials[id][2])+'</p><p><strong>Population</strong> '+esc(population[id]||'See publication')+'</p><p><strong>Results</strong> '+esc(trials[id][3])+'</p><p><strong>Caveat</strong> '+esc(trials[id][6])+'</p><a href="'+esc(trials[id][1])+'" target="_blank" rel="noopener">Read study ↗</a></div>').join('')}
+ ca.onchange=cb.onchange=compareDraw;compareDraw();
+ const g=content.querySelector('#mg-trial-group'),q=content.querySelector('#mg-trial-search');
+ function draw(){
+ const k=q.value.toLowerCase(),group=g.value;
+ const ids=Object.keys(trials).filter(id=>group==='All'||(groups[group]||[]).includes(id));
+ let items=ids.map(id=>({text:trials[id].join(' '),html:'<details><summary>'+esc(trials[id][0])+'</summary>'+card(id)+'</details>'}));
+ items=items.concat(extra.filter(x=>group==='All'||x[1]===group).map(([name,cat,url,result,limit])=>({text:[name,cat,result,limit].join(' '),html:'<details><summary>'+esc(name)+' · '+esc(cat)+'</summary><p>'+esc(result)+'</p><p class="mg-alert">'+esc(limit)+'</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Read source ↗</a></details>'})));
+ items=items.filter(x=>x.text.toLowerCase().includes(k));
+ content.querySelector('#mg-trial-count').textContent=items.length+' studies and sources';
+ content.querySelector('#mg-trial-list').innerHTML=items.map(x=>x.html).join('')||'<p>No matching trials.</p>';
+ }
+ g.onchange=draw;q.oninput=draw;draw();
+}
+const toxic=[
+['Diarrhea / colitis','Ask stool frequency above baseline, blood, pain, fever and hydration. Exclude infection.','Hold immunotherapy for significant symptoms. Severe symptoms require urgent assessment; systemic steroids and specialist-directed infliximab or vedolizumab may be needed.'],
+['Hepatitis','Check AST, ALT, bilirubin, medications, viral causes and liver imaging.','Hold according to severity. Treat significant immune hepatitis with corticosteroids; mycophenolate may be used for refractory cases. Avoid infliximab for immune hepatitis.'],
+['Pneumonitis','Ask about cough, dyspnea and oxygen needs. Evaluate CT and exclude infection, PE and progression.','Urgent assessment for hypoxia. Hold therapy for symptomatic disease and consider corticosteroids with specialist guidance.'],
+['Endocrine','Check TSH/free T4, glucose and symptoms of adrenal or pituitary dysfunction.','Suspected adrenal crisis or DKA is an emergency. Replace deficient hormones and manage with endocrinology.'],
+['Skin / mucosa','Assess body surface, pain, blistering and mucosal involvement.','Mild rash may respond to topical therapy. Blisters, skin pain or mucosal disease need urgent evaluation.'],
+['Arthritis','Assess swollen joints, morning stiffness and functional impact.','Coordinate rheumatology for persistent symptoms. Consider steroids or steroid-sparing DMARDs. Discuss treatment hold based on severity.'],
+['Myocarditis / neuromuscular','Ask about chest pain, palpitations, weakness, ptosis, dysphagia and dyspnea.','Urgent evaluation with ECG, troponin and specialist involvement. Hold immunotherapy when serious toxicity is suspected.'],
+['BRAF/MEK fever','Check temperature, hydration, infection and organ function.','Follow product-specific interruption and restart instructions. Severe fever or hypotension needs urgent assessment.'],
+['BRAF/MEK cardiac or ocular','Review cardiac history, baseline LVEF where indicated, and new visual symptoms.','Evaluate new vision changes urgently. Monitor LVEF and other tests per specific drug label.'],
+['TIL therapy','Assess fitness, cardiopulmonary function, infection and ability to tolerate lymphodepletion and IL-2.','Specialist inpatient center required. Monitor cytopenias, infection, capillary leak and organ toxicity.']
+];
+function safetyView(){
+ content.innerHTML='<div class="mg-box">'+badge('evidence')+'<h3>Toxicity and monitoring</h3><p>Open a symptom to review assessment and initial actions. Follow institutional grading and treatment protocols.</p>'+
+ toxic.map(([t,a,b])=>'<details><summary>'+esc(t)+'</summary><h4>Assess</h4><p>'+esc(a)+'</p><h4>Action</h4><p>'+esc(b)+'</p></details>').join('')+
+ '<p><a href="https://doi.org/10.1200/JCO.21.01440" target="_blank" rel="noopener">ASCO immune toxicity guideline ↗</a></p></div>';
+}
+function followView(){
+ const rows=[
+ ['Resected stage IA–IIA','Clinical skin and node exam commonly every 6–12 months for 5 years, then annually. Routine imaging generally avoided in asymptomatic low-risk patients.'],
+ ['Resected stage IIB–IV, no evidence of disease','Clinical visits often every 3–6 months for 2 years, then every 3–12 months through year 5, then annually. Consider risk-based cross-sectional imaging and brain MRI.'],
+ ['On systemic therapy','Review symptoms and labs at each treatment visit. Initial response scans often around 8–12 weeks in advanced disease, adjusted to regimen and symptoms.'],
+ ['Positive sentinel node without completion dissection','Arrange reliable nodal ultrasound surveillance of the involved basin using a local protocol.'],
+ ['After neoadjuvant therapy','Coordinate surgery and pathology review. Document viable tumor percentage and plan postoperative treatment and surveillance.'],
+
+ ];
+ content.innerHTML='<div class="mg-box">'+badge('nccn')+'<h3>Follow-up planner</h3><label class="mg-field">Clinical setting<select id="mg-follow">'+rows.map((x,i)=>'<option value="'+i+'">'+esc(x[0])+'</option>').join('')+'</select></label><div id="mg-follow-result"></div></div>'+
+ '<div class="mg-box">'+badge('evidence')+'<h3>Every follow-up visit</h3>'+['Review new lumps, neurologic symptoms, persistent pain and systemic symptoms','Examine skin, scars and regional lymph nodes','Review therapy toxicity and medication changes','Reinforce sun protection and monthly self-examination','Confirm next imaging and appointment dates'].map(t=>'<p><label><input type="checkbox"> '+esc(t)+'</label></p>').join('')+'</div>';
+ const sel=content.querySelector('#mg-follow');function draw(){content.querySelector('#mg-follow-result').innerHTML='<p>'+esc(rows[+sel.value][1])+'</p>'}sel.onchange=draw;draw();
+}
+function referenceView(){
+ const refs=[
+ ['Pathology checklist','Record Breslow depth in mm, ulceration, mitotic rate, margins, microsatellites, lymphovascular invasion, neurotropism and subtype. Review whether a partial biopsy underestimates depth.'],
+ ['T categories','T1a <0.8 mm without ulceration. T1b 0.8–1.0 mm or <0.8 mm with ulceration. T2 >1–2 mm, T3 >2–4 mm, T4 >4 mm. For T2–T4, a is nonulcerated and b is ulcerated.'],
+ ['Regional disease','N1c describes in-transit, satellite or microsatellite disease without involved regional nodes. N2c and N3c incorporate involved nodes. Determine stage group using full AJCC criteria.'],
+ ['Distant disease','M1a skin, soft tissue or nonregional nodes; M1b lung; M1c non-CNS visceral sites; M1d CNS. LDH status contributes to M subcategory.'],
+ ['Pathologic response','pCR 0% viable tumor; near-pCR >0–10%; partial response >10–50%; nonresponse >50%. Interpret within the treatment protocol and tumor bed assessment.'],
+ ['BRAF testing','Test for actionable V600 in advanced disease and when adjuvant targeted treatment is relevant. A non-V600 alteration requires separate interpretation. Consider broader profiling for unusual advanced subtypes.'],
+ ['PET pitfalls','Inflammation, infection, immune-related changes and postoperative healing can be FDG-avid. Correlate with anatomy, timing, symptoms and pathology.'],
+ ['Subtype considerations','Acral and nail melanoma need specialized surgical planning. Desmoplastic melanoma may show neurotropism and PD-1 sensitivity. Lentigo maligna often requires margin-controlled excision. Mucosal and uveal melanoma have distinct pathways.'],
+ ['Surgical coordination','Discuss timing of BRAF/MEK therapy around surgery with surgical and pharmacy teams. Drug half-lives differ. Do not use a universal hold interval.'],
+ ['Systemic regimens','Common adult schedules include pembrolizumab 200 mg every 3 weeks or 400 mg every 6 weeks, and nivolumab 240 mg every 2 weeks or 480 mg every 4 weeks. Adjuvant anti-PD-1 is typically given for up to one year. Verify indication and current labeling.'],
+ ['Combination immunotherapy','One advanced-disease ipi/nivo induction schedule is ipilimumab 3 mg/kg plus nivolumab 1 mg/kg every 3 weeks for four doses, then nivolumab. Neoadjuvant dosing differs. Nivolumab/relatlimab is a fixed-dose IV combination every 4 weeks in eligible patients.'],
+ ['Targeted therapy','Dabrafenib/trametinib, encorafenib/binimetinib and vemurafenib/cobimetinib are BRAF/MEK pairs for appropriate BRAF V600 advanced disease. Check drug-specific labels for doses, interactions, fever management, cardiac and ocular monitoring.'],
+ ['Cell therapy','Lifileucel is an FDA accelerated-approved option after PD-1 blockade and, for BRAF V600-positive disease, prior BRAF inhibitor with or without MEK inhibitor. Requires tumor procurement, lymphodepletion and IL-2 support at a qualified center.'],
+ ['Recurrence terminology','Document whether progression occurred on therapy, shortly after stopping or after a long treatment-free interval. Timing informs resistance assessment and rechallenge decisions.']
+ ];
+ content.innerHTML='<div class="mg-box">'+badge('nccn')+'<h3>Quick reference</h3>'+refs.map(([a,b])=>'<details><summary>'+esc(a)+'</summary><p>'+esc(b)+'</p></details>').join('')+'</div>'+
+ '<div class="mg-box">'+badge('evidence')+'<h3>Reference sources</h3><p><a href="https://www.nccn.org/guidelines/category_1" target="_blank" rel="noopener">NCCN guidelines portal ↗</a></p><p><a href="https://doi.org/10.1200/JCO.19.01426" target="_blank" rel="noopener">AJCC melanoma staging overview ↗</a></p><p><a href="https://www.cancer.gov/types/skin" target="_blank" rel="noopener">NCI skin cancer resources ↗</a></p><p>Clinical trial sources are linked in the trial library. Access the current guideline through the NCCN portal.</p></div>';
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-trial]');if(!b)return;
+ const id=b.dataset.trial;if(!trials[id])return;
+ show('trials');const q=content.querySelector('#mg-trial-search');q.value=trials[id][0];q.dispatchEvent(new Event('input'));
+ content.querySelectorAll('.trial').forEach(x=>x.open=true);
+});
+const initial=location.hash.startsWith('#melanoma-')?location.hash.slice(10):'navigator';
+show(initial,false);
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#melanoma-'))show(location.hash.slice(10),false)});
+})();
+
 </script></body></html>
+
