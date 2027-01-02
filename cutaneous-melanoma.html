@@ -159,7 +159,7 @@ const el=id=>document.getElementById(id);
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function card(id){
 let t=trials[id];if(!t)return '';
-return '<article class="trial"><span class="tag">Trial evidence</span><h4><a href="'+t[1]+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(t[0])+' ↗</a></h4>'+
+return '<article class="trial"><span class="tag">[TRIAL / OTHER EVIDENCE]</span><h4><a href="'+t[1]+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(t[0])+' ↗</a></h4>'+
 [['Clinical question',t[2]],['Population / comparison',population[id]||'See publication.'],['Results',t[3]],['Practice before',t[4]],['Management impact',t[5]],['Caveat',t[6]]].map(([k,v])=>'<p><strong>'+k+'</strong> · '+escapeHTML(v)+'</p>').join('')+
 '<a href="'+t[1]+'" target="_blank" rel="noopener noreferrer">Read article ↗</a></article>';
 }
@@ -209,7 +209,7 @@ const root=document.createElement('section');
 root.id='melanoma-guide';
 main.prepend(root);
 const sources={clinic:'CLINIC TEACHING',nccn:'NCCN FRAMEWORK',evidence:'TRIAL / OTHER EVIDENCE'};
-const badge=k=>'<span class="mg-badge '+k+'">'+sources[k]+'</span>';
+const badge=k=>'<span class="mg-badge '+k+'">['+sources[k]+']</span>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sections=[
 ['navigator','Decision navigator'],['clinic','Clinic teaching'],['trials','Interactive trials'],['safety','Toxicity & monitoring'],['follow','Follow-up'],['reference','Quick reference'],['legacy','Original pathways']
@@ -276,7 +276,7 @@ style.textContent=`
 #melanoma-guide .mg-box{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
 #melanoma-guide .mg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px}
 #melanoma-guide .mg-grid .mg-box{margin:0}
-#melanoma-guide .mg-badge{display:inline-block;font-size:11px;letter-spacing:.045em;font-weight:750;border-radius:20px;padding:4px 9px;margin:2px 4px 5px 0}
+#melanoma-guide .mg-badge{display:inline;font-size:11px;letter-spacing:.025em;font-weight:750;border-radius:4px;padding:3px 5px;white-space:normal;vertical-align:baseline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #melanoma-guide .clinic{background:#fce8c7;color:#684000}
 #melanoma-guide .nccn{background:#dceafb;color:#204b78}
 #melanoma-guide .evidence{background:#d5eee6;color:#165744}
@@ -292,10 +292,44 @@ style.textContent=`
 #melanoma-guide a{color:#086871}
 #melanoma-guide [hidden],#legacy-pathways[hidden]{display:none!important}
 `;
+style.textContent+=`
+body>header{padding:16px max(5vw,20px)}
+body>header h1{font-size:clamp(26px,4vw,40px);margin:4px 0}
+#melanoma-guide{max-width:1050px;margin:0 auto 24px;scroll-margin-top:16px}
+#melanoma-guide .mg-nav-wrap{position:sticky;top:0;z-index:5;background:#f3f6f8;padding:5px 0;border-bottom:1px solid var(--line)}
+#melanoma-guide .mg-nav{margin:0;display:flex;gap:5px;flex-wrap:wrap}
+#melanoma-guide .mg-nav button{border:0;background:transparent;padding:10px 13px;border-radius:8px;font-weight:650}
+#melanoma-guide .mg-nav button.chosen{background:#0b6569;color:white}
+#melanoma-guide .mg-intro,#melanoma-guide .mg-path-head{padding:20px 0 8px}
+#melanoma-guide h2{font-size:clamp(26px,4vw,38px);line-height:1.18;margin:5px 0 10px}
+#melanoma-guide .mg-kicker{font-size:12px;font-weight:750;letter-spacing:.12em;color:#086871}
+#melanoma-guide .mg-stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px}
+#melanoma-guide .mg-stage-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;position:relative;min-height:145px;padding:17px 34px 17px 17px;border:1px solid #c5d5dc;border-radius:14px;background:white}
+#melanoma-guide .mg-stage-card:hover{border-color:#087b78;box-shadow:0 2px 10px #153b4c18}
+#melanoma-guide .mg-stage-card strong{font-size:20px;line-height:1.25}
+#melanoma-guide .mg-stage-card span:not(.mg-stage-tag){font-size:14px;color:#466170}
+#melanoma-guide .mg-stage-tag{font-size:11px;font-weight:750;color:#086871;background:#e2f1ef;border-radius:20px;padding:4px 9px}
+#melanoma-guide .mg-stage-card b{position:absolute;right:15px;bottom:15px;color:#087b78}
+#melanoma-guide .mg-shortcuts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+#melanoma-guide .mg-shortcuts span{font-weight:650;margin-right:4px}
+#melanoma-guide .mg-back{border:0;background:transparent;color:#086871;padding:4px 0}
+#melanoma-guide .mg-options,#melanoma-guide .mg-source-key{margin-top:12px}
+#melanoma-guide .mg-source-key{font-size:14px;color:#476475}
+#melanoma-guide .mg-badge{margin:0 2px}
+#melanoma-guide .mg-path-head,#melanoma-guide #mg-content{scroll-margin-top:65px}
+#melanoma-guide .mg-section-title{margin-top:20px}
+#melanoma-guide .mg-related,#melanoma-guide .mg-compare{padding:16px}
+#melanoma-guide .mg-related button{margin:5px}
+#melanoma-guide #mg-result>.mg-box:not(.mg-related){border-left:4px solid #087b78}
+#melanoma-guide #mg-content>.mg-box:first-child{margin-top:18px}
+#melanoma-guide #mg-cases details,#melanoma-guide #mg-trial-list details{background:white;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
+#melanoma-guide #mg-cases summary,#melanoma-guide #mg-trial-list summary{line-height:1.4}
+@media(max-width:600px){#melanoma-guide .mg-nav button{font-size:13px;padding:8px}#melanoma-guide .mg-stage-card{min-height:110px}#melanoma-guide .mg-nav-wrap{position:static}}
+`;
 document.head.append(style);
-root.innerHTML='<div class="mg-head"><div>ONCOLOGY-101 · MELANOMA</div><h2>Melanoma clinical learning hub</h2><div>Explore decisions, clinic discussions, trials and follow-up.</div></div>'+
-'<div class="mg-box"><strong>Source key</strong><p>'+badge('clinic')+' Clinic discussion synthesis &nbsp; '+badge('nccn')+' Guideline-aligned educational framework &nbsp; '+badge('evidence')+' Published studies or other sources</p><p class="mg-muted">NCCN reference supplied: Cutaneous Melanoma v3.2026. This independent summary is not an official NCCN pathway. Clinic cases are anonymized and speech recognition may be imperfect. Verify current guidance and labels before clinical use.</p></div>'+
-'<nav class="mg-nav" aria-label="Melanoma learning sections" role="tablist">'+sections.map(([id,title])=>'<button role="tab" data-section="'+id+'">'+title+'</button>').join('')+'</nav><div id="mg-content"></div>';
+root.innerHTML='<div class="mg-nav-wrap"><nav class="mg-nav" aria-label="Melanoma learning sections" role="tablist">'+sections.map(([id,title])=>'<button role="tab" data-section="'+id+'">'+({navigator:'Treatment',clinic:'Clinic teaching',trials:'Trials',safety:'Safety',follow:'Follow-up',reference:'Reference',legacy:'Original pathways'})[id]+'</button>').join('')+'</nav></div>'+
+'<div id="mg-content"></div>'+
+'<details class="mg-source-key"><summary>How to read source labels</summary><p>'+badge('clinic')+' Anonymized clinic discussion</p><p>'+badge('nccn')+' Independent guideline-aligned framework</p><p>'+badge('evidence')+' Published studies and other evidence</p><p class="mg-muted">NCCN reference v3.2026. Verify current guidelines and labels before clinical use. This is an independent educational summary.</p></details>';
 const content=root.querySelector('#mg-content');
 let current='navigator';
 function show(id,hash=true){
@@ -311,16 +345,38 @@ function show(id,hash=true){
  if(hash) history.replaceState(null,'','#melanoma-'+id);
 }
 root.querySelector('.mg-nav').onclick=e=>{const b=e.target.closest('[data-section]');if(b)show(b.dataset.section)};
+root.querySelector('.mg-nav').addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ const buttons=[...root.querySelectorAll('[data-section]')];let i=buttons.indexOf(document.activeElement);if(i<0)return;
+ e.preventDefault();i=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+ buttons[i].focus();show(buttons[i].dataset.section);
+});
 const field=(id,label,opts)=>'<label class="mg-field">'+label+'<select id="'+id+'">'+opts.map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('')+'</select></label>';
+const settings=[
+ ['Localized primary','Stage 0–I','Biopsy, excision and sentinel node decisions'],
+ ['Resected stage II','IIA–IIC','Adjuvant therapy or surveillance'],
+ ['Regional disease','Stage III','Nodes, satellites and neoadjuvant therapy'],
+ ['Metastatic disease','Stage IV','Systemic treatment and sequencing'],
+ ['Brain metastases','CNS','Local and systemic treatment options'],
+ ['Progression / recurrence','After treatment','Next-line options and resistance'],
+ ['Uveal melanoma','Separate pathway','Liver-directed and systemic options']
+];
 function navigatorView(){
- content.innerHTML='<div class="mg-box">'+badge('nccn')+'<h3>Build a clinical pathway</h3><p>Select the patient’s current disease state. The recommendations change as you refine the scenario.</p><div class="mg-grid">'+
+ content.innerHTML='<div class="mg-intro"><div class="mg-kicker">TREATMENT GUIDE</div><h2>Where is the disease?</h2><p>Select the setting that fits the patient. The next screen opens the relevant decisions.</p></div>'+
+ '<div class="mg-stage-grid">'+settings.map(([title,stage,desc],i)=>'<button class="mg-stage-card" data-start="'+i+'"><span class="mg-stage-tag">'+stage+'</span><strong>'+title+'</strong><span>'+desc+'</span><b aria-hidden="true">→</b></button>').join('')+'</div>'+
+ '<div class="mg-shortcuts"><span>Also explore</span><button data-go="clinic">Clinic teaching</button><button data-go="trials">Trial evidence</button><button data-go="follow">Follow-up</button></div>';
+}
+function pathwayView(initialState=0){
+ content.innerHTML='<div class="mg-path-head"><button class="mg-back" data-home>← All treatment settings</button><h2>Explore the pathway</h2><p class="mg-muted">Choose the clinical detail below. Additional factors are optional.</p></div>'+
+ '<div class="mg-box"><div class="mg-grid">'+
  field('mg-state','Disease setting',['New primary / localized','Resected stage II','Regional stage III','Unresectable / metastatic cutaneous','Brain metastases','Recurrence after systemic treatment','Uveal melanoma (separate)'])+
- field('mg-detail','Clinical detail',['Default'])+
+ field('mg-detail','Clinical detail',['Default'])+'</div>'+
+ '<details class="mg-options"><summary>Additional clinical factors</summary><div class="mg-grid">'+
  field('mg-braf','BRAF V600',['Unknown','Positive','Negative'])+
  field('mg-prior','Prior systemic therapy',['None','Anti-PD-1','Ipilimumab + nivolumab','BRAF + MEK inhibitor','Multiple lines'])+
  field('mg-histology','Histology',['Unspecified / standard cutaneous','Acral / nail','Desmoplastic / neurotropic','Lentigo maligna','Nodular','Mucosal (separate)'])+
  field('mg-urgency','Clinical urgency',['Stable / asymptomatic','Rapid symptomatic progression','Neurologic symptoms / organ threat'])+
- '</div></div><div id="mg-result" aria-live="polite"></div>';
+ '</div></details></div><div id="mg-result" aria-live="polite"></div>';
  const state=content.querySelector('#mg-state'), detail=content.querySelector('#mg-detail');
  const choices=[['Melanoma in situ','T1a','T1b','>1–2 mm','>2–4 mm','>4 mm'],['IIA','IIB','IIC'],['Positive sentinel node only','Clinically apparent nodes','In-transit / satellite disease','Unresectable regional disease'],['Resectable oligometastatic','Unresectable systemic disease'],['Asymptomatic / no steroids','Symptomatic / edema','Previously treated / stable'],['Progression on anti-PD-1','Progression after ipi/nivo','Progression after BRAF/MEK','Limited-site progression'],['Liver-dominant','Extrahepatic progression']];
  function updateChoices(){detail.innerHTML=choices[+state.value].map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('');draw()}
@@ -359,18 +415,20 @@ function navigatorView(){
  if(h===5){steps=[['Separate mucosal pathway',notes[h]+' Refer to a site-specific multidisciplinary team.']];ids=[];clinic='';}else steps.push(['Histology considerations',notes[h]]);
  }
  if(u===2&&s!==4)steps.unshift(['Urgent assessment','New neurologic deficits, severe dyspnea or organ-threatening symptoms warrant urgent evaluation.']);
- content.querySelector('#mg-result').innerHTML=steps.map(([t,v],i)=>'<div class="mg-box">'+badge(s===6?'evidence':'nccn')+'<h3>'+ (i+1)+'. '+t+'</h3><p>'+v+'</p></div>').join('')+
- '<div class="mg-box">'+badge('clinic')+'<h3>Related clinic discussions</h3>'+cases.map((c,i)=>({c,i})).filter(({c})=>{const terms=[['sentinel','thin primary','dermal melanoma'],['stage II','vaccine'],['nodal','satellite','neoadjuvant','pathologic response'],['systemic therapy','BRAF','metastatic','in-transit'],['brain','neurologic'],['recurrence','resistance','rechallenge','arthritis'],['uveal']][s];return terms.some(t=>c.join(' ').toLowerCase().includes(t.toLowerCase()))}).slice(0,5).map(({c,i})=>'<button class="mg-link" data-case="'+i+'">'+esc(c[0])+'</button>').join('')+'</div>'+
- (clinic?'<div class="mg-box">'+badge('clinic')+'<p>'+clinic+'</p></div>':'')+
- '<div class="mg-box">'+badge('evidence')+'<h3>Evidence for these decisions</h3>'+ids.map(id=>'<button class="mg-link" data-trial="'+id+'">'+esc(trials[id]?.[0]||id)+'</button>').join('')+'</div>';
+ content.querySelector('#mg-result').innerHTML='<div class="mg-section-title"><h3>Management steps</h3></div>'+steps.map(([t,v],i)=>'<div class="mg-box"><h3>'+ (i+1)+'. '+t+'</h3><p>'+v+' '+badge(s===6?'evidence':'nccn')+'</p></div>').join('')+
+ '<details class="mg-box mg-related"><summary>Related clinic discussions</summary>'+cases.map((c,i)=>({c,i})).filter(({c})=>{const terms=[['sentinel','thin primary','dermal melanoma'],['stage II','vaccine'],['nodal','satellite','neoadjuvant','pathologic response'],['systemic therapy','BRAF','metastatic','in-transit'],['brain','neurologic'],['recurrence','resistance','rechallenge','arthritis'],['uveal']][s];return terms.some(t=>c.join(' ').toLowerCase().includes(t.toLowerCase()))}).slice(0,5).map(({c,i})=>'<button class="mg-link" data-case="'+i+'">'+esc(c[0])+'</button>').join('')+'</details>'+
+ (clinic?'<div class="mg-box"><p>'+clinic+' '+badge('clinic')+'</p></div>':'')+
+ '<div class="mg-box">'+'<h3>Evidence for these decisions '+badge('evidence')+'</h3>'+ids.map(id=>'<button class="mg-link" data-trial="'+id+'">'+esc(trials[id]?.[0]||id)+'</button>').join('')+'</div>';
  }
- state.onchange=updateChoices;detail.onchange=draw;content.querySelectorAll('#mg-braf,#mg-prior,#mg-urgency,#mg-histology').forEach(x=>x.onchange=draw);updateChoices();
+ state.value=String(initialState);state.onchange=updateChoices;detail.onchange=draw;content.querySelectorAll('#mg-braf,#mg-prior,#mg-urgency,#mg-histology').forEach(x=>x.onchange=draw);updateChoices();
 }
 function clinicView(){
- content.innerHTML='<div class="mg-box">'+badge('clinic')+'<h3>Clinic teaching library</h3><p>Search de-identified teaching cases and open each discussion. Recording numbers refer to the uploaded pasted-text transcripts, with approximate timestamps.</p><input type="search" id="mg-clinic-search" placeholder="Search diagnosis, treatment or teaching point"><p id="mg-count" class="mg-muted"></p><div id="mg-cases"></div></div>';
+ content.innerHTML='<div class="mg-box">'+badge('clinic')+'<h3>Clinic teaching library</h3><p>Search de-identified teaching cases and open each discussion. Recording numbers refer to the uploaded pasted-text transcripts, with approximate timestamps.</p><div class="mg-grid"><label class="mg-field">Search<input type="search" id="mg-clinic-search" placeholder="Diagnosis, treatment or teaching point"></label><label class="mg-field">Topic<select id="mg-clinic-topic"><option>All topics</option><option>Surgery / staging</option><option>Systemic therapy</option><option>Imaging / pathology</option><option>Toxicity</option><option>Uveal</option></select></label></div><p id="mg-count" class="mg-muted"></p><div id="mg-cases"></div></div>';
  const input=content.querySelector('#mg-clinic-search');
- function draw(){let q=input.value.toLowerCase();let list=cases.filter(c=>c.join(' ').toLowerCase().includes(q));content.querySelector('#mg-count').textContent=list.length+' discussions';content.querySelector('#mg-cases').innerHTML=list.map(([title,loc,story,plan,refs,note])=>'<details data-case-index="'+cases.findIndex(c=>c[0]===title)+'"><summary>'+esc(title)+'</summary><p class="mg-muted">Transcript '+esc(loc)+'</p>'+badge('clinic')+'<p>'+esc(story)+'</p><h4>Clinical reasoning and options</h4><p>'+esc(plan)+'</p><p class="mg-alert">'+esc(note)+'</p>'+(refs?'<div>'+badge('evidence')+refs.split(', ').map(trialAnchor).join(' ')+'</div>':'')+'</details>').join('')||'<p>No matching discussions.</p>'}
- input.oninput=draw;draw();
+ function draw(){let q=input.value.toLowerCase();const topic=content.querySelector('#mg-clinic-topic').value;
+ const terms={'Surgery / staging':/surg|resect|sentinel|stage|nodal|in.transit/i,'Systemic therapy':/immunotherapy|BRAF|nivolumab|systemic|targeted|TIL/i,'Imaging / pathology':/PET|biopsy|pathology|MRI|imaging|stain/i,'Toxicity':/toxicity|arthritis|colitis|fever|immune|steroid/i,'Uveal':/uveal/i};
+ let list=cases.filter(c=>c.join(' ').toLowerCase().includes(q)&&(!terms[topic]||terms[topic].test(c.join(' '))));content.querySelector('#mg-count').textContent=list.length+' discussions';content.querySelector('#mg-cases').innerHTML=list.map(([title,loc,story,plan,refs,note])=>'<details data-case-index="'+cases.findIndex(c=>c[0]===title)+'"><summary>'+esc(title)+'</summary><p class="mg-muted">Transcript '+esc(loc)+'</p>'+'<p>'+esc(story)+' '+badge('clinic')+'</p><h4>Clinical reasoning and options</h4><p>'+esc(plan)+' '+badge('evidence')+'</p><p class="mg-alert">'+esc(note)+' '+badge('evidence')+'</p>'+(refs?'<div>'+badge('evidence')+refs.split(', ').map(trialAnchor).join(' ')+'</div>':'')+'</details>').join('')||'<p>No matching discussions.</p>'}
+ input.oninput=draw;content.querySelector('#mg-clinic-topic').onchange=draw;draw();
 }
 const extra=[
 ['INTerpath-001','Adjuvant','https://doi.org/10.1056/NEJMoa2609762','Phase III compared personalized intismeran plus pembrolizumab with pembrolizumab after resection of stage IIB–IV melanoma. RFS and DMFS improved.','Investigational therapy. Priority review is not approval. Check current FDA status.'],
@@ -386,20 +444,21 @@ function trialView(){
  content.innerHTML='<div class="mg-box">'+badge('evidence')+'<h3>Interactive trial library</h3><div class="mg-grid"><label class="mg-field">Setting<select id="mg-trial-group"><option>All</option>'+Object.keys(groups).concat('Uveal').map(v=>'<option>'+v+'</option>').join('')+'</select></label><label class="mg-field">Search<input type="search" id="mg-trial-search" placeholder="Trial, drug or outcome"></label></div><p class="mg-muted" id="mg-trial-count"></p><div id="mg-trial-list"></div></div>';
  const compare=document.createElement('div');
  compare.className='mg-box';
- compare.innerHTML='<h3>Compare two trials</h3><div class="mg-grid">'+['a','b'].map((v,i)=>'<label class="mg-field">Trial '+(i+1)+'<select id="mg-compare-'+v+'">'+Object.keys(trials).map(id=>'<option value="'+id+'" '+(id===(i?'s1801':'nadina')?'selected':'')+'>'+esc(trials[id][0])+'</option>').join('')+'</select></label>').join('')+'</div><div id="mg-compare-result" class="mg-grid"></div>';
- content.prepend(compare);
+ compare.innerHTML='<div><div class="mg-grid">'+['a','b'].map((v,i)=>'<label class="mg-field">Trial '+(i+1)+'<select id="mg-compare-'+v+'">'+Object.keys(trials).map(id=>'<option value="'+id+'" '+(id===(i?'s1801':'nadina')?'selected':'')+'>'+esc(trials[id][0])+'</option>').join('')+'</select></label>').join('')+'</div><div id="mg-compare-result" class="mg-grid"></div>';
+ const fold=document.createElement('details');fold.className='mg-box mg-compare';
+ const summary=document.createElement('summary');summary.textContent='Compare two trials';fold.append(summary,compare);content.querySelector('#mg-trial-list').before(fold);
  const ca=compare.querySelector('#mg-compare-a'),cb=compare.querySelector('#mg-compare-b');
- function compareDraw(){compare.querySelector('#mg-compare-result').innerHTML=[ca.value,cb.value].map(id=>'<div class="mg-box"><h4>'+esc(trials[id][0])+'</h4><p><strong>Question</strong> '+esc(trials[id][2])+'</p><p><strong>Population</strong> '+esc(population[id]||'See publication')+'</p><p><strong>Results</strong> '+esc(trials[id][3])+'</p><p><strong>Caveat</strong> '+esc(trials[id][6])+'</p><a href="'+esc(trials[id][1])+'" target="_blank" rel="noopener">Read study ↗</a></div>').join('')}
+ function compareDraw(){compare.querySelector('#mg-compare-result').innerHTML=[ca.value,cb.value].map(id=>'<div class="mg-box"><h4>'+esc(trials[id][0])+'</h4><p><strong>Question</strong> '+esc(trials[id][2])+'</p><p><strong>Population</strong> '+esc(population[id]||'See publication')+'</p><p><strong>Results</strong> '+esc(trials[id][3])+' '+badge('evidence')+'</p><p><strong>Caveat</strong> '+esc(trials[id][6])+'</p><a href="'+esc(trials[id][1])+'" target="_blank" rel="noopener">Read study ↗</a></div>').join('')}
  ca.onchange=cb.onchange=compareDraw;compareDraw();
  const g=content.querySelector('#mg-trial-group'),q=content.querySelector('#mg-trial-search');
  function draw(){
  const k=q.value.toLowerCase(),group=g.value;
  const ids=Object.keys(trials).filter(id=>group==='All'||(groups[group]||[]).includes(id));
- let items=ids.map(id=>({text:trials[id].join(' '),html:'<details><summary>'+esc(trials[id][0])+'</summary>'+card(id)+'</details>'}));
- items=items.concat(extra.filter(x=>group==='All'||x[1]===group).map(([name,cat,url,result,limit])=>({text:[name,cat,result,limit].join(' '),html:'<details><summary>'+esc(name)+' · '+esc(cat)+'</summary><p>'+esc(result)+'</p><p class="mg-alert">'+esc(limit)+'</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Read source ↗</a></details>'})));
+ let items=ids.map(id=>({text:trials[id].join(' '),html:'<details><summary>'+esc(trials[id][0])+'</summary>'+card(id)+'<p>'+badge('evidence')+'</p></details>'}));
+ items=items.concat(extra.filter(x=>group==='All'||x[1]===group).map(([name,cat,url,result,limit])=>({text:[name,cat,result,limit].join(' '),html:'<details><summary>'+esc(name)+' · '+esc(cat)+'</summary><p>'+esc(result)+' '+badge('evidence')+'</p><p class="mg-alert">'+esc(limit)+'</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Read source ↗</a></details>'})));
  items=items.filter(x=>x.text.toLowerCase().includes(k));
  content.querySelector('#mg-trial-count').textContent=items.length+' studies and sources';
- content.querySelector('#mg-trial-list').innerHTML=items.map(x=>x.html).join('')||'<p>No matching trials.</p>';
+ content.querySelector('#mg-trial-list').innerHTML=items.map(x=>x.html.replace('<summary>','<summary>')).join('')||'<p>No matching trials.</p>';
  }
  g.onchange=draw;q.oninput=draw;draw();
 }
@@ -417,7 +476,7 @@ const toxic=[
 ];
 function safetyView(){
  content.innerHTML='<div class="mg-box">'+badge('evidence')+'<h3>Toxicity and monitoring</h3><p>Open a symptom to review assessment and initial actions. Follow institutional grading and treatment protocols.</p>'+
- toxic.map(([t,a,b])=>'<details><summary>'+esc(t)+'</summary><h4>Assess</h4><p>'+esc(a)+'</p><h4>Action</h4><p>'+esc(b)+'</p></details>').join('')+
+ toxic.map(([t,a,b])=>'<details><summary>'+esc(t)+'</summary><h4>Assess</h4><p>'+esc(a)+' '+badge('evidence')+'</p><h4>Action</h4><p>'+esc(b)+' '+badge('evidence')+'</p></details>').join('')+
  '<p><a href="https://doi.org/10.1200/JCO.21.01440" target="_blank" rel="noopener">ASCO immune toxicity guideline ↗</a></p></div>';
 }
 function followView(){
@@ -429,9 +488,9 @@ function followView(){
  ['After neoadjuvant therapy','Coordinate surgery and pathology review. Document viable tumor percentage and plan postoperative treatment and surveillance.'],
  ['Uveal melanoma','Use separate risk-adapted liver surveillance after ocular treatment. Metastatic disease needs liver and systemic response imaging.']
  ];
- content.innerHTML='<div class="mg-box">'+badge('nccn')+'<h3>Follow-up planner</h3><label class="mg-field">Clinical setting<select id="mg-follow">'+rows.map((x,i)=>'<option value="'+i+'">'+esc(x[0])+'</option>').join('')+'</select></label><div id="mg-follow-result"></div></div>'+
+ content.innerHTML='<div class="mg-box"><h3>Follow-up planner</h3><label class="mg-field">Clinical setting<select id="mg-follow">'+rows.map((x,i)=>'<option value="'+i+'">'+esc(x[0])+'</option>').join('')+'</select></label><div id="mg-follow-result"></div></div>'+
  '<div class="mg-box">'+badge('evidence')+'<h3>Every follow-up visit</h3>'+['Review new lumps, neurologic symptoms, persistent pain and systemic symptoms','Examine skin, scars and regional lymph nodes','Review therapy toxicity and medication changes','Reinforce sun protection and monthly self-examination','Confirm next imaging and appointment dates'].map(t=>'<p><label><input type="checkbox"> '+esc(t)+'</label></p>').join('')+'</div>';
- const sel=content.querySelector('#mg-follow');function draw(){content.querySelector('#mg-follow-result').innerHTML='<p>'+esc(rows[+sel.value][1])+'</p>'}sel.onchange=draw;draw();
+ const sel=content.querySelector('#mg-follow');function draw(){content.querySelector('#mg-follow-result').innerHTML='<p>'+esc(rows[+sel.value][1])+' '+badge(+sel.value===5?'evidence':'nccn')+'</p>'}sel.onchange=draw;draw();
 }
 function referenceView(){
  const refs=[
@@ -450,16 +509,19 @@ function referenceView(){
  ['Cell therapy','Lifileucel is an FDA accelerated-approved option after PD-1 blockade and, for BRAF V600-positive disease, prior BRAF inhibitor with or without MEK inhibitor. Requires tumor procurement, lymphodepletion and IL-2 support at a qualified center.'],
  ['Recurrence terminology','Document whether progression occurred on therapy, shortly after stopping or after a long treatment-free interval. Timing informs resistance assessment and rechallenge decisions.']
  ];
- content.innerHTML='<div class="mg-box">'+badge('nccn')+'<h3>Quick reference</h3>'+refs.map(([a,b])=>'<details><summary>'+esc(a)+'</summary><p>'+esc(b)+'</p></details>').join('')+'</div>'+
+ content.innerHTML='<div class="mg-box">'+badge('nccn')+'<h3>Quick reference</h3>'+refs.map(([a,b])=>'<details><summary>'+esc(a)+'</summary><p>'+esc(b)+' '+badge('nccn')+'</p></details>').join('')+'</div>'+
  '<div class="mg-box">'+badge('evidence')+'<h3>Reference sources</h3><p><a href="https://www.nccn.org/guidelines/category_1" target="_blank" rel="noopener">NCCN guidelines portal ↗</a></p><p><a href="https://doi.org/10.1200/JCO.19.01426" target="_blank" rel="noopener">AJCC melanoma staging overview ↗</a></p><p><a href="https://www.cancer.gov/types/skin" target="_blank" rel="noopener">NCI skin cancer resources ↗</a></p><p>Clinical trial sources are linked in the trial library. The supplied NCCN PDF is not hosted here.</p></div>';
 }
 root.addEventListener('click',e=>{
+ const start=e.target.closest('[data-start]');if(start){pathwayView(+start.dataset.start);content.querySelector('.mg-path-head').scrollIntoView({block:'start'});return;}
+ const home=e.target.closest('[data-home]');if(home){show('navigator');root.scrollIntoView({block:'start'});return;}
+ const go=e.target.closest('[data-go]');if(go){show(go.dataset.go);root.scrollIntoView({block:'start'});return;}
  const cb=e.target.closest('[data-case]');
- if(cb){show('clinic');const d=content.querySelector('[data-case-index="'+cb.dataset.case+'"]');if(d){d.open=true;d.scrollIntoView({block:'start'});}return;}
+ if(cb){show('clinic');root.scrollIntoView({block:'start'});const d=content.querySelector('[data-case-index="'+cb.dataset.case+'"]');if(d){d.open=true;d.scrollIntoView({block:'start'});}return;}
  const b=e.target.closest('[data-trial]');if(!b)return;
  const id=b.dataset.trial;if(!trials[id])return;
- show('trials');const q=content.querySelector('#mg-trial-search');q.value=trials[id][0];q.dispatchEvent(new Event('input'));
- content.querySelectorAll('.trial').forEach(x=>x.open=true);
+ show('trials');root.scrollIntoView({block:'start'});const q=content.querySelector('#mg-trial-search');q.value=trials[id][0];q.dispatchEvent(new Event('input'));
+ content.querySelectorAll('#mg-trial-list details').forEach(x=>x.open=true);
 });
 const initial=location.hash.startsWith('#melanoma-')?location.hash.slice(10):'navigator';
 show(initial,false);
